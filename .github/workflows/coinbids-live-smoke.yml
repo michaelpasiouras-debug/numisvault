@@ -7,7 +7,6 @@ on:
       - 'numisvault_backend.py'
       - 'coin_identity_resolver.py'
       - 'multilingual_country_aliases.py'
-      - 'apply_multilingual_country_patch.py'
       - 'Procfile'
       - '.github/workflows/coinbids-live-smoke.yml'
   workflow_dispatch:
