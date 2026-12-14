@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify, send_from_directory, redirect
 from flask_cors import CORS
-import requests, re, html as ihtml, urllib.parse, time, os, math, threading, json, hashlib, unicodedata
+import requests, re, html as ihtml, urllib.parse, time, os, math, threading, json, hashlib, unicodedata, hmac
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import xml.etree.ElementTree as ET
 import email.utils
@@ -3089,7 +3089,8 @@ def _corrections_write_guard():
     if not CORRECTIONS_SECRET:
         return jsonify({"error":"Corrections are disabled: COINBIDS_CORRECTIONS_SECRET is not configured on this server."}),403
     supplied=request.headers.get("X-Corrections-Secret","")
-    if supplied!=CORRECTIONS_SECRET:
+    # Constant-time comparison: response timing reveals nothing about the secret.
+    if not hmac.compare_digest(supplied.encode("utf-8"),CORRECTIONS_SECRET.encode("utf-8")):
         return jsonify({"error":"Invalid or missing X-Corrections-Secret header."}),403
     return None
 
