@@ -41,4 +41,23 @@ assert.ok(ctx.headerMatchScore('Coin vendor', vendorAliases) >= 0.7);
 assert.ok(/Number\(c\.year\)===0\)c\.year=\(c\.variant\?importParsed\(c\.variant\)\.year/.test(html),
   'year 0 must not be parsed from unrelated cells such as item codes');
 
+// 4. Fractional face values become the real denomination; the description wins.
+{
+  const a = html.indexOf('const IMPORT_SUBUNITS='), b = html.indexOf('];', a) + 2;
+  assert.ok(a > 0, 'IMPORT_SUBUNITS missing');
+  const c2 = {};
+  vm.createContext(c2);
+  vm.runInContext(grab('normalizeHeader') + html.slice(a, b).replace('const ', 'var ') + grab('importSubunitDenomination'), c2);
+  const f = (...x) => c2.importSubunitDenomination(...x);
+  assert.strictEqual(f('0.1', 'Δραχμή', '10 Λεπτά 1850 Μεταχειρισμένο'), '10 λεπτά');
+  assert.strictEqual(f('0,05', 'ευρώ', '5 λεπτά Γαλλίας 1999'), '5 λεπτά');
+  assert.strictEqual(f('0.01', 'ευρώ', '1 λεπτό 2012 proof'), '1 λεπτό');
+  assert.strictEqual(f('0.5', 'Δραχμή', '1/2 δραχμή 1834 Όθωνας'), '1/2 Δραχμή');
+  assert.strictEqual(f('0.25', 'δολλάριο', '1/4 δολλάριο Αμερικής 2006'), '1/4 δολλάριο');
+  assert.strictEqual(f('0.25', 'δολλάριο', 'ΗΠΑ 25 σεντς 2007-S'), '25 cents');
+  assert.strictEqual(f('0.1', 'δηνάριο', '10 πάρα Γιουγκοσλαβίας 1978'), '10 para');
+  assert.strictEqual(f('0.91', 'δολλάριο', 'Σειρά 0,91 δολλάρια'), null, 'non-standard values are not guessed');
+  assert.strictEqual(f('2', 'δραχμή', '2 δραχμές'), null, 'whole units unchanged');
+}
+
 console.log('xlsx import contract: OK');
