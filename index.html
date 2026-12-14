@@ -2068,6 +2068,529 @@ function shippingLabel(o){
 }
 window.deleteOffer=id=>{offers=offers.filter(o=>o.id!==id);saveOffers()};
 
+// --- XLSX import/export, reset and settings (restored: lost in the 23 Aug 2026 upload 44982a2) ---
+const XLSX_SHEET_MAP={
+  OWNED:['My Database','APP_Συλλογή'],
+  PENDING:['APP_Αναμονή','Αναμονή'],
+  WISHLIST:['APP_Wishlist','Wishlist'],
+  SOLD:['APP_Πωλήσεις','Πωλήσεις']
+};
+const HEADER_ALIASES={
+ id:['id','app id','sale id','κωδικός','κωδικος','code','item id','coin id'],
+ status:['status','record status','ownership status','item status','κατάσταση κατοχής','κατασταση κατοχης','κατοχή','κατοχη'],
+ country:['country','χώρα','χωρα','nation','state/country','issuer country','εκδότης χώρα','εκδοτης χωρα'],
+ denomination:['denomination','face value','facevalue','ονομ. αξία','ονομ αξια','ονομαστική αξία','ονομαστικη αξια','ον,αξία','ον αξια','value','nominal value'],
+ coin_family:['νόμισμα','νομισμα','νόμισμα / χώρα','νομισμα / χωρα','currency name','monetary unit','unit','coinage','coin / country'],
+ year:['year','έτος','ετος','date/year','issue year','χρονολογία','χρονολογια','mint year'],
+ mint:['mint','mintmark','mint mark','νομισματοκοπείο','νομισματοκοπειο'],
+ variant:['variant','type','description','περιγραφή','περιγραφη','περιγραφή / παραλλαγή','περιγραφη / παραλλαγη','παραλλαγή / μορφή','παραλλαγη / μορφη','στοιχεία από pdf','στοιχεια απο pdf','coin description','item description','coin','name','title','item'],
+ metal:['metal','μέταλλο','μεταλλο','composition','material'],
+ grade:['grade','state','condition','κατάσταση','κατασταση','επιθυμητό state','επιθυμητη κατασταση','επιθυμητή κατάσταση','quality'],
+ catalog_ref:['catalog_ref','catalog ref.','catalogue ref.','κατάλογος','καταλογος','km','numista','catalog number'],
+ certificate:['certificate','slab #','certificate / slab #','cert','certification'],
+ quantity:['quantity','qty','pieces','piece','τεμάχια','τεμαχια','ποσότητα','ποσοτητα','count'],
+ buy_price:['buy_price','purchase price','buy price','price paid','cost','τιμή αγοράς/τεμ.','τιμη αγορας/τεμ.','τιμή αγοράς','τιμη αγορας','κόστος αγοράς','κοστος αγορας','χαμηλότερη τιμή','χαμηλοτερη τιμη'],
+ currency:['currency','purchase currency','price currency','νόμισμα τιμής','νομισμα τιμης'],
+ vendor:['vendor','seller','shop','dealer','πωλητής / κατάστημα','πωλητης / καταστημα','πωλητής','πωλητης','κατάστημα','καταστημα'],
+ order_date:['order_date','order date','ημ/νία παραγγελίας','ημ/νια παραγγελιας'],
+ received_date:['received_date','received date','ημ/νία παραλαβής','ημ/νια παραλαβης'],
+ notes:['notes','σημειώσεις','σημειωσεις','comments','comment','remarks'],
+ sale_price:['sale_price','sale price','sold price','τιμή πώλησης','τιμη πωλησης'],
+ sale_currency:['sale_currency','sale currency','νόμισμα πώλησης','νομισμα πωλησης'],
+ sale_date:['sale_date','sale date','sold date','ημ/νία πώλησης','ημ/νια πωλησης'],
+ buyer:['buyer','αγοραστής','αγοραστης'],
+ sale_notes:['sale_notes','sale notes','σημειώσεις πώλησης','σημειωσεις πωλησης'],
+ created_at:['created_at','created at'],
+ updated_at:['updated_at','updated at']
+};
+// Recognizes a per-ROW status VALUE (e.g. a cell reading "Wishlist" inside a
+// single master sheet that mixes OWNED/PENDING/WISHLIST/SOLD coins together —
+// spec: "Wishlist inside a master sheet"). Deliberately NOT the same list as
+// HEADER_ALIASES.grade's "state" — a "State" column is ambiguous between
+// numismatic condition (VF/XF/UNC) and record status (OWNED/PENDING/...), so
+// this is matched by VALUE content (importBuildMapping profiles the column's
+// actual cell values, not just its header name) rather than assuming any
+// particular header name means status.
+function importStatusFromValue(v){
+ const s=normalizeHeader(v);
+ if(/^(owned|collection|have|in collection|mine|εχω|κατεχω|συλλογη|ιδιοκτησια)$/.test(s))return 'OWNED';
+ if(/^(pending|ordered|awaiting|on order|order(ed)? ?placed|παραγγελια|παραγγελθεν|παραγγελθηκε|αναμονη)$/.test(s))return 'PENDING';
+ if(/^(wishlist|wish ?list|wanted|want|desired|target|targets|επιθυμια|επιθυμω|θελω|θελεις|αναζητηση|αναζητω)$/.test(s))return 'WISHLIST';
+ if(/^(sold|πωληθηκε|πωλημενο|πουλημενο)$/.test(s))return 'SOLD';
+ return null;
+}
+function importStatusLike(v){return importStatusFromValue(v)!==null}
+function normalizeHeader(x){
+ return String(x??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/[._\-/\\,;:()[\]{}]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function headerMatchScore(header,aliases){
+ const h=normalizeHeader(header); if(!h)return 0;
+ let best=0;
+ for(const a0 of aliases){
+   const a=normalizeHeader(a0); if(!a)continue;
+   if(h===a)best=Math.max(best,1);
+   // Partial matches must align with whole words: "Vendora" (a sales
+   // channel price column) must not match the alias "vendor".
+   else if(h.length>=4&&a.length>=4&&((' '+h+' ').includes(' '+a+' ')||(' '+a+' ').includes(' '+h+' ')))best=Math.max(best,.72);
+ }
+ return best;
+}
+function rowToCoin(row,status){
+ const o={};SCHEMA.forEach(k=>o[k]='');
+ for(const [key,aliases] of Object.entries(HEADER_ALIASES)){
+   if(key==='coin_family')continue;
+   let bestHeader,score=0;
+   for(const h of Object.keys(row)){
+     const s=headerMatchScore(h,aliases); if(s>score){score=s;bestHeader=h}
+   }
+   if(bestHeader!==undefined && score>=.7 && row[bestHeader]!==undefined && row[bestHeader]!==null && row[bestHeader]!=='')o[key]=row[bestHeader];
+ }
+ o.id=String(o.id||uid());
+ // A recognized per-row status VALUE (e.g. a "Status" column reading
+ // "Wishlist" on one row and "Pending" on another, inside what's otherwise a
+ // single dedicated-name sheet) overrides the sheet-level default status;
+ // otherwise the existing sheet-identity-based status is used unchanged.
+ o.status=importStatusFromValue(o.status)||status;
+ o.quantity=(o.quantity===''||o.quantity===null||o.quantity===undefined)?'':o.quantity;
+ o.created_at=o.created_at||nowISO();o.updated_at=o.updated_at||nowISO();
+ return o;
+}
+function pickSheet(wb,names){for(const n of names){if(wb.SheetNames.includes(n))return n}return null}
+function importCellText(v){
+ if(v===null||v===undefined)return '';
+ if(v instanceof Date&&!isNaN(v.getTime()))return v.toISOString().slice(0,10);
+ return String(v).trim();
+}
+function importIsBlankRow(r){return !r||!r.some(v=>importCellText(v)!=='')}
+function importGradeLike(v){
+ const s=normalizeHeader(v).replace(/\s+/g,'');
+ return /^(pr|poor|fr|fair|ag|g|good|vg|f|fine|vf|xf|ef|au|unc|bu|proof|ms\d{1,2}|pf\d{1,2}|sp\d{1,2}|pcgs[a-z]*\d{1,2}|ngc[a-z]*\d{1,2})([+\-])?$/.test(s);
+}
+function importYearLike(v){
+ const s=importCellText(v);if(!s)return false;
+ const n=Number(s);return Number.isInteger(n)&&n>=1000&&n<=new Date().getFullYear()+2;
+}
+function importSmallInt(v){const n=Number(v);return Number.isInteger(n)&&n>0&&n<=500}
+function importCoinWords(v){
+ const s=normalizeHeader(v);
+ return /\b(coin|coins|euro|euros|cent|cents|dollar|dollars|franc|francs|pound|pounds|lira|lire|mark|marks|drachma|drachmi|drachmai|lepta|lepto|peseta|escudo|koruna|krona|krone|zloty|forint|lei|lev|denar|dinar|rouble|ruble|kopeck|νομισμα|νομισματα|ευρω|λεπτα|λεπτο|δραχμη|δραχμες|φραγκο|δολαρ|λιρα)\b/.test(s);
+}
+function importParsed(v){
+ try{return typeof parseCoinText==='function'?parseCoinText(importCellText(v)):{} }catch(e){return {}}
+}
+function importProfile(values){
+ const vals=values.map(importCellText).filter(Boolean).slice(0,250);const n=vals.length||1;
+ let years=0,countries=0,denoms=0,grades=0,smallInts=0,coinText=0,statuses=0,totalLen=0;
+ const uniq=new Set();
+ for(const v of vals){
+   totalLen+=v.length;uniq.add(normalizeHeader(v));
+   if(importYearLike(v))years++;
+   if(importGradeLike(v))grades++;
+   if(importSmallInt(v))smallInts++;
+   if(importCoinWords(v))coinText++;
+   if(importStatusLike(v))statuses++;
+   const p=importParsed(v);if(p.country||p.countryEN)countries++;if(p.denom)denoms++;
+ }
+ return {count:vals.length,yearRate:years/n,countryRate:countries/n,denomRate:denoms/n,gradeRate:grades/n,smallIntRate:smallInts/n,coinTextRate:coinText/n,statusRate:statuses/n,avgLen:totalLen/n,uniqueRate:uniq.size/n};
+}
+function importHeaderField(header){
+ let best=null,bestScore=0;
+ for(const [field,aliases] of Object.entries(HEADER_ALIASES)){
+   const s=headerMatchScore(header,aliases);if(s>bestScore){bestScore=s;best=field}
+ }
+ return bestScore>=.7?{field:best,score:bestScore}:null;
+}
+function importDetectHeaderRow(matrix){
+ let best={row:-1,score:0,matches:0};
+ const limit=Math.min(matrix.length,25);
+ for(let i=0;i<limit;i++){
+   const r=matrix[i]||[];let matches=0,score=0,textCells=0;
+   for(const v of r){
+     const s=importCellText(v);if(!s)continue;if(isNaN(Number(s)))textCells++;
+     // Genuine header labels are short words/phrases. Long free-text cells
+     // (item descriptions, titles) can accidentally CONTAIN a short alias as
+     // a substring — e.g. "...Holy Year/Jubilee..." contains "year", "Bi
+     // Metallic" contains "metal" — which previously caused a random DATA
+     // row deep in the sheet to be misdetected as the header row. Skipping
+     // long cells here keeps alias matching to plausible header labels only.
+     if(s.length>40)continue;
+     const m=importHeaderField(s);if(m){matches++;score+=m.score}
+   }
+   if(matches>=2)score+=Math.min(3,textCells*.15);
+   if(matches>best.matches||(matches===best.matches&&score>best.score))best={row:i,score,matches};
+ }
+ return best.matches>=2?best.row:-1;
+}
+function importBuildMapping(matrix,headerRow){
+ const maxCols=Math.min(80,Math.max(0,...matrix.slice(0,300).map(r=>(r||[]).length)));
+ const mapping={};const used=new Set();
+ if(headerRow>=0){
+   const headers=matrix[headerRow]||[];
+   const candidates=[];
+   for(let c=0;c<maxCols;c++){
+     const h=headers[c];
+     for(const [field,aliases] of Object.entries(HEADER_ALIASES)){
+       const score=headerMatchScore(h,aliases);if(score>=.7)candidates.push({field,col:c,score});
+     }
+   }
+   candidates.sort((a,b)=>b.score-a.score);
+   for(const x of candidates){if(mapping[x.field]===undefined&&!used.has(x.col)){mapping[x.field]=x.col;used.add(x.col)}}
+ }
+ const start=headerRow>=0?headerRow+1:0;
+ const profiles=[];
+ for(let c=0;c<maxCols;c++)profiles[c]=importProfile(matrix.slice(start,start+300).map(r=>(r||[])[c]));
+ function choose(field,scoreFn,minScore){
+   if(mapping[field]!==undefined)return;
+   let bestCol=-1,best=-1;
+   for(let c=0;c<maxCols;c++){if(used.has(c)||profiles[c].count<3)continue;const s=scoreFn(profiles[c],c);if(s>best){best=s;bestCol=c}}
+   if(bestCol>=0&&best>=minScore){mapping[field]=bestCol;used.add(bestCol)}
+ }
+ choose('year',p=>p.yearRate*1.1+(p.avgLen<=6?.08:0),.62);
+ choose('country',p=>p.avgLen<=28?p.countryRate*1.25+(p.avgLen<20?.15:0)-p.denomRate*.45-p.coinTextRate*.25:-1,.52);
+ choose('grade',p=>p.gradeRate*1.15+(p.avgLen<16?.08:0),.48);
+ choose('denomination',p=>p.avgLen<=28?p.denomRate*1.08+p.coinTextRate*.22-p.countryRate*.18:-1,.52);
+ choose('quantity',p=>p.smallIntRate*.75+(1-p.uniqueRate)*.28-(p.yearRate*.5),.82);
+ choose('variant',p=>Math.min(.55,p.avgLen/55)+p.coinTextRate*.45+p.denomRate*.20,.58);
+ // Status column: a column whose VALUES are mostly recognized
+ // OWNED/PENDING/WISHLIST/SOLD-equivalents (rather than trusting any
+ // particular header name — "Status"/"State" headers are themselves
+ // ambiguous with numismatic grade) enables per-row status splitting of a
+ // single master sheet (spec: "Wishlist inside a master sheet").
+ choose('status',p=>p.statusRate*1.3,.55);
+ return {mapping,profiles,start};
+}
+function importMappedCoin(row,mapping,status){
+ const c={};SCHEMA.forEach(k=>c[k]='');
+ const get=field=>mapping[field]===undefined?'':importCellText((row||[])[mapping[field]]);
+ for(const field of ['id','country','denomination','year','mint','variant','metal','grade','catalog_ref','certificate','quantity','buy_price','currency','vendor','order_date','received_date','notes','sale_price','sale_currency','sale_date','buyer','sale_notes','created_at','updated_at']){
+   if(mapping[field]!==undefined)c[field]=get(field);
+ }
+ const family=get('coin_family');
+ if(family){
+   if(c.denomination){
+     const a=normalizeHeader(c.denomination),b=normalizeHeader(family);if(!a.includes(b)&&!b.includes(a))c.denomination=`${c.denomination} ${family}`.trim();
+   }else c.denomination=family;
+ }
+ const rowText=(row||[]).map(importCellText).filter(Boolean).join(' | ');
+ const descText=c.variant||rowText;
+ const p=importParsed(descText+' '+rowText);
+ if(!c.country)c.country=p.country||p.countryEN||'';
+ // A 0 in the year column means "unknown" (e.g. ancient pieces), not year 0.
+ // Fall back to the description only: other cells (item codes) look like years.
+ if(c.year!==''&&Number(c.year)===0)c.year=(c.variant?importParsed(c.variant).year:'')||'';
+ else if(!c.year)c.year=p.year||'';
+ if(!c.denomination)c.denomination=p.denom||'';
+ if(!c.variant&&mapping.variant===undefined){
+   const textCells=(row||[]).map(importCellText).filter(v=>v&&isNaN(Number(v))).sort((a,b)=>b.length-a.length);
+   c.variant=textCells[0]||'';
+ }
+ c.id=String(c.id||uid());
+ // Row-level status column overrides the sheet-level default status when the
+ // cell's value is confidently recognized as OWNED/PENDING/WISHLIST/SOLD
+ // (or a reasonable Greek/English equivalent) — this is what makes a single
+ // master sheet with a Status column correctly split across CoinBids
+ // statuses instead of the whole sheet collapsing onto one status (spec:
+ // "Do not assign the entire sheet one status when reliable row-level
+ // status data exists").
+ const rowStatus=mapping.status!==undefined?importStatusFromValue(get('status')):null;
+ c.status=rowStatus||status;
+ const q=Number(c.quantity);c.quantity=Number.isFinite(q)&&q>0?q:1;
+ c.created_at=c.created_at||nowISO();c.updated_at=c.updated_at||c.created_at;
+ return c;
+}
+function importCoinRowScore(c,row){
+ let score=0;
+ if(c.country)score+=2;
+ if(c.denomination)score+=2;
+ if(c.year!==''&&c.year!==null&&c.year!==undefined)score+=1.5;
+ if(c.grade)score+=.45;
+ if(c.mint||c.metal||c.catalog_ref)score+=.4;
+ const t=(row||[]).map(importCellText).filter(Boolean).join(' ');
+ if(importCoinWords(t))score+=1;
+ if(c.variant&&c.variant.length>8)score+=.35;
+ return score;
+}
+function importAnalyzeSheet(wb,sheetName){
+ const ws=wb.Sheets[sheetName];
+ const matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true,blankrows:false});
+ if(!matrix.length)return null;
+ const headerRow=importDetectHeaderRow(matrix);const built=importBuildMapping(matrix,headerRow);const mapping=built.mapping;
+ const rows=[];let examined=0,coinish=0;
+ for(let i=built.start;i<matrix.length;i++){
+   const r=matrix[i]||[];if(importIsBlankRow(r))continue;examined++;
+   const c=importMappedCoin(r,mapping,'OWNED');const rs=importCoinRowScore(c,r);
+   if(rs>=3.1){rows.push(c);coinish++}
+ }
+ const validRate=examined?coinish/examined:0;const name=normalizeHeader(sheetName);
+ let score=validRate*32+Math.min(30,Math.log2(rows.length+1)*5);
+ for(const f of ['country','denomination','year'])if(mapping[f]!==undefined)score+=7;
+ for(const f of ['variant','grade','quantity'])if(mapping[f]!==undefined)score+=2;
+ if(/collection|coins?|inventory|stock|στοκ|συλλογ/.test(name))score+=13;
+ if(/order|pending|παραγγελ|wishlist|wish list|θελω|θέλω|sold|sales|πωλησ|auction|research|mint|shop|stat|grade|τιμες|τιμές/.test(name))score-=18;
+ if(rows.length<3)score-=30;
+ const confidence=Math.max(0,Math.min(99,Math.round(score)));
+ return {sheetName,matrix,headerRow,mapping,rows,examined,validRate,score,confidence};
+}
+function importChooseCollection(wb,announce){
+ const analyses=wb.SheetNames.map(n=>importAnalyzeSheet(wb,n)).filter(Boolean).sort((a,b)=>b.score-a.score);
+ const viable=analyses.filter(a=>a.rows.length>=3&&a.score>=42);
+ if(!viable.length)return {choice:null,analyses};
+ let choice=viable[0];
+ if(announce&&viable.length>1&&viable[1].score>=42&&Math.abs(viable[0].score-viable[1].score)<8){
+   const opts=viable.slice(0,3).map((a,i)=>`${i+1}. ${a.sheetName} — ${a.rows.length} probable coin records (${a.confidence}% confidence)`).join('\n');
+   const ans=prompt(`CoinBids found more than one possible coin collection:\n\n${opts}\n\nType 1, 2 or 3 to choose which sheet is your main collection.`, '1');
+   if(ans===null)return {choice:null,analyses,cancelled:true};
+   const idx=Math.max(0,Math.min(viable.slice(0,3).length-1,(parseInt(ans,10)||1)-1));choice=viable[idx];
+ }
+ return {choice,analyses};
+}
+function importAcquisitionEvidenceRate(analysis){
+ // Fraction of rows that show ANY real purchase evidence (a populated buy
+ // price, vendor, or order date — not just whether those COLUMNS exist).
+ // This lets a genuinely wishlist-shaped sheet (rows that are clearly coins,
+ // but nobody has paid for/ordered any of them yet) be recognized from its
+ // DATA even when its sheet name doesn't match any known wishlist keyword —
+ // without lowering the acceptance threshold, since this only adds a signal
+ // for sheets that already look coin-like.
+ const m=analysis.mapping||{};
+ const priceCol=m.buy_price,vendorCol=m.vendor,orderCol=m.order_date;
+ if(priceCol===undefined&&vendorCol===undefined&&orderCol===undefined)return null;
+ let withEvidence=0,total=0;
+ for(let i=analysis.headerRow+1;i<analysis.matrix.length;i++){
+   const r=analysis.matrix[i]||[];if(importIsBlankRow(r))continue;
+   total++;
+   const hasPrice=priceCol!==undefined&&importCellText(r[priceCol])!=='';
+   const hasVendor=vendorCol!==undefined&&importCellText(r[vendorCol])!=='';
+   const hasOrder=orderCol!==undefined&&importCellText(r[orderCol])!=='';
+   if(hasPrice||hasVendor||hasOrder)withEvidence++;
+ }
+ return total?withEvidence/total:null;
+}
+function importStatusSheetScore(analysis,status){
+ const name=normalizeHeader(analysis.sheetName);let score=0;
+ const terms={
+   PENDING:[/pending/,/await/,/order/,/ordered/,/orders/,/παραγγελ/,/αναμον/,/παραλαβ/],
+   WISHLIST:[/wishlist/,/wish list/,/wanted/,/want list/,/wantlist/,/targets?/,/desired/,/θελω/,/θέλω/,/επιθυμ/,/αναζητ/],
+   SOLD:[/sold/,/sales?/,/πωλησ/,/πωληθ/,/buyer/,/αγοραστ/]
+ };
+ let nameMatched=false;
+ for(const re of terms[status]||[])if(re.test(name)){score+=45;nameMatched=true;break}
+ // A useful auxiliary sheet must itself contain coin-like rows. The row-count
+ // bonus is capped lower than the name-match bonus so that a sheet explicitly
+ // named e.g. "WishList" cannot lose this role purely because some unrelated,
+ // bulkier sheet (a pricing/margin worksheet, a duplicate personal list, etc.)
+ // happens to contain more coin-shaped rows (spec: "an explicitly-named sheet
+ // beats a same-score-range unnamed one").
+ score+=Math.min(28,analysis.validRate*28)+Math.min(10,Math.log2(analysis.rows.length+1)*3);
+ // Header/content evidence helps when the user gave the sheet an arbitrary name.
+ const m=analysis.mapping||{};
+ if(status==='PENDING'){
+   if(m.order_date!==undefined)score+=16;if(m.vendor!==undefined)score+=5;if(m.received_date!==undefined)score+=3;
+   const evidenceRate=importAcquisitionEvidenceRate(analysis);
+   // Pending orders SHOULD show purchase evidence (they've been ordered,
+   // just not received yet) — reward that, unlike wishlist below.
+   if(evidenceRate!==null)score+=evidenceRate*10;
+ }
+ if(status==='WISHLIST'){
+   if(m.buy_price===undefined)score+=4;if(m.order_date===undefined)score+=3;
+   const evidenceRate=importAcquisitionEvidenceRate(analysis);
+   if(evidenceRate!==null){
+     // Rows with little/no purchase evidence (no price paid, no vendor, no
+     // order date) look like "not yet acquired" — this alone can carry a
+     // clearly coin-like, sparsely-filled sheet over the acceptance bar
+     // even when its name doesn't match any known wishlist keyword. A
+     // sheet that DOES show real purchase evidence gets little/no bonus
+     // here, so this does not loosen precision for genuinely-owned sheets.
+     score+=(1-evidenceRate)*22;
+   }else{
+     // No buy_price/vendor/order_date COLUMN exists in this sheet at all —
+     // itself a meaningful positive signal (an owned/pending sheet almost
+     // always tracks at least one of these somewhere), on top of the
+     // smaller per-column-absence bonuses just above.
+     score+=14;
+   }
+ }
+ if(status==='SOLD'){
+   // A "selling price" column alone is weak evidence — pricing/margin
+   // worksheets that recompute hypothetical resale numbers for items still
+   // in the collection also have one. Real sold logs almost always pair it
+   // with an actual sale EVENT marker (a date or a buyer), so only reward
+   // the full bonus when at least one of those is also present.
+   if(m.sale_price!==undefined){score+=(m.sale_date!==undefined||m.buyer!==undefined)?18:6}
+   if(m.sale_date!==undefined)score+=12;if(m.buyer!==undefined)score+=8;
+ }
+ return score;
+}
+function importDetectAuxiliarySheets(wb,excludeNames){
+ const excluded=new Set(excludeNames||[]);
+ const analyses=wb.SheetNames.filter(n=>!excluded.has(n)).map(n=>importAnalyzeSheet(wb,n)).filter(a=>a&&a.rows.length>0);
+ const chosen={PENDING:null,WISHLIST:null,SOLD:null};const used=new Set();
+ for(const status of ['PENDING','WISHLIST','SOLD']){
+   const ranked=analyses.filter(a=>!used.has(a.sheetName)).map(a=>({a,score:importStatusSheetScore(a,status)})).sort((x,y)=>y.score-x.score);
+   // Require strong evidence. It is safer to report zero than silently misclassify a second collection/statistics sheet.
+   if(ranked.length&&ranked[0].score>=55){chosen[status]=ranked[0].a;used.add(ranked[0].a.sheetName)}
+ }
+ return chosen;
+}
+function importRowsAsStatus(analysis,status){
+ const out=[];
+ for(let i=analysis.mapping?analysis.headerRow+1:0;i<analysis.matrix.length;i++){
+   const r=analysis.matrix[i]||[];if(importIsBlankRow(r))continue;
+   const c=importMappedCoin(r,analysis.mapping,status);
+   if(importCoinRowScore(c,r)>=3.1)out.push(c);
+ }
+ return out;
+}
+async function loadWorkbookFromArrayBuffer(data,opts){
+ opts=opts||{};const announce=opts.announce!==false;
+ if(typeof XLSX==='undefined'){if(announce)alert('The XLSX library did not load.');return false}
+ const wb=XLSX.read(data,{type:'array',cellDates:true});
+ let imported=[],used=[],newOffers=[];
+ // CoinBids-generated workbooks remain exactly round-trip safe.
+ const ownedApp=pickSheet(wb,['My Database','APP_Συλλογή']);
+ if(ownedApp){
+   // Even a familiar sheet name may come from a legacy/user workbook whose
+   // columns are not CoinBids' canonical SCHEMA. Run it through the same
+   // structure/content detector as arbitrary workbooks instead of blindly
+   // trusting headers. This preserves canonical round-trips while correctly
+   // parsing legacy fields such as "Νόμισμα / Χώρα".
+   const a=importAnalyzeSheet(wb,ownedApp);
+   if(a&&a.rows.length){imported.push(...a.rows);used.push(ownedApp)}
+   else{
+     const rows=XLSX.utils.sheet_to_json(wb.Sheets[ownedApp],{defval:'',raw:false});
+     imported.push(...rows.filter(r=>Object.values(r).some(v=>String(v).trim()!=='')).map(r=>rowToCoin(r,'OWNED')));used.push(ownedApp);
+   }
+ }else{
+   // Universal collection detection: inspect every sheet, infer its table structure,
+   // score coin-like records, then import the strongest collection candidate.
+   const detected=importChooseCollection(wb,announce);
+   if(detected.cancelled)return false;
+   if(!detected.choice){
+     if(announce){
+       const best=(detected.analyses||[]).slice(0,3).map(a=>`${a.sheetName}: ${a.rows.length} probable records, ${a.confidence}% confidence`).join('\n');
+       alert(`CoinBids could not identify a coin collection with enough confidence.\n\n${best||'No coin-like table was detected.'}\n\nYour existing CoinBids data was not changed.`);
+     }
+     return false;
+   }
+   imported.push(...detected.choice.rows);used.push(detected.choice.sheetName);
+ }
+ // Detect pending orders / wishlist / sold coins too. First keep exact CoinBids round-trip sheets;
+ // then semantically inspect every remaining sheet so arbitrary user workbook layouts also work.
+ const auxFound={PENDING:null,WISHLIST:null,SOLD:null};
+ for(const [status,names] of [['PENDING',XLSX_SHEET_MAP.PENDING],['WISHLIST',XLSX_SHEET_MAP.WISHLIST],['SOLD',XLSX_SHEET_MAP.SOLD]]){
+   const sn=pickSheet(wb,names);if(!sn||used.includes(sn))continue;used.push(sn);auxFound[status]=sn;
+   // Named Pending/Wishlist/Sold sheets are not assumed to use one fixed
+   // template. Parse their actual headers + cell contents, and only fall back
+   // to direct header mapping when the sheet has data but semantic analysis
+   // cannot recover coin rows. Empty dedicated sheets remain empty and block
+   // accidental reassignment of an unrelated sheet to that status.
+   const a=importAnalyzeSheet(wb,sn);
+   if(a&&a.rows.length)imported.push(...importRowsAsStatus(a,status));
+   else{
+     const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:'',raw:false});
+     imported.push(...rows.filter(r=>Object.values(r).some(v=>String(v).trim()!=='')).map(r=>rowToCoin(r,status)));
+   }
+ }
+ const autoAux=importDetectAuxiliarySheets(wb,used);
+ for(const status of ['PENDING','WISHLIST','SOLD']){
+   if(auxFound[status]||!autoAux[status])continue;
+   const a=autoAux[status];used.push(a.sheetName);auxFound[status]=a.sheetName;
+   imported.push(...importRowsAsStatus(a,status));
+ }
+ const rs=pickSheet(wb,['APP_Price Research • MA-Shops','APP_Price Research']);
+ if(rs){
+   const rows=XLSX.utils.sheet_to_json(wb.Sheets[rs],{defval:'',raw:false});
+   newOffers=rows.filter(r=>Object.values(r).some(v=>String(v).trim()!=='')).map(r=>({...r,id:String(r.id||uid()),price:Number(r.price)||0,shipping:(r.shipping===''||r.shipping==null)?null:Number(r.shipping)}));
+   used.push(rs);
+ }
+ if(!imported.length){if(announce)alert('No usable coin records were found. Your existing CoinBids data was not changed.');return false}
+ const seen=new Set();for(const c of imported){if(seen.has(c.id))c.id=uid();seen.add(c.id)}
+ coins=imported;offers=newOffers;save();saveOffers();
+ const owned=coins.filter(c=>c.status==='OWNED');const physical=owned.reduce((s,c)=>s+(Number(c.quantity)||0),0);
+ const pendingCount=coins.filter(c=>c.status==='PENDING').length;
+ const wishlistCount=coins.filter(c=>c.status==='WISHLIST').length;
+ const soldCount=coins.filter(c=>c.status==='SOLD').length;
+ if(announce)alert(`Import complete.\nDetected collection: ${used[0]||'—'}\nCollection: ${owned.length} records\nPhysical pieces: ${physical}\nPending orders: ${pendingCount}\nWishlist: ${wishlistCount}\nSold: ${soldCount}\n\nImported sheets: ${used.join(', ')||'none'}`);
+ return true;
+}
+async function importXLSX(file){
+ const data=await file.arrayBuffer();
+ await loadWorkbookFromArrayBuffer(data,{announce:true});
+}
+
+function coinRows(status){return coins.filter(c=>c.status===status).map(c=>{const o={};SCHEMA.forEach(k=>o[k]=c[k]??'');return o})}
+function buildWorkbook(){
+ const wb=XLSX.utils.book_new();
+ const defs=[['My Database','OWNED'],['APP_Αναμονή','PENDING'],['APP_Wishlist','WISHLIST'],['APP_Πωλήσεις','SOLD']];
+ defs.forEach(([name,status])=>{
+   const rows=coinRows(status), ws=XLSX.utils.json_to_sheet(rows,{header:SCHEMA});
+   XLSX.utils.book_append_sheet(wb,ws,name);
+ });
+ const research=XLSX.utils.json_to_sheet(offers.map(o=>({...o})));
+ XLSX.utils.book_append_sheet(wb,research,'APP_Price Research • MA-Shops');
+ return wb;
+}
+$('importBtn').onclick=()=> $('fileInput').click();
+$('fileInput').onchange=async e=>{const f=e.target.files[0];if(f){await importXLSX(f);e.target.value=''}};
+$('exportBtn').onclick=()=>{
+ if(typeof XLSX==='undefined')return alert('The XLSX library did not load.');
+ XLSX.writeFile(buildWorkbook(),'CoinBids_Master.xlsx');
+};
+$('saveBackBtn').onclick=()=>{alert('This downloads a new XLSX file with your current data. It cannot write back to the file you originally opened — replace your previous file with this download.');$('exportBtn').click()};
+
+
+$('resetBtn').onclick=async()=>{
+  if(currentAuthUser){
+    // For a signed-in account, Supabase is authoritative — "reset" here means
+    // reload the account's real cloud data (discarding any not-yet-synced
+    // local changes), never delete it. Deleting the whole cloud collection
+    // needs its own explicit, separate action, not this button.
+    if(!confirm('Reload your CoinBids collection from your account? Any local changes not yet saved will be discarded.'))return;
+    coins=[];offers=[];
+    await loadUserDataFromSupabase(currentAuthUser);
+    return;
+  }
+  if(!confirm('Delete your CoinBids collection, wishlist, sales and saved research from this browser?')) return;
+  coins=[];offers=[];_syncedClientIds=new Set();
+  try{
+    [STORAGE_COINS,STORAGE_OFFERS,LOCAL_OWNER_KEY,...RETIRED_STORAGE_KEYS].forEach(k=>localStorage.removeItem(k));
+  }catch(e){}
+  renderAll();renderOffers();
+};
+
+
+if($('rFreeText')){
+ $('rFreeText').addEventListener('input',()=>{
+   const t=parseCoinText($('rFreeText').value);
+   $('rCountry').value=t.countryEN||t.country;
+   $('rDenom').value=t.denom;
+   $('rYear').value=t.year;
+   $('rVariant').value=t.variant;
+ });
+}
+$('schemaBox').textContent=SCHEMA.join(', ');
+$('apiEndpoint').value=localStorage.getItem('coinbids_api_endpoint')||localStorage.getItem('numisvault_api_endpoint')||defaultApiEndpoint();
+$('saveSettings').onclick=()=>{localStorage.setItem('coinbids_api_endpoint',$('apiEndpoint').value.trim());alert('Settings saved locally.')};
+
+if($('testConnBtn')) $('testConnBtn').onclick=async()=>{
+  const box=$('testConnResult');
+  const ep=($('apiEndpoint').value||'').trim()||defaultApiEndpoint();
+  let healthUrl;
+  try{ healthUrl=new URL('/health', ep).toString(); }catch(e){ box.innerHTML='<span style="color:var(--red)">Invalid endpoint URL.</span>'; return; }
+  box.textContent='Checking connection...';
+  try{
+    const t0=performance.now();
+    const res=await fetch(healthUrl,{method:'GET'});
+    const ms=Math.round(performance.now()-t0);
+    if(!res.ok){ box.innerHTML=`<span style="color:var(--red)">The backend responded but with an error: HTTP ${res.status}</span>`; return; }
+    const data=await res.json().catch(()=>({}));
+    box.innerHTML=`<span style="color:var(--green)">✓ The backend is running and responding</span> (${ms}ms) — ${esc(JSON.stringify(data))}`;
+  }catch(err){
+    box.innerHTML=`<span style="color:var(--red)">✗ Not connected.</span> Make sure you ran <b>START_COINBIDS.bat</b> and that its console window is still open (no errors). Endpoint tested: <span class="mono">${esc(healthUrl)}</span>`;
+  }
+};
+
 function parseComparableAmounts(){
  const el=$('aComparables');
  if(!el)return [];
