@@ -1921,12 +1921,24 @@ def extract_mashops_physical_specs_from_html(html_text, source_url=None):
     }
 
     metal=None
-    mm=re.search(r"(?:material|metal|metall|mati[eè]re|materiale)\s*[:\-]?\s*([A-Za-zÀ-ÿ]+)",text,re.I)
+    base_metal=None
+    mm=re.search(r"(?:material|metal|metall|mati[eè]re|materiale)\s*[:\-]?\s*([A-Za-zÀ-ÿ]+(?:[-‑][A-Za-zÀ-ÿ]+)?)",text,re.I)
     if mm:
-        metal=metal_aliases.get(norm(mm.group(1)))
-    if not metal:
+        label=mm.group(1)
+        metal=metal_aliases.get(norm(label.split()[0].split("-")[0]))
+        if not metal:
+            # An explicit non-precious material (Nickel, Copper, Kupfer...)
+            # settles the question. Never fall back to scanning the page:
+            # menus and "related items" say "Silver"/"Gold" on every page.
+            base_metal=label.strip().title()
+    if not metal and not mm:
+        # No material label at all: look only at the item's own heading, and
+        # never at the ambiguous short words "or"/"golden".
+        heading=" ".join(t.get_text(" ",strip=True) for t in soup.find_all(["h1","title"])[:2])
         for raw,canon in metal_aliases.items():
-            if re.search(rf"\b{re.escape(raw)}\b",text,re.I):
+            if raw in ("or","golden"):
+                continue
+            if re.search(rf"\b{re.escape(raw)}\b",heading,re.I):
                 metal=canon
                 break
 
@@ -1950,6 +1962,10 @@ def extract_mashops_physical_specs_from_html(html_text, source_url=None):
         r"\(\s*([0-9]+(?:[.,][0-9]+)?)\s*g\s*(?:fine|fein)\s*\)",
     ],0.01,1000)
 
+    if base_metal and fineness is not None:
+        # A fineness printed elsewhere on the page cannot belong to a
+        # declared base-metal coin.
+        fineness=None
     if weight is None and diameter is None and metal is None and fineness is None:
         return None
 
@@ -1964,6 +1980,8 @@ def extract_mashops_physical_specs_from_html(html_text, source_url=None):
             composition=f"{metal} ({fineness/1000:.4f})"
     elif metal:
         composition=metal
+    elif base_metal:
+        composition=base_metal
 
     fine_g=(weight*float(fineness)/1000.0) if weight is not None and fineness is not None else printed_fine_g
 
