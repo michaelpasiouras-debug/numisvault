@@ -60,4 +60,14 @@ assert.ok(/Number\(c\.year\)===0\)c\.year=\(c\.variant\?importParsed\(c\.variant
   assert.strictEqual(f('2', 'δραχμή', '2 δραχμές'), null, 'whole units unchanged');
 }
 
+// 5. Empty quantity (or 0) in an OWNED sheet with a quantity column = 0 pieces,
+//    and it survives export -> re-import. Rows elsewhere still default to 1.
+assert.ok(html.includes("if(ownedQtyColumn&&(qRaw===''||q===0))c.quantity=0;"), 'owned blank/0 quantity must import as 0');
+assert.ok(html.includes("else c.quantity=Number.isFinite(q)&&q>0?q:1;"), 'other rows default to 1');
+
+// 6. An empty APP_Αναμονή template does not hide the user's own orders sheet,
+//    while empty Wishlist/Sold templates still block auto-detection.
+assert.ok(html.includes("if(imported.length===before&&status==='PENDING')auxFound[status]=null;"),
+  'empty pending template must not block a filled orders sheet');
+
 console.log('xlsx import contract: OK');
