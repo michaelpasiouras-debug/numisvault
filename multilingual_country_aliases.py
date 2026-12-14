@@ -32,7 +32,7 @@ ALIASES={
 'North Macedonia':['north macedonia','macedonia del norte','nordmazedonien','macedoine du nord','macédoine du nord','macedonia del nord','noord macedonie','noord-macedonië','severna makedonija'],
 'Albania':['albania','shqiperia','shqipëria','albanien','albanie','albanië'],
 'Cyprus':['cyprus','kypros','κύπρος','zypern','chypre','cipro','chipre','cypr'],
-'Malta':['malta'],
+'Malta':['malta','malte','maltese','μάλτα','μαλτα'],
 'Ireland':['ireland','eire','éire','irland','irlande','irlanda','ierland','irlandia','irsko'],
 'Denmark':['denmark','danmark','dänemark','danemark','danemarca','denemarken','dania','dansko'],
 'Sweden':['sweden','sverige','schweden','suede','suède','svezia','suecia','zweden','szwecja','svedsko','švédsko'],
@@ -52,8 +52,9 @@ ALIASES={
 'Kosovo':['kosovo','kosova'],
 'Liechtenstein':['liechtenstein'],
 'Monaco':['monaco','monako'],
-'San Marino':['san marino'],
-'Vatican City':['vatican city','vatican','vatikanstadt','cite du vatican','cité du vatican','citta del vaticano','città del vaticano','ciudad del vaticano','vaticaanstad'],
+'San Marino':['san marino','saint-marin','saint marin','sammarinese','σαν μαρίνο','σαν μαρινο'],
+'Andorra':['andorra','andorre','principat d andorra','ανδόρα','ανδορα'],
+'Vatican City':['vatican city','vatican','vatikan','vatikanstadt','vaticano','vaticaan','watykan','βατικανό','βατικανο','cite du vatican','cité du vatican','citta del vaticano','città del vaticano','ciudad del vaticano','vaticaanstad'],
 }
 
 # IMPORTANT: this module must not re-normalize arbitrary coin text. The resolver

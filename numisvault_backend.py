@@ -1708,14 +1708,16 @@ def enrich_offer_from_item_page(offer, ship_to_country="Greece", use_geo_proxy=F
     print(f"[geo-fetch] enrich_offer_from_item_page ENTER url={url} target={ship_to_country} use_geo_proxy={use_geo_proxy}")
     dest_pattern,dest_iso,dest_display=destination_pattern_and_iso(ship_to_country)
     try:
+        # No geo-targeted proxy is implemented (fetch_geo_targeted never
+        # existed), so use_geo_proxy=True must not raise NameError: it falls
+        # back to the same direct GET.
         if use_geo_proxy:
-            r,geo_targeted=fetch_geo_targeted(url,dest_iso)
-        else:
-            geo_targeted=False
-            try:
-                r=SESSION.get(url,timeout=12,allow_redirects=True)
-            except Exception:
-                r=None
+            print("[geo-fetch] geo proxy requested but not configured; using direct GET")
+        geo_targeted=False
+        try:
+            r=SESSION.get(url,timeout=12,allow_redirects=True)
+        except Exception:
+            r=None
         # If ScrapingBee wasn't used/available and the plain page doesn't
         # already confirm the target destination, fall back to the old
         # zero-cost URL-parameter guess as a last resort — costs nothing,

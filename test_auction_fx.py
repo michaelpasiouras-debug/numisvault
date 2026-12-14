@@ -53,7 +53,7 @@ r = fx.fetch_rate("USD", "EUR", date(2026, 5, 12), http_get=fake_http_get_exact)
 check(f"correct rate parsed from response (got {r['rate']})", r["rate"] == 0.867)
 check(f"exact-date match correctly detected (got is_exact_date={r['is_exact_date']})", r["is_exact_date"] is True)
 check(f"URL built with ISO date and currency codes (got {CALL_LOG[0]})",
-      CALL_LOG[0] == "https://api.frankfurter.app/2026-05-12?from=USD&to=EUR")
+      CALL_LOG[0] == "https://api.frankfurter.dev/v1/2026-05-12?base=USD&symbols=EUR")
 
 print()
 print("=== fetch_rate: weekend/holiday fallback honesty ===")

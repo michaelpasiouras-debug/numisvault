@@ -68,6 +68,43 @@ AMBIGUOUS_SHORT_ALIASES={"no","is","it","be","at","us","by","me","all","or","an"
 # single word.
 AMBIGUOUS_VISUAL_DENOMINATION_WORDS={"eagle","crown","sovereign"}
 
+# Modern bullion series. Their face value depends on the series, the metal and
+# the weight, NOT on the design word: an "American Silver Eagle" is a $1 coin
+# and a 1/10 oz "Gold Eagle" is a $5 coin, while the bare special alias
+# "eagle" means the historic $10 gold Eagle. Without this table "American
+# Silver Eagle 1 oz 2020" auto-resolved, with full confidence, to a $10 coin.
+# Only series whose issuing country exists in the resolver database are
+# listed. "from" is the first year of each metal in the series; an earlier
+# year means the text describes a different (historic) coin and the table is
+# not applied.
+BULLION_SERIES=[
+    {"name":"American Eagle","country":"US","currency":"USD",
+     "pattern":r"(?<![a-z])(?:american\s+(?:silver\s+|gold\s+|platinum\s+)?eagles?|(?:silver|gold|platinum|silber)\s+eagles?)(?![a-z])",
+     "from":{"silver":1986,"gold":1986,"platinum":1997},
+     "faces":{"silver":{1.0:1},"gold":{1.0:50,0.5:25,0.25:10,0.1:5},"platinum":{1.0:100,0.5:50,0.25:25,0.1:10}},
+     "unit":r"(?:usd|dollars?|dollar)"},
+    {"name":"Maple Leaf","country":"CA","currency":"CAD",
+     "pattern":r"(?<![a-z])maple\s*leaf(?![a-z])",
+     "from":{"silver":1988,"gold":1979,"platinum":1988},
+     "faces":{"silver":{1.0:5},"gold":{1.0:50,0.5:20,0.25:10,0.1:5},"platinum":{1.0:50}},
+     "unit":r"(?:cad|dollars?|dollar)"},
+    {"name":"Britannia","country":"GB","currency":"GBP",
+     "pattern":r"(?<![a-z])britannia(?![a-z])",
+     "from":{"silver":1997,"gold":1987,"platinum":2018},
+     "faces":{"silver":{1.0:2},"gold":{1.0:100,0.5:50,0.25:25,0.1:10},"platinum":{1.0:100}},
+     "unit":r"(?:gbp|pounds?)"},
+    {"name":"Vienna Philharmonic","country":"AT","currency":"EUR",
+     "pattern":r"(?<![a-z])(?:philharmoni[a-z]*|philharmonic)(?![a-z])",
+     "from":{"silver":2008,"gold":2002,"platinum":2016},
+     "faces":{"silver":{1.0:1.5},"gold":{1.0:100,0.5:50,0.25:25,0.1:10},"platinum":{1.0:100}},
+     "unit":r"(?:eur|euro)"},
+]
+BULLION_METAL_WORDS={
+    "silver":("silver","silber","argento","plata","zilver","argent","asim"),
+    "gold":("gold","oro","goud","chrys"),
+    "platinum":("platinum","platin","platine","platino"),
+}
+
 class CoinIdentityResolver:
     def __init__(self, db_path=DB_PATH, issue_db_path=ISSUE_DB_PATH):
         self.db=json.loads(Path(db_path).read_text(encoding="utf-8"))
@@ -635,6 +672,14 @@ class CoinIdentityResolver:
                 extra.append(x)
         candidates=sorted(list(by_core.values())+extra,key=lambda x:x["confidence"],reverse=True)
 
+        # Modern bullion series (Silver/Gold Eagle, Maple Leaf, Britannia,
+        # Philharmonic): face value comes from series + metal + weight. Replace
+        # the same-country candidates that the design word alone produced.
+        bullion=self._bullion_candidates(latin,year)
+        if bullion:
+            bcc={b["country_code"] for b in bullion}
+            candidates=bullion+[x for x in candidates if x["country_code"] not in bcc]
+
         # Country-name coverage and monetary-history coverage are separate.
         # A missing catalogue entry must never authorize replacing an explicitly
         # named country with another country's shared currency (dollar/dinar).
@@ -701,6 +746,49 @@ class CoinIdentityResolver:
             "variants":variants_found,
             "negative_flags":negative_flags
         }
+
+    def _bullion_candidates(self,latin,year):
+        """Candidates for modern bullion series, or [] when the text does not
+        describe one. Never invents a series: the series name must be present."""
+        for series in BULLION_SERIES:
+            if not re.search(series["pattern"],latin):continue
+            c=next((x for x in self.countries if x["code"]==series["country"]),None)
+            cur=next((x for x in (c or {}).get("currencies",[]) if x["code"]==series["currency"]),None) if c else None
+            if not c or not cur:return []
+            metals=[m for m,words in BULLION_METAL_WORDS.items() if any(re.search(r"(?<![a-z])"+w,latin) for w in words)]
+            if len(metals)>1:metals=[]
+            weight=None
+            wm=re.search(r"(\d+\s*/\s*\d+|\d+(?:[.,]\d+)?)\s*(?:oz|ozt|ounces?|unzen?|onzas?|onces?)(?![a-z])",latin)
+            if wm:
+                w=wm.group(1).replace(" ","").replace(",",".")
+                try:weight=round(float(w.split("/")[0])/float(w.split("/")[1]),4) if "/" in w else float(w)
+                except (ValueError,ZeroDivisionError):weight=None
+            face_m=re.search(r"(?<![a-z0-9./])(\d+(?:[.,]\d+)?)\s*"+series["unit"]+r"(?![a-z])",latin) or re.search(series["unit"]+r"\s*(\d+(?:[.,]\d+)?)(?![0-9/])",latin)
+            face=float(face_m.group(1).replace(",",".")) if face_m else None
+            options=[]
+            for metal in (metals or ["silver","gold"]):
+                faces=series["faces"].get(metal,{})
+                start=series["from"].get(metal)
+                if year and start and year<start:continue
+                if face is not None:
+                    hits=[(wt,f) for wt,f in faces.items() if abs(f-face)<1e-9]
+                    if weight is not None:hits=[(wt,f) for wt,f in hits if abs(wt-weight)<1e-6]
+                elif weight is not None:
+                    hits=[(weight,faces[weight])] if weight in faces else []
+                else:
+                    hits=[(1.0,faces[1.0])] if 1.0 in faces else []
+                for wt,f in hits:options.append((metal,wt,f))
+            if not options:return []
+            definite=len(options)==1 and (face is not None or (bool(metals) and (weight is not None or metals==["silver"])))
+            score=.97 if definite else (.80 if len(options)==1 else .70)
+            out=[]
+            for metal,wt,f in options:
+                frac={1.0:"1",0.5:"1/2",0.25:"1/4",0.1:"1/10"}.get(wt,str(wt))
+                cand=self._candidate(c,cur,f,year,score,["bullion series: %s (%s, %s oz)"%(series["name"],metal,frac)])
+                cand["bullion"]={"series":series["name"],"metal":metal,"weight_oz":wt}
+                out.append(cand)
+            return out
+        return []
 
     def _candidate(self,c,currency,denomination,year,score,reasons):
         return {

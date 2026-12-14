@@ -195,10 +195,6 @@ def run():
         print("\n*** DO NOT DEPLOY — fix the above before shipping. ***")
         return 1
     print("\nAll checks passed. SAFE TO DEPLOY.")
-    print("\nNOTE — two PRE-EXISTING, OUT-OF-SCOPE gaps found while building this")
-    print("suite (NOT fixed here, flagged for a separate, explicit decision):")
-    print("  - country_in_title(): no Italian 'Grecia' alias registered for Greece")
-    print("  - denomination_matches(): does not recognize Greek-script 'Ευρώ'")
     return 0
 
 

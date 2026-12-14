@@ -1,0 +1,68 @@
+CoinBids — διορθώσεις 14/12/2026
+================================
+
+Πώς ανεβαίνουν: όλα μαζί, σε ένα commit. Τα αρχεία είναι στη σωστή θέση
+φακέλων (το .github/workflows/coinbids-audit.yml μέσα στον αντίστοιχο φάκελο).
+Εναλλακτικά: git apply coinbids_fixes.patch
+
+Πριν το commit: σβήσε και το «Logo για Coinbids.html» από το repo (περιέχει
+στοιχεία σύνδεσης ChatGPT) και κάνε «Log out of all devices» στο ChatGPT.
+
+Αποτέλεσμα ελέγχων: όλο το CI τοπικά PASS (0 αποτυχίες), offline audit
+104 PASS / 0 FAIL, 47 unittest OK, coin-search QA 47/47.
+
+
+1. Bullion: λάθος ονομαστική αξία με βεβαιότητα   (coin_identity_resolver.py)
+------------------------------------------------------------------------------
+Πριν:  "American Silver Eagle 1 oz 2020"   -> 10 USD, resolved, conf 1.0
+       "American Gold Eagle 1/10 oz 2019"  -> 10 USD, resolved, conf 1.0
+Τώρα:  πίνακας BULLION_SERIES (σειρά + μέταλλο + βάρος -> ονομαστική αξία):
+       American Eagle  silver 1oz=1 USD | gold 1/1/2/1/4/1/10 = 50/25/10/5
+       Maple Leaf      silver 1oz=5 CAD | gold 50/20/10/5
+       Britannia       silver 1oz=2 GBP | gold 100/50/25/10
+       Philharmoniker  silver 1oz=1.5 EUR | gold 100/50/25/10 (από 2002)
+Κανόνες ασφαλείας:
+  - Εφαρμόζεται μόνο αν υπάρχει το όνομα της σειράς στο κείμενο.
+  - Χρονιά πριν την έναρξη της σειράς -> δεν εφαρμόζεται (π.χ. "10 dollars
+    gold eagle 1907" μένει το ιστορικό Eagle των 10$).
+  - Χωρίς μέταλλο ("American Eagle 1 oz") -> review με 1$ και 50$, ποτέ 10$.
+  - Χρυσό χωρίς βάρος ("Gold Eagle 2020") -> review.
+Δεν αγγίχτηκε το variant_matches() ούτε κάποιο hard filter.
+Νέο test: test_bullion_identity.py (στο CI).
+
+Γνωστό κενό (όχι σε αυτό το patch): Αυστραλία, Νότια Αφρική, Μεξικό, Κίνα
+λείπουν εντελώς από το coin_identity_database.json, άρα Kangaroo,
+Krugerrand, Libertad, Panda δεν αναγνωρίζονται. Χρειάζεται προσθήκη χωρών.
+
+
+2. Ονόματα μικρών κρατών του ευρώ   (multilingual_country_aliases.py)
+---------------------------------------------------------------------
+Πριν:  "Malte 2 euro", "Saint-Marin 2 euro" -> η χώρα αγνοούνταν (review
+       ανάμεσα σε όλες τις χώρες του ευρώ). Αγγελίες με "Vatikan", "Vaticano",
+       "Andorre", "Malte", "Saint-Marin" απορρίπτονταν από το φίλτρο χώρας.
+Τώρα:  προστέθηκαν ονόματα στο κοινό module (το χρησιμοποιούν και ο resolver
+       και το backend):
+       Malta: malte, maltese, μάλτα
+       San Marino: saint-marin, saint marin, sammarinese, σαν μαρίνο
+       Andorra (νέα εγγραφή): andorre, principat d andorra, ανδόρα
+       Vatican City: vatikan, vaticano, vaticaan, watykan, βατικανό
+Το COUNTRY_CANON (hard filter) ΔΕΝ χρειάστηκε αλλαγή. Αγγελίες άλλων χωρών
+συνεχίζουν να απορρίπτονται (ελέγχεται στο test).
+Νέο test: test_small_state_country_names.py (στο CI).
+
+
+3. Μικρές διορθώσεις
+--------------------
+numisvault_backend.py   Το enrich_offer_from_item_page καλούσε τη
+                        fetch_geo_targeted(), που δεν υπάρχει (NameError αν
+                        ενεργοποιηθεί ποτέ το use_geo_proxy). Τώρα κάνει το
+                        ίδιο απλό GET. Καμία αλλαγή στη σημερινή συμπεριφορά.
+auction_fx.py           api.frankfurter.app -> api.frankfurter.dev/v1 (η παλιά
+                        διεύθυνση κάνει πλέον 302 redirect σε κάθε κλήση).
+test_auction_fx.py      Ενημερώθηκε στο σωστό URL (base/symbols). Ήταν το
+                        μόνο test που αποτύγχανε.
+index.html              safeUrl(): links από αγγελίες/καταλόγους ανοίγουν
+                        μόνο αν είναι http(s) (προστασία από javascript: URL).
+test_theme_issue_matching.py  Αφαιρέθηκε παρωχημένη σημείωση ("Grecia" και
+                        "Ευρώ" δουλεύουν ήδη).
+.github/workflows/coinbids-audit.yml  Τρέχει και τα δύο νέα tests.

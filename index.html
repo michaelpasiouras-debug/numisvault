@@ -498,6 +498,9 @@ function getApiEndpoint(){
 }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+// Links from scraped listings/catalogues: allow only http(s) targets, so a
+// hostile listing URL (javascript:, data:) can never run in the page.
+const safeUrl=u=>{const v=String(u??'').trim();return /^https?:\/\//i.test(v)?v:'#'};
 const nowISO=()=>new Date().toISOString();
 function uid(){return 'C'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase()}
 function persistLocalCache(userId){
@@ -1455,7 +1458,7 @@ function renderSpecCandidatePicker(container,candidates,note,onConfirm){
         c.id!=null?`Numista #${esc(c.id)}`:''].filter(Boolean).join(' • ')+
      `</div>`+
      (missing.length?`<div class="warn" style="margin-top:4px">Missing in catalogue: ${esc(missing.join(', '))}</div>`:'')+
-     (c.url?`<a class="searchlink" href="${esc(c.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Catalogue source</a>`:'')+
+     (c.url?`<a class="searchlink" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Catalogue source</a>`:'')+
      `</div></label>`;
  };
  container.innerHTML='<strong>Several catalogue issues match this search.</strong>'+
@@ -1546,7 +1549,7 @@ async function fetchCatalogLookup(endpoint,t,researchToken,selectedId=null){
    }
    if(Array.isArray(m.spec_source_urls) && m.spec_source_urls.length){
      html+=`<div style="margin-top:8px"><strong>Consensus evidence:</strong> `+
-       m.spec_source_urls.slice(0,8).map((u,i)=>`<a class="searchlink" href="${esc(u)}" target="_blank" rel="noopener">MA-Shops #${i+1}</a>`).join(' ')+`</div>`;
+       m.spec_source_urls.slice(0,8).map((u,i)=>`<a class="searchlink" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">MA-Shops #${i+1}</a>`).join(' ')+`</div>`;
      if(m.spec_evidence_by_field){
        const rows=[];
        for(const [field,items] of Object.entries(m.spec_evidence_by_field)){
@@ -1557,7 +1560,7 @@ async function fetchCatalogLookup(endpoint,t,researchToken,selectedId=null){
        if(rows.length) html+=`<details style="margin-top:8px"><summary>Show specification evidence</summary><div class="muted" style="margin-top:6px">${rows.map(esc).join('<br>')}</div></details>`;
      }
    }else if(m.url){
-     html+=`<div style="margin-top:8px"><a class="searchlink" href="${esc(m.url)}" target="_blank" rel="noopener">Open specification source</a></div>`;
+     html+=`<div style="margin-top:8px"><a class="searchlink" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">Open specification source</a></div>`;
    }
    box.innerHTML=html;
    // Metal Intelligence: parse the verified composition string (e.g.
@@ -2046,7 +2049,7 @@ function renderOffers(){
    const ship=shippingLabel(o);
    const total=offerComparableTotal(o);
    const matchBadge=(o.identity_match_score!=null)?` <span class="muted" style="font-size:11px">· match ${Math.round(o.identity_match_score)}/100</span>`:'';
-   return `<div class="offer"><div><span class="offer-rank">${idx+1}</span><b>${esc(o.source)}</b><div class="muted" style="font-size:11px">${esc(o.title||'')}${matchBadge}</div></div><div><span class="muted">Item</span><br>${money(o.price,o.currency)}</div><div><span class="muted">Shipping</span><br>${ship}</div><div>${Number.isFinite(total)?`<b>${include?'Total':'Compare'}: ${money(total,o.currency)}</b><br>`:''}${o.url?`<a class="searchlink" href="${esc(o.url)}" target="_blank" rel="noopener">Open listing</a>`:'—'}</div><button class="small danger" onclick="deleteOffer('${o.id}')">×</button></div>`;
+   return `<div class="offer"><div><span class="offer-rank">${idx+1}</span><b>${esc(o.source)}</b><div class="muted" style="font-size:11px">${esc(o.title||'')}${matchBadge}</div></div><div><span class="muted">Item</span><br>${money(o.price,o.currency)}</div><div><span class="muted">Shipping</span><br>${ship}</div><div>${Number.isFinite(total)?`<b>${include?'Total':'Compare'}: ${money(total,o.currency)}</b><br>`:''}${o.url?`<a class="searchlink" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Open listing</a>`:'—'}</div><button class="small danger" onclick="deleteOffer('${o.id}')">×</button></div>`;
  }).join('');
 }
 function shippingLabel(o){
@@ -2440,7 +2443,7 @@ if($('aAnalyze')) $('aAnalyze').onclick=async()=>{
    const evidenceNote=realized.length?`${realized.length} realized comparables + ${dealerSample.length} strict dealer-market matches. The validated purchase anchor caps auction ceilings.`:`No realized auction comparables were supplied. Fair value uses ${dealerSample.length} strict identity-validated dealer match(es) and, in buy mode, is capped by the canonical validated purchase anchor${Number.isFinite(priceResearchBestAllIn)?' from Price Research':''}. Confidence is deliberately low.`;
    const evidenceHtml=`<details style="margin-top:10px"><summary style="cursor:pointer;color:#f0d38b">Why? / Evidence used</summary><div style="margin-top:8px;font-size:13px">`+
      `<div><b>Method:</b> ${realized.length?'Weighted mainly toward user-supplied realized auction comparables (80%); a broader validated dealer-market sample is the secondary anchor (20%). The two cheapest listings are not used as the entire valuation sample.':'Median/quantiles of a broader relevance-ranked validated MA-Shops sample after simple IQR outlier filtering. The two cheapest listings are shown separately as purchase anchors; no realized sales were supplied.'}</div>`+
-     (knownAnchorOffers.length?`<div style="margin-top:6px"><b>Known delivered purchase anchors (${knownAnchorOffers.length}):</b><br>`+knownAnchorOffers.map(o=>`— ${esc(o.title||'MA-Shops listing')}: ${money(o.total,o.currency)}${o.identity_match_score!=null?` · match ${Math.round(o.identity_match_score)}/100`:''}${o.url?` — <a class="searchlink" href="${esc(o.url)}" target="_blank" rel="noopener">open</a>`:''}`).join('<br>')+`</div>`:'')+
+     (knownAnchorOffers.length?`<div style="margin-top:6px"><b>Known delivered purchase anchors (${knownAnchorOffers.length}):</b><br>`+knownAnchorOffers.map(o=>`— ${esc(o.title||'MA-Shops listing')}: ${money(o.total,o.currency)}${o.identity_match_score!=null?` · match ${Math.round(o.identity_match_score)}/100`:''}${o.url?` — <a class="searchlink" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">open</a>`:''}`).join('<br>')+`</div>`:'')+
      (unknownShippingOffers.length?`<div class="muted" style="margin-top:6px"><b>Excluded from delivered-price valuation because shipping is unknown:</b><br>`+unknownShippingOffers.map(o=>`— ${esc(o.title||'MA-Shops listing')}: ${money(o.price,o.currency)} + shipping unknown`).join('<br>')+`</div>`:'')+
      (dealerSample.length?`<div style="margin-top:6px"><b>Dealer market sample (${dealerSample.length} after outlier filtering):</b> ${dealerSample.map(x=>money(x,$('aCurrency').value)).join(', ')}<br><b>Dealer median:</b> ${money(marketMed,$('aCurrency').value)}</div>`:'')+
      (realized.length?`<div style="margin-top:6px"><b>Realized comparables entered (${realized.length}):</b> ${realized.map(x=>money(x,$('aCurrency').value)).join(', ')}</div>`:'')+

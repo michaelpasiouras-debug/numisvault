@@ -14,7 +14,7 @@ try:
 except Exception:
     _requests = None
 
-FRANKFURTER_BASE = "https://api.frankfurter.app"
+FRANKFURTER_BASE = "https://api.frankfurter.dev/v1"  # api.frankfurter.app now 302-redirects here
 _TIMEOUT_SECONDS = 6
 _RATE_CACHE = {}
 _CACHE_LOCK = threading.Lock()
