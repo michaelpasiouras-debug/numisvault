@@ -67,5 +67,53 @@ class BullionSeriesIdentity(unittest.TestCase):
         self.assert_coin("Greece 2 euro 2022", "GR", "EUR", 2)
 
 
+class MoreBullionCountries(unittest.TestCase):
+    """Kangaroo, Krugerrand, Libertad and Panda (Australia, South Africa,
+    Mexico, China) were previously unresolved, and "Australia" was mistaken
+    for Austria."""
+
+    def check(self, text, country, value, status="resolved", metal=None):
+        r, b = best(text)
+        self.assertEqual(r["status"], status, text)
+        self.assertEqual(b.get("country_code"), country, text)
+        if value is None:
+            self.assertIsNone(b.get("denomination_value"), text)
+        else:
+            self.assertAlmostEqual(float(b.get("denomination_value")), value, msg=text)
+        if metal:
+            self.assertEqual((b.get("bullion") or {}).get("metal"), metal, text)
+
+    def test_australia_is_not_austria(self):
+        self.check("Australia kangaroo silver 1 oz 2020", "AU", 1, metal="silver")
+        self.check("Australia 1 dollar 2020", "AU", 1)
+        self.check("Gold Kangaroo 1/10 oz 2019", "AU", 15, metal="gold")
+
+    def test_krugerrand_has_no_invented_face_value(self):
+        self.check("Krugerrand 1 oz gold 1975", "ZA", None, metal="gold")
+        # Only gold existed in 1975.
+        self.check("Krugerrand 1975", "ZA", None, metal="gold")
+        self.check("South Africa Krugerrand silver 2018", "ZA", None, metal="silver")
+        # Gold and silver both exist in 2020: metal must be confirmed.
+        self.check("Krugerrand 2020", "ZA", None, status="review")
+
+    def test_libertad(self):
+        self.check("Mexico Libertad silver 1 onza 2020", "MX", None, metal="silver")
+        self.check("Libertad plata 1 onza 1990", "MX", None, metal="silver")
+        self.check("Μεξικό 1 peso 1950", "MX", 1)
+
+    def test_panda_face_value_follows_era(self):
+        self.check("China Panda silver 2020", "CN", 10, metal="silver")
+        self.check("Panda gold 1 oz 1990", "CN", 100, metal="gold")
+        self.check("China 10 yuan 2020", "CN", 10)
+
+    def test_series_name_leads_market_queries(self):
+        _, b = best("Krugerrand 1 oz gold 1975")
+        self.assertEqual(b["search_variants"][0], "Krugerrand gold 1975")
+
+    def test_other_named_country_blocks_series(self):
+        r, b = best("Mongolia panda 2020")
+        self.assertNotEqual(r["status"], "resolved")
+
+
 if __name__ == "__main__":
     unittest.main()

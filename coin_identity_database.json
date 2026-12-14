@@ -3127,6 +3127,153 @@
         }
       ],
       "sources_note": "Interwar dinar only (1918–1941); later redenominations are not covered by this entry. https://en.numista.com/catalogue/yugoslavia_section-2.html ; https://nbs.rs/en/o_nbs/jub140/jub_ist/"
+    },
+    {
+      "name": "Australia",
+      "code": "AU",
+      "aliases": [
+        "australia",
+        "australian",
+        "australien",
+        "australie",
+        "australië",
+        "αυστραλία",
+        "αυστραλια"
+      ],
+      "currencies": [
+        {
+          "name": "Australian dollar",
+          "code": "AUD",
+          "aliases": [
+            "aud",
+            "australian dollar",
+            "australian dollars",
+            "dollar",
+            "dollars",
+            "a$"
+          ],
+          "valid_from": 1966,
+          "valid_to": null,
+          "subunit": {
+            "name": "cent",
+            "aliases": [
+              "cent",
+              "cents"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "South Africa",
+      "code": "ZA",
+      "aliases": [
+        "south africa",
+        "south african",
+        "rsa",
+        "sudafrika",
+        "südafrika",
+        "suedafrika",
+        "afrique du sud",
+        "sudafrica",
+        "zuid-afrika",
+        "νότια αφρική",
+        "νοτια αφρικη",
+        "νοτιος αφρικη"
+      ],
+      "currencies": [
+        {
+          "name": "South African rand",
+          "code": "ZAR",
+          "aliases": [
+            "zar",
+            "rand",
+            "rands",
+            "south african rand"
+          ],
+          "valid_from": 1961,
+          "valid_to": null,
+          "subunit": {
+            "name": "cent",
+            "aliases": [
+              "cent",
+              "cents"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mexico",
+      "code": "MX",
+      "aliases": [
+        "mexico",
+        "méxico",
+        "mexiko",
+        "mexique",
+        "messico",
+        "mexican",
+        "μεξικό",
+        "μεξικο"
+      ],
+      "currencies": [
+        {
+          "name": "Mexican peso",
+          "code": "MXN",
+          "aliases": [
+            "mxn",
+            "peso",
+            "pesos",
+            "mexican peso",
+            "onza"
+          ],
+          "valid_from": 1863,
+          "valid_to": null,
+          "subunit": {
+            "name": "centavo",
+            "aliases": [
+              "centavo",
+              "centavos"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "China",
+      "code": "CN",
+      "aliases": [
+        "china",
+        "chinese",
+        "prc",
+        "chine",
+        "cina",
+        "volksrepublik china",
+        "κίνα",
+        "κινα"
+      ],
+      "currencies": [
+        {
+          "name": "Chinese yuan",
+          "code": "CNY",
+          "aliases": [
+            "cny",
+            "yuan",
+            "renminbi",
+            "rmb",
+            "元"
+          ],
+          "valid_from": 1949,
+          "valid_to": null,
+          "subunit": {
+            "name": "jiao",
+            "aliases": [
+              "jiao",
+              "fen"
+            ]
+          }
+        }
+      ]
     }
   ],
   "generic_terms": {
