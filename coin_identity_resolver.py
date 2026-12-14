@@ -191,9 +191,31 @@ class CoinIdentityResolver:
         hits.sort(reverse=True,key=lambda x:x[0])
         return hits
 
+    _YEAR=r"(?:1[0-9]{3}|20[0-9]{2}|21[0-9]{2})"
+
     def _parse_year(self,text):
-        years=[int(x) for x in re.findall(r"(?<!\d)(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})(?!\d)",text)]
-        return years[-1] if years else None
+        return self._parse_year_info(text)[0]
+
+    def _parse_year_info(self,text):
+        """Return (year, issue). A period such as "1954-1965" or "(1976 -1988)"
+        describes a series, not the coin's year: it is ignored when a single
+        standalone year is also given ("1 δραχμή 1959 Παύλος 1954-1965" ->
+        1959), and otherwise leaves the year unknown ("year_range") instead of
+        silently taking its last year. Two different standalone years keep the
+        old choice (the last one) but are reported ("multiple_years")."""
+        y=self._YEAR
+        rng=re.compile(rf"(?<!\d)({y})\s*[-–—]\s*({y}|[0-9]{{2}})(?![0-9])")
+        had_range=bool(rng.search(text))
+        rest=rng.sub(" ",text)
+        years=[int(x) for x in re.findall(rf"(?<!\d)({y})(?!\d)",rest)]
+        distinct=list(dict.fromkeys(years))
+        if len(distinct)==1:
+            return distinct[0],None
+        if len(distinct)>1:
+            return years[-1],"multiple_years"
+        if had_range:
+            return None,"year_range"
+        return None,None
 
     def _parse_number(self,text):
         # fractions first
@@ -489,8 +511,23 @@ class CoinIdentityResolver:
         text=norm(original)
         latin=norm(transliterate_greek(original))
         texts={text,latin}
-        year=self._parse_year(norm(numbers_source))
+        # Decimal commas ("0,50 φράγκο", "€1,5") are decimal points; a comma
+        # followed by three digits ("1,000 lire") stays a thousands separator.
+        numbers_source=re.sub(r"(?<=\d),(?=\d{1,2}(?!\d))",".",numbers_source)
+        year,year_issue=self._parse_year_info(norm(numbers_source))
         denomination=self._parse_number(norm(numbers_source))
+        if denomination is None:
+            # Face value written in words ("Πενήντα λεπτά", "fifty cents").
+            words={"πεντε":5,"δεκα":10,"εικοσι":20,"πενηντα":50,"εκατο":100,
+                   "five":5,"ten":10,"twenty":20,"fifty":50,"hundred":100}
+            for w in norm(numbers_source).split():
+                if w in words:
+                    denomination=float(words[w]);break
+        # "5 , 10 , 20 λεπτά" or "1-2-5-10-20-50" lists several coins: never
+        # one confident identity.
+        multi_denomination=bool(
+            re.search(r"(?<![\d.])\d+(?:\s+,\s*|\s*,\s+)\d+(?![\d.])",numbers_source)
+            or re.search(r"(?<![\d.])\d{1,3}-\d{1,3}-\d{1,3}(?![\d.])",numbers_source))
 
         country_scores={}
         country_match_len={}
@@ -777,6 +814,14 @@ class CoinIdentityResolver:
             # an explicit non-coin product term (banknote/replica/set/lot...)
             # must never be silently auto-resolved, however high the confidence.
             if negative_flags:
+                status="review"
+            # A series period without the coin's own year, two different
+            # years, or a list of several denominations: ask, never assume.
+            if year_issue:
+                top["year_note"]=year_issue
+            if multi_denomination:
+                top["multiple_denominations"]=True
+            if (year_issue or multi_denomination) and status=="resolved":
                 status="review"
 
         return {

@@ -1650,7 +1650,6 @@
       "name": "Switzerland",
       "code": "CH",
       "aliases": [
-        "ch",
         "schweiz",
         "suisse",
         "svizzera",
@@ -2903,7 +2902,9 @@
               "cents",
               "pennies",
               "penny",
-              "¢"
+              "¢",
+              "σεντς",
+              "σεντ"
             ]
           },
           "special_denominations": [
