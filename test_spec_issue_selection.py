@@ -106,6 +106,25 @@ class SpecIssueSelection(unittest.TestCase):
         self.assertEqual(r.status_code, 400)
         self.assertIsNone(r.json["match"])
 
+    def test_malformed_ids_rejected_before_any_catalogue_call(self):
+        for bad in ("-5", "0", "1e9", "12.5", " ", "9999999999", True, "101; drop", [101]):
+            with patch.object(b, "numista_get_type") as get_type:
+                r = b.app.test_client().post("/api/coin-lookup", json={
+                    "coin": COIN, "raw_query": "Greece 2 euro 2022",
+                    "selected_numista_id": bad})
+                self.assertEqual(r.status_code, 400, bad)
+                self.assertIsNone(r.json["match"])
+                get_type.assert_not_called()
+
+    def test_selection_in_fast_mode_is_refused_without_external_call(self):
+        with patch.object(b, "numista_get_type") as get_type:
+            r = b.app.test_client().post("/api/coin-lookup", json={
+                "coin": COIN, "raw_query": "Greece 2 euro 2022",
+                "selected_numista_id": 101, "fast": True})
+        self.assertEqual(r.status_code, 400)
+        self.assertIsNone(r.json["match"])
+        get_type.assert_not_called()
+
     def test_ui_offers_confirmed_selection_in_both_tools(self):
         with open("index.html", encoding="utf-8") as fh:
             html = fh.read()
