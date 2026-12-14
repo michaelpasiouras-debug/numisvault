@@ -1002,7 +1002,10 @@ function ubRe(alts,flags){ return new RegExp(ubGroup(alts), (flags||'')+'u'); }
    // the bare "euro" match wins first and silently drops the trailing "cent".
    [new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(?:'+ubGroup('euro\\s*cents?|eurocents?')+')','iu'),'cent'],
    [new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(?:€|'+ubGroup('eur|euro|euros|evro|ευρω')+')','iu'),'euro'],
-   [new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(?:¢|'+ubGroup('cent|cents|centime|centimes|lepta|lepto|λεπτ[οα]')+')','iu'),'cent'],
+   // Greek lepta are their own unit: a drachma-era "10 λεπτά 1850" is not a
+   // cent. The backend treats lepta and cents as equal only from 2002 (euro).
+   [new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(?:'+ubGroup('lepta|lepto|lepton|λεπτ[οα]ν?')+')','iu'),'lepta'],
+   [new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(?:¢|'+ubGroup('cent|cents|centime|centimes')+')','iu'),'cent'],
    [new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(?:\\$|'+ubGroup('usd|dollar|dollars|δολλαρι[οα]|δολαρι[οα]')+')','iu'),'dollar'],
    [new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(?:'+ubGroup('drachma|drachmas|drachmi|drahmi|drakhmi|δραχμ[ηες]')+')','iu'),'drachma'],
    [new RegExp('(\\d+(?:[.,]\\d+)?)\\s*(?:'+ubGroup('pence|penny|pennies|p')+')','iu'),'pence'],
@@ -1169,7 +1172,7 @@ function identityTokens(s){
 function denomIdentity(s){
  const p=parseCoinText(String(s||''));
  const raw=normLite(p.denom||s||'');
- const m=raw.match(/(\d+(?:[.,]\d+)?)\s*(euro|cent|drachma|dollar|pence|pound|franc|mark|taler|thaler|lira|ruble|kopeck|dinar|lev|stotinka|leu|krona|ore|forint|zloty|koruna|yen|yuan|peseta|escudo|guilder|kuna)/i);
+ const m=raw.match(/(\d+(?:[.,]\d+)?)\s*(euro|cent|lepta|drachma|dollar|pence|pound|franc|mark|taler|thaler|lira|ruble|kopeck|dinar|lev|stotinka|leu|krona|ore|forint|zloty|koruna|yen|yuan|peseta|escudo|guilder|kuna)/i);
  if(m)return `${Number(String(m[1]).replace(',','.'))}|${normLite(m[2])}`;
  const n=raw.match(/\d+(?:[.,]\d+)?/);
  return n?`${Number(String(n[0]).replace(',','.'))}|`:'';

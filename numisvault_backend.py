@@ -580,7 +580,8 @@ CURRENCY_UNIT_ALIASES = {
     "haler":["haler","haléř","halere","halierov","halier"],
     "ban":["ban","bani"],
     "stotinka":["stotinka","stotinki","stotin"],
-    "lepton":["lepton","lepta","lepto"],
+    "lepton":["lepton","lepta","lepto","λεπτον","λεπτα","λεπτο","λεπτων"],
+    "rappen":["rappen"],
     "santim":["santim","santims"],
     "centas":["centas","centai","centu"],
     "kopeck":["kopeck","kopecks","kopek","kopeks","kopeyka"],
@@ -691,7 +692,7 @@ def parse_target_denomination(s):
     hits.sort(reverse=True)
     return val,hits[0][1]
 
-def denomination_matches(target, title):
+def denomination_matches(target, title, year=None):
     td=parse_target_denomination(target)
     # A non-empty target that cannot be parsed must NEVER disable the hard
     # denomination gate. Fail closed instead of accepting every listing.
@@ -708,6 +709,14 @@ def denomination_matches(target, title):
             # ancient "drachm" denomination in the alias table.
             if {d[1], td[1]} == {"drachma", "drachm"}:
                 return True
+            # Greek euro coins are inscribed "ΛΕΠΤΑ" and listed as "Cent" or
+            # "Lepta" alike. Only from 2002: drachma-era lepta are not cents.
+            if {d[1], td[1]} == {"lepton", "cent"}:
+                try:
+                    if year is not None and int(str(year)[:4])>=2002:
+                        return True
+                except ValueError:
+                    pass
     return False
 
 def classify_asset(title):
@@ -788,6 +797,19 @@ def _market_text(text):
                     lambda m:' '+unit,text)
     return re.sub(r'\s+',' ',text).strip()
 
+def _euro_era_lepta(text,year):
+    """Greek euro coins (from 2002) say "ΛΕΠΤΑ" but dealers list them as
+    "Cent": search with "cent" then. Drachma-era lepta keep "lepton"."""
+    try:
+        euro=int(str(year)[:4])>=2002
+    except ValueError:
+        euro=False
+    if euro:
+        return re.sub(r'(?<=\d) lepton(?!\w)',' cent',text)
+    # Dealers title drachma-era coins "10 Lepta"; only one is a "lepton".
+    return re.sub(r'(?<!\d)(\d+(?:[.,]\d+)?) lepton(?!\w)',
+                  lambda m:m.group(1)+(' lepton' if m.group(1)=='1' else ' lepta'),text)
+
 def _market_accentless(text):
     return ''.join(c for c in unicodedata.normalize('NFD',str(text)) if not unicodedata.combining(c)).casefold()
 
@@ -840,10 +862,15 @@ def make_queries(payload, resolved_queries=None):
             if not denom and b.get("denomination_value") is not None:
                 unit=b.get("currency") or b.get("currency_code") or ""
                 denom=f'{b["denomination_value"]:g} {unit}'.strip()
+                # A subunit coin ("10 lepton", "10 pfennig") must keep its
+                # real unit; "10 Greek drachma" would search the wrong coin.
+                label=str(b.get("denomination_label") or "").strip()
+                if label and parse_target_denomination(label):
+                    denom=label
                 coin["denom"]=denom
             resolver_queries=b.get("search_variants") or []
 
-    denom=_market_text(denom)
+    denom=_euro_era_lepta(_market_text(denom),year)
     # Raw-only API callers do not have the frontend parser's separate theme
     # field. Derive only the descriptive residue here so known same-year/same-
     # denomination issues (e.g. Antikythera vs Lord Byron) remain strictly
@@ -938,7 +965,7 @@ def make_queries(payload, resolved_queries=None):
         # Country aliases must not change the marketplace query budget. Keep
         # issue names, dates, mintmarks and grades verbatim; normalize ONLY
         # recognized country spans (not the whole string with norm()).
-        canonical_raw=_market_text(raw)
+        canonical_raw=_euro_era_lepta(_market_text(raw),year)
         if selected_issue:
             aliases=selected_issue.get('aliases') or []
             # Longest first prevents a short alias from consuming part of a
@@ -959,7 +986,7 @@ def make_queries(payload, resolved_queries=None):
     if raw and country:
         for name in MARKET_COUNTRY_NAMES.get(canonical_country(country),[]):
             qs.append(re.sub(r'(?<!\w)'+re.escape(country)+r'(?!\w)',lambda m:name,canonical_raw,flags=re.I))
-    qs.extend(resolver_queries)
+    qs.extend(_euro_era_lepta(q,year) for q in resolver_queries)
     core = " ".join(x for x in [country, denom, year] if x)
     if core: qs.append(core)
     if core and variant: qs.append(core+" "+variant)
@@ -1299,7 +1326,7 @@ def passes_hard_filter(title, payload):
     if year and not re.search(rf"(?<!\d){re.escape(year)}(?!\d)", a): return False
 
     denom = str(coin.get("denom") or coin.get("denomination") or "").strip()
-    if denom and not denomination_matches(denom, title): return False
+    if denom and not denomination_matches(denom, title, year or None): return False
 
     country = str(coin.get("country") or "").strip()
     raw_query = str(payload.get("raw_query") or coin.get("raw") or "")
@@ -3787,6 +3814,9 @@ def coin_search():
                         _coin_for_target["denom"]=" ".join(
                             x for x in (_resolved_value,str(_resolved_currency or "").strip()) if x
                         )
+                        _label=str(target_identity.get("denomination_label") or "").strip()
+                        if _label and parse_target_denomination(_label):
+                            _coin_for_target["denom"]=_label
                     if _resolved_currency and not _coin_for_target.get("currency"):
                         _coin_for_target["currency"]=_resolved_currency
                     payload["coin"]=_coin_for_target
