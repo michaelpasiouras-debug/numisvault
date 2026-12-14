@@ -78,7 +78,7 @@ jobs:
           python -m unittest test_resolved_query_handoff -v
           python -m unittest test_us_dollar_assets test_canada_issue_identity test_yugoslav_identity -v
           python -m unittest test_coin_photo -v
-          python -m unittest test_bullion_identity test_small_state_country_names test_corrections_guard test_subunit_denominations test_mashops_spec_extraction -v
+          python -m unittest test_bullion_identity test_small_state_country_names test_corrections_guard test_subunit_denominations test_mashops_spec_extraction test_price_vs_face_value -v
           node --check coin-photo.js
           python test_repeated_price_research.py
           python test_coin_search_cache_key.py
