@@ -7,14 +7,15 @@ FILES
 - numisvault_backend.py    (Flask backend — filename kept from the NumisVault
                              lineage; the service identifies itself as
                              "CoinBids backend" at runtime and in /health)
-- requirements_coinbids.txt
-- Procfile                 (Render: gunicorn numisvault_backend:app)
+- requirements_numisvault.txt (the file Render installs)
+- Procfile                 (reference only: Render's dashboard start command
+                             is gunicorn numisvault_backend:app, which also
+                             loads gunicorn.conf.py)
 
 NOTE: earlier drafts of this README referred to "CoinBids_App.html" and
 "coinbids_backend.py". The actual deployed filenames are index.html and
 numisvault_backend.py — keep this consistent with Render's Auto-Deploy
-expectations (see CoinBids_MASTER_HANDOFF_FOR_CLAUDE.txt, "Expected public
-filenames").
+expectations (see docs/COINBIDS_HANDOFF_2026-11-08.txt).
 
 WHAT CHANGED
 ============
@@ -49,7 +50,7 @@ Core fixes:
 LOCAL RUN
 =========
 1. Install:
-   pip install -r requirements_coinbids.txt
+   pip install -r requirements_numisvault.txt
 2. Set your Numista API key:
    Windows PowerShell:
      $env:NUMISTA_API_KEY="YOUR_KEY"
