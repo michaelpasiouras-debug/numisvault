@@ -505,6 +505,7 @@ class CoinIdentityResolver:
         # currency_registry recovers the (country, currency) pair for it.
         currency_registry={}
         special_hits=[]
+        subunit_keys=set()
 
         def _cur_key(c,cur):
             k=(c["code"],id(cur))
@@ -536,6 +537,7 @@ class CoinIdentityResolver:
             elif kind=="subunit":
                 key=_cur_key(c,cur)
                 currency_scores[key]=max(currency_scores.get(key,0),.92)
+                subunit_keys.add(key)
 
         # Fuzzy fallback only when exact matching was insufficient
         if not country_scores:
@@ -629,6 +631,9 @@ class CoinIdentityResolver:
             ) or (
                 curcode=="GBP" and re.search(r"(?<![a-z])(?:pence|penn(?:y|ies))(?![a-z])",text,re.I)
             )
+            # Greek "λεπτά" for a euro coin is the same subunit as "cents".
+            if curcode=="EUR" and key in subunit_keys and cs<1.0:
+                _decimal_subunit=True
             if candidate_denom is not None and _decimal_subunit:
                 candidate_denom=candidate_denom/100.0
             sc=.52 + .28*cs
@@ -646,7 +651,25 @@ class CoinIdentityResolver:
                 elif vt and year>vt: sc-=.28;reasons.append("year after currency period")
                 else: sc+=.07;reasons.append("year compatible")
             if denomination is not None:sc+=.05
-            candidates.append(self._candidate(c,currency,candidate_denom,year,sc,reasons))
+            cand=self._candidate(c,currency,candidate_denom,year,sc,reasons)
+            # The input named a SUBUNIT ("10 λεπτά", "10 pfennig", "25 cents")
+            # without its main unit. denomination_value keeps its existing
+            # meaning; denomination_label carries the real coin name so market
+            # queries and the hard filter look for "10 lepton", never
+            # "10 Greek drachma" / "10 Deutsche Mark".
+            sub=(currency.get("subunit") or {}).get("name")
+            if sub and denomination is not None and (_decimal_subunit or (key in subunit_keys and cs<1.0)):
+                n=denomination
+                label="%s %s"%(int(n) if float(n).is_integer() else n,sub)
+                cand["denomination_label"]=label
+                ys=str(year or "")
+                names=[c["name"]]+[a for a in c.get("aliases",[]) if a.isascii() and len(a)>2][:2]
+                # Main-unit variants ("10 Greek drachma") would search a
+                # different coin, so the subunit label replaces them.
+                cand["search_variants"]=list(dict.fromkeys(
+                    [" ".join(x for x in (n,label,ys) if x) for n in names]+
+                    [" ".join(x for x in (label,ys) if x)]))
+            candidates.append(cand)
 
         # Country-only + year: choose only currencies whose validity period fits,
         # but keep ambiguity when more than one could plausibly fit.
