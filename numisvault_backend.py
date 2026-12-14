@@ -1450,14 +1450,34 @@ def extract_prices_with_shipping(text, title=""):
         # Remove title text if it is embedded verbatim in the same row; denomination amounts in titles are not prices.
         title_norm=" ".join(str(title or "").split())
         working=text
-        if title_norm and title_norm in working:working=working.replace(title_norm," ",1)
+        if title_norm:working=working.replace(title_norm," ")
+        # MA-Shops rows print the item price immediately BEFORE the shipping
+        # part ("... View item 2 € 2022 XF/UNC 3,40 EUR + 7,50 EUR shipping").
+        # Face values in titles/subtitles ("2 €", "€2 2022") come earlier, so
+        # the price is the last amount before the shipping / cart marker, and
+        # a real price carries cents. Amounts marked "approx./ca." are
+        # conversions, never the price.
+        ship_word=r"(?:shipping|postage|versand|porto|frais de port|spedizione|envio|envío)"
+        cut=len(working)
+        for rx in (rf"\+\s*(?:EUR\s*|€\s*|US\$\s*|\$\s*|GBP\s*|£\s*|CHF\s*)?[0-9][0-9.,]*\s*(?:EUR|€|USD|\$|GBP|£|CHF)?\s*{ship_word}",
+                   r"(?:free shipping|versandkostenfrei|portofrei|livraison gratuite)",
+                   r"(?:add to cart|in den warenkorb|ajouter au panier|aggiungi al carrello)"):
+            m=re.search(rx,working,re.I)
+            if m:
+                cut=min(cut,m.start())
         candidates=[]
         for pat in PRICE_PATTERNS:
             for m in pat.finditer(working):
                 v=num(m.group(1))
-                if v and v>0:candidates.append((m.start(),v,detect_currency(m.group(0))))
+                if not v or v<=0 or m.end()>cut:continue
+                if re.search(r"(?:approx\.?|ca\.|circa|~|≈|env\.)\s*$",working[max(0,m.start()-12):m.start()],re.I):
+                    continue
+                cents=bool(re.search(r"[.,][0-9]{2}$",m.group(1)))
+                candidates.append((m.start(),v,detect_currency(m.group(0)),cents))
         if not candidates:return None
-        candidates.sort(key=lambda x:x[0]);_,price,currency=candidates[0]
+        with_cents=[c for c in candidates if c[3]]
+        pool=with_cents or candidates
+        pool.sort(key=lambda x:x[0]);_,price,currency,_c=pool[-1]
     shipping=None;shipping_status="unknown";shipping_currency=currency
     ship_word=r"(?:shipping|postage|versand|porto|frais de port|spedizione|envio|envío)"
     money_seg=r"((?:EUR\s*|€\s*|US\$\s*|\$\s*|GBP\s*|£\s*|CHF\s*)?[0-9][0-9., ]*(?:\s*(?:EUR|€|USD|\$|GBP|£|CHF))?)"
