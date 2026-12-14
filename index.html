@@ -2260,6 +2260,36 @@ function importBuildMapping(matrix,headerRow){
  choose('status',p=>p.statusRate*1.3,.55);
  return {mapping,profiles,start};
 }
+// Fractional face values written in the main unit (0.1 δραχμή, 0,05 ευρώ,
+// 0.25 δολλάριο) become the coin's real denomination (10 λεπτά, 5 λεπτά,
+// 25 cents). The row's own description wins: "1/2 δραχμή 1834" stays a half
+// drachma, "1/4 δολλάριο" stays a quarter dollar. Without such evidence only
+// standard coin values are converted; anything else (e.g. a 0,91 set) is left
+// as written rather than guessed.
+const IMPORT_SUBUNITS=[
+ [/^(δραχμ|drachm|drachm)/,'λεπτό','λεπτά',/(λεπτ|lept)/],
+ [/^(ευρ|euro|eur$)/,'λεπτό','λεπτά',/(λεπτ|cent)/],
+ [/^(δολ|dollar|usd)/,'cent','cents',/(cent|σεντ)/],
+ [/^(δην|dinar)/,'para','para',/(παρα|para)/],
+ [/^(φραγκ|franc|frank)/,'centime','centimes',/(centim|εκατοστ|λεπτ)/],
+ [/^(λιρ|lir)/,'centesimo','centesimi',/(centesim|λεπτ)/],
+ [/^(μαρκ|mark)/,'pfennig','pfennig',/(pfenn|φεν)/],
+];
+function importSubunitDenomination(value,family,desc){
+ const v=Number(String(value??'').trim().replace(',','.'));
+ if(!(v>0&&v<1))return null;
+ const fam=normalizeHeader(family),d=String(desc||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const unit=IMPORT_SUBUNITS.find(([re])=>re.test(fam));if(!unit)return null;
+ const sub=Math.round(v*100);if(Math.abs(sub-v*100)>1e-6)return null;
+ const [,one,many,subWord]=unit;
+ const name=sub===1?one:many;
+ const subInDesc=new RegExp('(^|[^0-9])'+sub+'\\s*'+subWord.source).test(d);
+ if(subInDesc)return `${sub} ${name}`;
+ for(const [n,den] of [[1,2],[1,4],[3,4],[1,10],[1,20]]){
+   if(Math.abs(n/den-v)<1e-9&&new RegExp('(^|[^0-9])'+n+'\\s*/\\s*'+den+'(?![0-9])').test(d))return `${n}/${den} ${family}`.trim();
+ }
+ return [1,2,3,5,10,20,25,50].includes(sub)?`${sub} ${name}`:null;
+}
 function importMappedCoin(row,mapping,status){
  const c={};SCHEMA.forEach(k=>c[k]='');
  const get=field=>mapping[field]===undefined?'':importCellText((row||[])[mapping[field]]);
@@ -2267,7 +2297,9 @@ function importMappedCoin(row,mapping,status){
    if(mapping[field]!==undefined)c[field]=get(field);
  }
  const family=get('coin_family');
- if(family){
+ const subDenom=family&&c.denomination?importSubunitDenomination(c.denomination,family,c.variant):null;
+ if(subDenom)c.denomination=subDenom;
+ else if(family){
    if(c.denomination){
      const a=normalizeHeader(c.denomination),b=normalizeHeader(family);if(!a.includes(b)&&!b.includes(a))c.denomination=`${c.denomination} ${family}`.trim();
    }else c.denomination=family;
