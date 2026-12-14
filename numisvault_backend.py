@@ -2836,6 +2836,11 @@ def coin_lookup():
     if not query:return jsonify({"error":"empty query"}),400
     selected_id=payload.get("selected_numista_id")
     if selected_id not in (None,""):
+        # fast:true is a database-only contract; an explicit catalogue
+        # selection always needs the external catalogue, so refuse the mix
+        # instead of silently spending Numista quota.
+        if payload.get("fast"):
+            return jsonify({"match":None,"error":"A catalogue selection cannot be loaded in fast (database-only) mode."}),400
         body,status=numista_selected_lookup(coin,selected_id)
         return jsonify(body),status
     # Database first: a complete local record satisfies the request without
@@ -2998,9 +3003,13 @@ def numista_selected_lookup(coin,selected_id):
     The choice is still validated against the resolved identity (issuer,
     denomination, year, theme), so a stale or tampered id cannot attach
     another coin's metal content to this search."""
-    try:
-        tid=int(str(selected_id).strip())
-    except Exception:
+    # Validate the id before any external call, so malformed, negative or
+    # absurdly large values cannot consume catalogue quota.
+    raw=str(selected_id).strip()
+    if isinstance(selected_id,bool) or not raw.isdigit() or len(raw)>9:
+        return {"match":None,"error":"Invalid catalogue selection."},400
+    tid=int(raw)
+    if tid<=0:
         return {"match":None,"error":"Invalid catalogue selection."},400
     detail,derr=numista_get_type(tid)
     if derr or not detail:
