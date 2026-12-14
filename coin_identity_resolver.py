@@ -98,6 +98,32 @@ BULLION_SERIES=[
      "from":{"silver":2008,"gold":2002,"platinum":2016},
      "faces":{"silver":{1.0:1.5},"gold":{1.0:100,0.5:50,0.25:25,0.1:10},"platinum":{1.0:100}},
      "unit":r"(?:eur|euro)"},
+    {"name":"Kangaroo","country":"AU","currency":"AUD",
+     "pattern":r"(?<![a-z])(?:kangaroo|kanguru|kaenguru|nugget)s?(?![a-z])",
+     "from":{"silver":2016,"gold":1986,"platinum":2018},
+     "faces":{"silver":{1.0:1},"gold":{1.0:100,0.5:50,0.25:25,0.1:15},"platinum":{1.0:100}},
+     "unit":r"(?:aud|dollars?|dollar)"},
+    # Krugerrand and Libertad carry no face value: the denomination stays
+    # empty rather than being invented, and the series name drives the search.
+    {"name":"Krugerrand","country":"ZA","currency":"ZAR",
+     "pattern":r"(?<![a-z])kr[u]?ger+ands?(?![a-z])",
+     "from":{"silver":2017,"gold":1967,"platinum":2018},
+     "faces":{"silver":{1.0:None},"gold":{1.0:None,0.5:None,0.25:None,0.1:None},"platinum":{1.0:None}},
+     "unit":r"(?:zar|rands?)"},
+    {"name":"Libertad","country":"MX","currency":"MXN",
+     "pattern":r"(?<![a-z])libertad(?![a-z])",
+     "from":{"silver":1982,"gold":1981},
+     "faces":{"silver":{5.0:None,2.0:None,1.0:None,0.5:None,0.25:None,0.1:None,0.05:None},
+              "gold":{1.0:None,0.5:None,0.25:None,0.1:None,0.05:None}},
+     "unit":r"(?:mxn|pesos?)"},
+    # Panda face values changed over time (gold 100 yuan until 2000, 500 from
+    # 2001); silver 1 oz / 30 g has been 10 yuan throughout.
+    {"name":"Panda","country":"CN","currency":"CNY",
+     "pattern":r"(?<![a-z])pandas?(?![a-z])",
+     "from":{"silver":1983,"gold":1982},
+     "faces":{"silver":{1.0:10},"gold":{1.0:500}},
+     "faces_before":{2001:{"gold":{1.0:100}}},
+     "unit":r"(?:cny|yuan)"},
 ]
 BULLION_METAL_WORDS={
     "silver":("silver","silber","argento","plata","zilver","argent","asim"),
@@ -755,6 +781,12 @@ class CoinIdentityResolver:
             c=next((x for x in self.countries if x["code"]==series["country"]),None)
             cur=next((x for x in (c or {}).get("currencies",[]) if x["code"]==series["currency"]),None) if c else None
             if not c or not cur:return []
+            # A series word next to ANOTHER named country (e.g. a Mongolian or
+            # Niue "panda" coin) is a design, not this bullion series.
+            if any(re.search(r"(?<![a-z])"+re.escape(norm(a))+r"(?![a-z])",latin)
+                   for x in self.countries if x["code"]!=series["country"]
+                   for a in [x["name"],*x.get("aliases",[])] if len(norm(a))>3):
+                return []
             metals=[m for m,words in BULLION_METAL_WORDS.items() if any(re.search(r"(?<![a-z])"+w,latin) for w in words)]
             if len(metals)>1:metals=[]
             weight=None
@@ -768,9 +800,13 @@ class CoinIdentityResolver:
             options=[]
             for metal in (metals or ["silver","gold"]):
                 faces=series["faces"].get(metal,{})
+                for cutoff,override in sorted((series.get("faces_before") or {}).items()):
+                    if year and year<cutoff and metal in override:
+                        faces=override[metal];break
                 start=series["from"].get(metal)
                 if year and start and year<start:continue
-                if face is not None:
+                faceless=bool(faces) and all(f is None for f in faces.values())
+                if face is not None and not faceless:
                     hits=[(wt,f) for wt,f in faces.items() if abs(f-face)<1e-9]
                     if weight is not None:hits=[(wt,f) for wt,f in hits if abs(wt-weight)<1e-6]
                 elif weight is not None:
@@ -779,13 +815,24 @@ class CoinIdentityResolver:
                     hits=[(1.0,faces[1.0])] if 1.0 in faces else []
                 for wt,f in hits:options.append((metal,wt,f))
             if not options:return []
-            definite=len(options)==1 and (face is not None or (bool(metals) and (weight is not None or metals==["silver"])))
+            faceless_series=all(f is None for fs in series["faces"].values() for f in fs.values())
+            if faceless_series:
+                # No denomination to get wrong: one surviving metal is enough.
+                definite=len({m for m,_,_ in options})==1 and (bool(metals) or len(options)==1)
+                if definite:options=options[:1]
+            else:
+                definite=len(options)==1 and (face is not None or (bool(metals) and (weight is not None or metals==["silver"])))
             score=.97 if definite else (.80 if len(options)==1 else .70)
             out=[]
             for metal,wt,f in options:
                 frac={1.0:"1",0.5:"1/2",0.25:"1/4",0.1:"1/10"}.get(wt,str(wt))
                 cand=self._candidate(c,cur,f,year,score,["bullion series: %s (%s, %s oz)"%(series["name"],metal,frac)])
                 cand["bullion"]={"series":series["name"],"metal":metal,"weight_oz":wt}
+                # Dealers list bullion by series name; lead with it.
+                ys=str(year or "")
+                lead=[" ".join(x for x in (series["name"],metal,ys) if x),
+                      " ".join(x for x in (c["name"],series["name"],ys) if x)]
+                cand["search_variants"]=list(dict.fromkeys(lead+cand["search_variants"]))[:12]
                 out.append(cand)
             return out
         return []
