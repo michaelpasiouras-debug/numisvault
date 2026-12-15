@@ -2775,13 +2775,46 @@ _NUMISTA_MAX_RETRIES=2
 _NUMISTA_BACKOFF_BASE_SECONDS=1.0
 _NUMISTA_BACKOFF_MAX_SECONDS=10.0
 
+# Numista request accounting. Every HTTP request to the Numista API counts
+# against the plan quota (free plan: 2000 per calendar month), so each one is
+# logged and counted. Counters live in memory: they restart with the process,
+# so /health reports them "since start"; the [numista] log lines (kept by the
+# host) give the true monthly total. The API key is never logged.
+_NUMISTA_USAGE_LOCK=threading.Lock()
+_NUMISTA_USAGE={"since":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"months":{}}
+
+def _numista_kind(url):
+    tail=str(url).split(NUMISTA_BASE,1)[-1]
+    if tail.startswith("/types/") and tail.endswith("/issues"):return "issues"
+    if tail.startswith("/types/"):return "type_detail"
+    if tail.startswith("/types"):return "search"
+    return tail.strip("/").split("/")[0] or "other"
+
+def _numista_record(url,status,seconds):
+    month=time.strftime("%Y-%m",time.gmtime());kind=_numista_kind(url)
+    with _NUMISTA_USAGE_LOCK:
+        m=_NUMISTA_USAGE["months"].setdefault(month,{"requests":0,"ok":0,"rate_limited":0,"errors":0,"by_kind":{}})
+        m["requests"]+=1;m["by_kind"][kind]=m["by_kind"].get(kind,0)+1
+        if status==200:m["ok"]+=1
+        elif status==429:m["rate_limited"]+=1
+        else:m["errors"]+=1
+        total=m["requests"]
+    print(f"[numista] {kind} -> {status} in {seconds:.2f}s (this process, {month}: {total} requests)")
+
+def numista_usage_snapshot():
+    with _NUMISTA_USAGE_LOCK:
+        return json.loads(json.dumps(_NUMISTA_USAGE))
+
 def _numista_get_with_backoff(url,params=None,timeout=15):
     attempt=0
     while True:
+        t0=time.time()
         try:
             r=requests.get(url,params=params,headers={"Numista-API-Key":NUMISTA_API_KEY},timeout=timeout)
         except Exception as e:
+            _numista_record(url,"transport_error",time.time()-t0)
             return None,str(e)
+        _numista_record(url,r.status_code,time.time()-t0)
         if r.status_code!=429 or attempt>=_NUMISTA_MAX_RETRIES:
             return r,None
         retry_after=r.headers.get("Retry-After")
@@ -3785,7 +3818,7 @@ def health():
                     _release_pg_connection(conn)
         except Exception as e:
             pg_status=f"error: {type(e).__name__}: {e}"
-    return jsonify({"ok":True,"service":"CoinBids backend (MA-Shops + Numista)","numista_configured":bool(NUMISTA_API_KEY),"resolver_available":RESOLVER_AVAILABLE,"auction_intelligence_v3_available":AUCTION_INTELLIGENCE_V3_AVAILABLE,"corrections_available":CORRECTIONS_AVAILABLE,"corrections_write_enabled":bool(CORRECTIONS_SECRET),"coin_specs_postgres":pg_status})
+    return jsonify({"ok":True,"service":"CoinBids backend (MA-Shops + Numista)","numista_configured":bool(NUMISTA_API_KEY),"numista_usage":numista_usage_snapshot(),"resolver_available":RESOLVER_AVAILABLE,"auction_intelligence_v3_available":AUCTION_INTELLIGENCE_V3_AVAILABLE,"corrections_available":CORRECTIONS_AVAILABLE,"corrections_write_enabled":bool(CORRECTIONS_SECRET),"coin_specs_postgres":pg_status})
 
 _SEARCH_CACHE={}
 _SEARCH_CACHE_LOCK=threading.Lock()
