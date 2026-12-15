@@ -2597,13 +2597,63 @@ def pg_coin_spec_match(coin):
     finally:
         _release_pg_connection(conn)
 
+# Decimal subunits (100 per main unit). "10 lepton" is 0.10 drachma, never
+# 10 drachmai. Pre-decimal sterling pence are deliberately NOT here.
+_DECIMAL_SUBUNIT_WORDS=("cent","λεπτ","lepton","lepta","pfennig","para","rappen",
+                        "stotink","kopek","kopeck","grosz","haler","heller","filler","fillér",
+                        "öre","ore","santim","centas","lipa","bani","centavo","centesim","centime")
+
 def _spec_denom_value(text):
     s=str(text or "").lower().replace(",",".").strip()
     m=re.search(r"(\d+(?:\.\d+)?)",s)
     if not m:return None
     v=float(m.group(1))
-    if "cent" in s or "λεπτ" in s:v/=100.0
+    rest=s[m.end():]
+    if any(re.search(r"(?<![a-zα-ω])"+re.escape(w),rest) for w in _DECIMAL_SUBUNIT_WORDS):v/=100.0
     return round(v,4)
+
+_TYPE_RULES={}
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"coin_type_rules.json"),encoding="utf-8") as _f:
+        _TYPE_RULES=json.load(_f)
+except Exception as _e:
+    print(f"[type-rules] not loaded: {_e}")
+
+def type_rule_spec_match(coin):
+    """Specs shared by a whole coin type (all 2 euro coins; US 90% silver
+    dimes/quarters/halves/dollars). Used only after the database and the
+    curated catalogue. Each result names its source."""
+    rules=_TYPE_RULES.get("rules") or []
+    if not rules:return None
+    country=canonical_country(coin.get("countryEN") or coin.get("country") or "")
+    denom_txt=str(coin.get("denom") or "").lower()
+    denom=_spec_denom_value(denom_txt)
+    if not country or denom is None:return None
+    try:year=int(str(coin.get("year") or "").strip()[:4])
+    except ValueError:year=None
+    raw=" ".join(str(coin.get(k) or "") for k in ("raw","theme","variant","title")).lower()
+    if any(t in raw+" " for t in _TYPE_RULES.get("exclude_terms",[])):return None
+    euro_area=set(_TYPE_RULES.get("euro_area",[]))
+    is_euro=("euro" in denom_txt or "ευρ" in denom_txt or "€" in denom_txt
+             or ("cent" in denom_txt and country in euro_area and (year or 0)>=1999))
+    for r in rules:
+        if abs(float(r["denomination"])-denom)>1e-9:continue
+        if r["scope"]=="euro":
+            if not is_euro or country not in euro_area:continue
+        else:
+            if country not in r.get("countries",[]):continue
+            if year is None:continue
+        yf,yt=r.get("year_from"),r.get("year_to")
+        if year is not None and ((yf and year<yf) or (yt and year>yt)):continue
+        return {
+            "id":None,"title":f"{coin.get('denom','')} {coin.get('countryEN') or coin.get('country','')} {coin.get('year','')}".strip(),
+            "issuer":"","composition":r.get("composition"),"weight_g":r.get("weight_g"),
+            "diameter_mm":r.get("diameter_mm"),"obverse_image":None,"reverse_image":None,
+            "url":r.get("source_url"),"match_class":"TYPE_RULE","confidence":0.95 if r.get("verified") else 0.85,
+            "spec_source":r.get("source"),"data_provider":"CoinBids type rules","type_rule_id":r.get("id"),
+            "type_rule_verified":bool(r.get("verified")),
+        }
+    return None
 
 def local_coin_spec_match(coin):
     if _modern_us_dollar(coin):return None
@@ -2628,7 +2678,7 @@ def local_coin_spec_match(coin):
             "url":None,"match_class":"LOCAL_SPEC","confidence":r.get("confidence",1.0),
             "spec_source":r.get("source","CoinBids curated specifications"),"data_provider":"CoinBids local specifications"
         }
-    return None
+    return type_rule_spec_match(coin)
 
 def numista_search(query, category="coin", count=12, year=None):
     if not NUMISTA_API_KEY:
