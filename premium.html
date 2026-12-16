@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoinBids Premium (waitlist) | CoinBids</title>
+<meta name="description" content="Join the waitlist for CoinBids Premium: unlimited price research, whole-collection valuation and price alerts. No payment now.">
+<link rel="canonical" href="https://www.coinbids.eu/premium">
+<link rel="stylesheet" href="/public.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="CoinBids Premium (waitlist) | CoinBids">
+<meta property="og:description" content="Join the waitlist for CoinBids Premium: unlimited price research, whole-collection valuation and price alerts. No payment now.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.coinbids.eu/premium">
+<meta property="og:image" content="https://www.coinbids.eu/og-image.png">
+<meta property="og:site_name" content="CoinBids">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CoinBids Premium (waitlist) | CoinBids">
+<meta name="twitter:description" content="Join the waitlist for CoinBids Premium: unlimited price research, whole-collection valuation and price alerts. No payment now.">
+<meta name="twitter:image" content="https://www.coinbids.eu/og-image.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="CoinBids logo" width="48" height="48"><span>CoinBids</span></a>
+    <nav class="site-nav" aria-label="Main">
+<a href="/coin-value">Coin Value</a>
+<a href="/auction-intelligence">Fair Price Check</a>
+<a href="/metal-value">Metal Value</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="container">
+<h1>CoinBids Premium &mdash; join the waitlist</h1>
+<p class="lead">Premium is <strong>not available yet</strong>. We are asking collectors and dealers what they would actually use and pay for before building it. Joining is free, takes 30 seconds and commits you to nothing.</p>
+
+<section class="block">
+<h2>What Premium is planned to include</h2>
+<ul>
+<li><strong>Unlimited price research</strong> with real dealer offers, shipping included for your country.</li>
+<li><strong>Whole-collection valuation</strong>: import your Excel and see the current market picture for every coin.</li>
+<li><strong>Price alerts</strong> when a coin on your wishlist appears below the price you set.</li>
+<li><strong>Dealer tools</strong>: bulk valuation and sale-price suggestions for stock.</li>
+</ul>
+<p>The free version stays free. Valuations always remain guidance, not a guarantee.</p>
+</section>
+
+<section class="block" id="join">
+<h2>Join the waitlist</h2>
+<form id="wl" novalidate>
+<p><label>Email<br><input type="email" id="wl-email" required maxlength="254" autocomplete="email" style="width:100%;max-width:420px"></label></p>
+<p>I am a&nbsp;
+<label><input type="radio" name="role" value="collector" checked> collector</label>
+<label><input type="radio" name="role" value="dealer"> dealer</label>
+<label><input type="radio" name="role" value="other"> other</label></p>
+<p>What would you use most? (optional)<br>
+<label><input type="checkbox" name="f" value="unlimited_research"> unlimited price research</label><br>
+<label><input type="checkbox" name="f" value="collection_value"> whole-collection valuation</label><br>
+<label><input type="checkbox" name="f" value="price_alerts"> price alerts</label><br>
+<label><input type="checkbox" name="f" value="metal_value"> metal / melt value</label><br>
+<label><input type="checkbox" name="f" value="excel"> Excel import / export</label><br>
+<label><input type="checkbox" name="f" value="dealer_tools"> dealer tools</label></p>
+<p>What would feel fair to you? (optional)<br>
+<select id="wl-price">
+<option value="">&mdash; choose &mdash;</option>
+<option value="3_month">about &euro;3 / month</option>
+<option value="5_month">about &euro;5 / month</option>
+<option value="10_month">about &euro;10 / month</option>
+<option value="30_year">about &euro;30 / year</option>
+<option value="no">I would only use the free version</option>
+</select></p>
+<p><label>Anything else? (optional)<br><textarea id="wl-note" maxlength="500" rows="3" style="width:100%;max-width:520px"></textarea></label></p>
+<p style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" id="wl-website" tabindex="-1" autocomplete="off"></label></p>
+<p><label><input type="checkbox" id="wl-consent"> I agree that CoinBids stores my email and answers to contact me about Premium (see below).</label></p>
+<p><button type="submit">Join the waitlist</button></p>
+<p id="wl-msg" role="status" aria-live="polite"></p>
+</form>
+<div id="rm" hidden>
+<p>Remove your email from the Premium waitlist?</p>
+<p><button type="button" id="rm-btn">Remove me</button></p>
+<p id="rm-msg" role="status" aria-live="polite"></p>
+</div>
+</section>
+
+<section class="block">
+<h2>Privacy</h2>
+<p>We store only your email, the answers above and the time you agreed. They are used only to tell you about CoinBids Premium and to decide what to build. They are not shared, sold or used for advertising, and are deleted when Premium launches or if you remove yourself. After joining you get a personal removal link: keep it to leave the list at any time. <!--CONTACT_LINE--></p>
+<p>Page visits are counted anonymously: no cookies, no stored IP addresses.</p>
+</section>
+</div>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),tok=q.get('remove');
+  var form=document.getElementById('wl'),msg=document.getElementById('wl-msg');
+  if(tok){
+    form.hidden=true;document.getElementById('rm').hidden=false;
+    document.getElementById('rm-btn').onclick=function(){
+      var m=document.getElementById('rm-msg');m.textContent='Removing…';
+      fetch('/api/premium-waitlist/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok})})
+        .then(function(r){return r.json()}).then(function(j){m.textContent=j.ok?(j.removed?'Done: your email was removed.':'This link was already used or your email is not on the list.'):(j.error||'Please try again later.')})
+        .catch(function(){m.textContent='Please try again later.'});
+    };
+    return;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('wl-email').value.trim();
+    if(!document.getElementById('wl-consent').checked){msg.textContent='Please tick the consent box.';return;}
+    var feats=[].slice.call(document.querySelectorAll('input[name=f]:checked')).map(function(x){return x.value});
+    var role=(document.querySelector('input[name=role]:checked')||{}).value||'';
+    msg.textContent='Sending…';
+    fetch('/api/premium-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      email:email,role:role,features:feats,price:document.getElementById('wl-price').value,
+      note:document.getElementById('wl-note').value,website:document.getElementById('wl-website').value,consent:true})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.ok){msg.textContent=j.error||'Please try again later.';return;}
+      form.querySelector('button[type=submit]').disabled=true;
+      msg.textContent='';
+      var p=document.createElement('p');p.textContent=j.already?'This email is already on the list. Use the removal link you received when you first joined.':'Thank you, you are on the list. Keep this link to remove yourself at any time: ';
+      if(j.removal_url){var a=document.createElement('a');a.href=j.removal_url;a.textContent=location.origin+j.removal_url;p.appendChild(a);}
+      msg.appendChild(p);
+    }).catch(function(){msg.textContent='Please try again later.'});
+  });
+})();
+</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="/">Home</a>
+<a href="/coin-value">Coin Value</a>
+<a href="/auction-intelligence">Fair Price Check</a>
+<a href="/metal-value">Metal Value</a>
+<a href="/premium">Premium</a>
+      <a href="/app">Log in / Sign up</a>
+    </div>
+    <p>CoinBids helps collectors research current market and auction value and manage a collection in one place. This page is informational; identification and valuation always involve uncertainty and should be treated as guidance, not a guarantee.</p>
+    <p>&copy; www.coinbids.eu CoinBids.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -91,6 +91,19 @@ def public_auction_intelligence():
 def public_metal_value():
     return send_from_directory(APP_DIR,"metal-value.html")
 
+@app.get("/premium")
+def public_premium():
+    # Premium waitlist page (no payments). The optional contact address comes
+    # from COINBIDS_CONTACT_EMAIL so it is never hard-coded in the repository.
+    try:
+        with open(os.path.join(APP_DIR,"premium.html"),encoding="utf-8") as f:page=f.read()
+    except OSError:
+        return send_from_directory(APP_DIR,"404.html"),404
+    contact=os.environ.get("COINBIDS_CONTACT_EMAIL","").strip()
+    line=(f'You can also write to <a href="mailto:{ihtml.escape(contact)}">{ihtml.escape(contact)}</a>.' if contact else "")
+    page=page.replace("<!--CONTACT_LINE-->",line)
+    return page,200,{"Content-Type":"text/html; charset=utf-8"}
+
 @app.get("/robots.txt")
 def robots_txt():
     return send_from_directory(APP_DIR,"robots.txt",mimetype="text/plain")
@@ -4411,3 +4424,104 @@ if __name__ == "__main__":
     print(f"  Health check: http://127.0.0.1:{port}/health")
     print("  If Windows Firewall prompts you, click 'Allow access'.")
     app.run(host="0.0.0.0",port=port,debug=False)
+
+
+# ---------------------------------------------------------------------------
+# Premium waitlist + anonymous visit counts (demand validation before any
+# payment feature). Tables: sql/2026-12-16_premium_waitlist_and_visits.sql
+# ---------------------------------------------------------------------------
+import secrets as _secrets
+
+_EMAIL_RE=re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,24}$")
+_WAITLIST_ROLES={"collector","dealer","other"}
+_WAITLIST_PRICES={"3_month","5_month","10_month","30_year","no"}
+_WAITLIST_FEATURES={"unlimited_research","collection_value","price_alerts","dealer_tools","metal_value","excel"}
+
+def _pg_exec(sql,params,fetch=False):
+    conn=_get_pg_connection()
+    if conn is None:return None,"database_unavailable"
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql,params)
+            row=cur.fetchone() if fetch else None
+        conn.commit()
+        return row,None
+    except Exception as e:
+        try:conn.rollback()
+        except Exception:pass
+        print(f"[premium] db error: {type(e).__name__}: {str(e)[:200]}")
+        return None,"database_error"
+    finally:
+        _release_pg_connection(conn)
+
+@app.post("/api/premium-waitlist")
+def premium_waitlist_join():
+    d=request.get_json(silent=True) or {}
+    if str(d.get("website") or "").strip():          # honeypot: bots fill every field
+        return jsonify({"ok":True}),200
+    email=str(d.get("email") or "").strip()
+    if not _EMAIL_RE.match(email) or len(email)>254:
+        return jsonify({"ok":False,"error":"Please enter a valid email address."}),400
+    if d.get("consent") is not True:
+        return jsonify({"ok":False,"error":"Please tick the consent box."}),400
+    role=str(d.get("role") or "").strip()
+    role=role if role in _WAITLIST_ROLES else None
+    price=str(d.get("price") or "").strip()
+    price=price if price in _WAITLIST_PRICES else None
+    feats=[f for f in (d.get("features") or []) if isinstance(f,str) and f in _WAITLIST_FEATURES][:10]
+    note=str(d.get("note") or "").strip()[:500] or None
+    token=_secrets.token_urlsafe(24)
+    row,err=_pg_exec(
+        """insert into premium_waitlist(email,email_lower,role,price_choice,features,note,removal_token,consent_at)
+           values(%s,%s,%s,%s,%s,%s,%s,now())
+           on conflict(email_lower) do nothing
+           returning removal_token""",
+        (email,email.lower(),role,price,feats,note,token),fetch=True)
+    if err:
+        return jsonify({"ok":False,"error":"The waitlist is temporarily unavailable. Please try again later."}),503
+    if not row:
+        # Already on the list. Never reveal (or change) the existing removal
+        # link: anyone who merely knows an address could otherwise obtain it.
+        return jsonify({"ok":True,"already":True}),200
+    return jsonify({"ok":True,"removal_url":f"/premium?remove={row[0]}"}),200
+
+@app.post("/api/premium-waitlist/remove")
+def premium_waitlist_remove():
+    token=str((request.get_json(silent=True) or {}).get("token") or "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_\-]{20,64}",token):
+        return jsonify({"ok":False,"error":"Invalid removal link."}),400
+    row,err=_pg_exec("delete from premium_waitlist where removal_token=%s returning id",(token,),fetch=True)
+    if err:
+        return jsonify({"ok":False,"error":"Please try again later."}),503
+    return jsonify({"ok":True,"removed":bool(row)}),200
+
+# Anonymous page counts: no cookies, no stored IPs. A visitor is a salted hash
+# of (IP, user agent) with a random salt that exists only in memory and changes
+# every day, so the hash cannot be linked across days or to a person.
+_COUNTED_PAGES={"/","/app","/premium","/coin-value","/auction-intelligence","/metal-value","/identify-coin"}
+_BOT_RE=re.compile(r"bot|crawl|spider|slurp|preview|monitor|cron-job|uptime|headless|python-requests|curl|wget|CoinBids-Live",re.I)
+_VISIT_LOCK=threading.Lock()
+_VISIT_STATE={"day":None,"salt":None,"seen":set()}
+
+def _record_visit(path,ip,ua):
+    day=time.strftime("%Y-%m-%d",time.gmtime())
+    with _VISIT_LOCK:
+        if _VISIT_STATE["day"]!=day:
+            _VISIT_STATE.update(day=day,salt=_secrets.token_bytes(16),seen=set())
+        h=hashlib.sha256(_VISIT_STATE["salt"]+f"{ip}|{ua}|{path}".encode("utf-8","ignore")).hexdigest()[:20]
+        new=h not in _VISIT_STATE["seen"]
+        if new:_VISIT_STATE["seen"].add(h)
+    _pg_exec("""insert into site_daily_visits(day,path,views,uniques) values(%s,%s,1,%s)
+                on conflict(day,path) do update set views=site_daily_visits.views+1,
+                uniques=site_daily_visits.uniques+excluded.uniques""",(day,path,1 if new else 0))
+
+@app.after_request
+def _count_page_view(resp):
+    try:
+        if (request.method=="GET" and resp.status_code==200 and request.path in _COUNTED_PAGES
+                and DATABASE_URL and not _BOT_RE.search(request.headers.get("User-Agent",""))):
+            ip=(request.headers.get("X-Forwarded-For","").split(",")[0].strip() or request.remote_addr or "")
+            threading.Thread(target=_record_visit,args=(request.path,ip,request.headers.get("User-Agent","")),daemon=True).start()
+    except Exception:
+        pass
+    return resp
