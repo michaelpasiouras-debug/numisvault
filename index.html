@@ -1287,7 +1287,7 @@ async function populateMetalIntelligence(prefix,match,isCurrent=()=>true){
  const comp=typeof match?.composition==='string'?match.composition:'';
  const parsed=parseNumistaComposition(comp);
  const weight=Number(match?.weight_g)||0;
- const fineness=metalFineness(match,parsed);
+ const fineness=parsed.precious?metalFineness(match,parsed):0;
  const fine=(weight>0&&fineness>0)?weight*fineness/1000:0;
  const set=(suffix,val)=>{const el=$(prefix+suffix);if(el)el.value=val??'—';};
  set('Metal',parsed.precious?parsed.label:(comp?'Common alloy':'—'));
@@ -1343,7 +1343,8 @@ function parseNumistaComposition(raw){
  if(m) fineness=Math.min(1000,Math.round(parseFloat('0.'+m[1])*10000)/10);
  if(fineness==null){m=text.match(/(?:^|\D)(\d{3,4})\s*(?:‰|\/1000)(?:\D|$)/i);if(m)fineness=Math.min(1000,Number(m[1]));}
  if(fineness==null){m=text.match(/(\d{1,2}(?:[.,]\d+)?)\s*%/i);if(m)fineness=Math.round(parseFloat(m[1].replace(',','.'))*10);}
- return {raw:text,metal,label,precious,fineness:Number.isFinite(fineness)?fineness:null};
+ // Copper or zinc percentages are composition, not precious-metal fineness.
+ return {raw:text,metal,label,precious,fineness:precious&&Number.isFinite(fineness)?fineness:null};
 }
 function refreshFineMetalGrams(){
  const weight=parseFloat($('mWeight')?.value)||0;
@@ -1583,7 +1584,7 @@ async function fetchCatalogLookup(endpoint,t,researchToken,selectedId=null){
    $('mFineness').disabled=!isPrecious;
    $('mFineness').placeholder=isPrecious?'e.g. 900':'N/A — common alloy';
    if(m.weight_g!=null && Number(m.weight_g)>0) $('mWeight').value=Number(m.weight_g);
-   if(resolvedFineness!=null) $('mFineness').value=resolvedFineness;
+   if(isPrecious && resolvedFineness!=null) $('mFineness').value=resolvedFineness;
    refreshFineMetalGrams();
    if(isPrecious && resolvedFineness==null){
      $('mResultBox').innerHTML='<span class="warn">Precious metal detected, but the available composition does not provide a usable fineness. Metal value will not be guessed.</span>';
@@ -1615,13 +1616,23 @@ function researchIdentityDecision(local,raw,data){
  const parsedCountry=toEnglishTerms(local).country||local.country||'';
  const countryConflict=!!(b?.country&&parsedCountry&&normLite(b.country)!==normLite(parsedCountry));
  const periodConflict=(b?.reasons||[]).some(x=>/year (before|after) currency period/.test(x));
- const blocked=negative.length>0||!!data?.ambiguous||countryConflict||periodConflict;
+ // A series date or a list of denominations is not an individual issue.
+ // In particular, the local parser takes the first year from a range.
+ const blocked=negative.length>0||!!data?.ambiguous||countryConflict||periodConflict||!!b?.year_note||!!b?.multiple_denominations;
  if(!blocked&&data?.status==='resolved'&&b){
-   const denom=local.denom||(b.denomination_value!=null?`${Number(b.denomination_value)} ${b.currency||b.currency_code||''}`.trim():'');
+   // The resolver keeps 10 lepta as value=10 with a separate unit label.
+   // Its fractional value is also authoritative for "1/2 drachma".
+   const grd=b.currency_code==='GRD' && b.denomination_value!=null;
+   const fallback=b.denomination_value!=null?`${Number(b.denomination_value)} ${b.currency||b.currency_code||''}`.trim():'';
+   const denom=grd && (b.denomination_label || Number(b.denomination_value)<1)
+     ? (b.denomination_label||fallback) : (local.denom||fallback);
    const parsed={...local,raw,country:b.country||local.country||'',countryEN:b.country||parsedCountry,denom,year:String(b.year||local.year||'')};
    return {ok:!!(parsed.country&&parsed.denom&&parsed.year),parsed,resolution:data,searchVariants:b.search_variants||[]};
  }
  return {ok:!blocked&&complete,parsed:{...local,raw},resolution:data,searchVariants:[],provisional:true};
+}
+function resolvedFaceLabel(b){
+ return b.denomination_label||[b.denomination_value,b.currency].filter(x=>x!=null&&x!=='').join(' ');
 }
 function marketAvailabilityMessage(data){
  const statuses=Object.values(data?.provider_statuses||{});
@@ -1675,8 +1686,10 @@ async function resolveCoinViaBackend(raw,endpoint,{signal=null}={}){
 }
 function identityReviewHtml(resolution){
  if(!resolution)return '<span class="warn">Could not reach the identity resolver. Include country, denomination and year, or try again.</span>';
+ if(resolution.best?.multiple_denominations)return '<span class="warn">Enter one coin denomination at a time.</span>';
+ if(resolution.best?.year_note)return '<span class="warn">Enter the single year on your coin. Remove any year range or other dates.</span>';
  const cs=(resolution.candidates||[]).slice(0,4);
- const rows=cs.map(c=>`<div style="margin-top:5px">• ${esc(c.country||'—')} — ${esc(c.currency||'—')} ${c.denomination_value!=null?esc(String(c.denomination_value)):''} ${c.year||''} <span class="muted">(${Math.round((c.confidence||0)*100)}%)</span></div>`).join('');
+ const rows=cs.map(c=>`<div style="margin-top:5px">• ${esc(c.country||'—')} — ${esc(resolvedFaceLabel(c)||'—')} ${c.year||''} <span class="muted">(${Math.round((c.confidence||0)*100)}%)</span></div>`).join('');
  const neg=(resolution.negative_flags||resolution.best?.negative_flags||[]);
  const negWarn=neg.length?`<div class="warn" style="margin-top:7px"><b>Excluded/product warning:</b> ${esc(neg.join(', '))} — this looks like it may not be a single coin listing.</div>`:'';
  return `<span class="warn"><b>Coin identity needs review.</b> CoinBids will not guess a country/currency.</span>${negWarn}${rows?`<div style="margin-top:8px">${rows}</div>`:''}`;
@@ -1737,7 +1750,7 @@ async function buildResearch(){
  let html='';vars.slice(0,6).forEach((q,i)=>{html+=`<div style="width:100%;margin-bottom:8px"><span class="muted" style="font-size:11px">Query ${i+1}: <span class="mono">${esc(q)}</span></span><div class="links" style="margin-top:5px">${providerLinks(q).map(([n,u])=>`<a class="searchlink" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div>`});
  if(resolverInfo?.best){
    const b=resolverInfo.best;
-   html=`<div class="notice" style="margin-bottom:10px"><strong>Resolver evidence:</strong> ${esc(b.country||t.country)} · ${b.denomination_value!=null?esc(String(b.denomination_value))+' ':''}${esc(b.currency||'')} · ${esc(String(b.year||t.year||''))}</div>`+html;
+   html=`<div class="notice" style="margin-bottom:10px"><strong>Resolver evidence:</strong> ${esc(b.country||t.country)} · ${esc(resolvedFaceLabel(b))} · ${esc(String(b.year||t.year||''))}</div>`+html;
    tEN.catalogIds=b.catalog_ids||null;
    tEN.themeHint=(b.variants||[]).join(' ');
  }
@@ -2834,7 +2847,7 @@ if($('aAnalyze')) $('aAnalyze').onclick=async()=>{
  if(!rr.ok){box.innerHTML=identityReviewHtml(rr.resolution);return}
  const parsed=rr.parsed;
  const resolvedBest=rr.resolution?.status==='resolved'?rr.resolution.best:null;
- box.innerHTML=`${resolvedBest?`<div class="notice" style="margin-bottom:10px"><strong>Resolved:</strong> ${esc(resolvedBest.country)} · ${resolvedBest.denomination_value!=null?esc(String(resolvedBest.denomination_value))+' ':''}${esc(resolvedBest.currency)} · ${esc(String(resolvedBest.year||''))} · confidence ${Math.round((resolvedBest.confidence||0)*100)}%</div>`:''}Gathering validated current-market evidence...`;
+ box.innerHTML=`${resolvedBest?`<div class="notice" style="margin-bottom:10px"><strong>Resolved:</strong> ${esc(resolvedBest.country)} · ${esc(resolvedFaceLabel(resolvedBest))} · ${esc(String(resolvedBest.year||''))} · confidence ${Math.round((resolvedBest.confidence||0)*100)}%</div>`:''}Gathering validated current-market evidence...`;
  // Start catalogue work independently of market availability.
  let auctionSpecMatch=null, auctionMetalFloor=null;
  if($('auctionMetalCard'))$('auctionMetalCard').style.display='none';

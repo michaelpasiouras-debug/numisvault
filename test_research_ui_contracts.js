@@ -6,6 +6,7 @@ const ctx=vm.createContext({console,Promise,AbortController,$:node,
  toEnglishTerms:t=>({...t,country:t.countryEN||t.country}),normLite:s=>String(s).toLowerCase(),
  currentResearchToken:0, money:x=>String(x),esc:String});
 vm.runInContext(slice('function researchIdentityDecision(','async function resolveCoinViaBackend('),ctx);
+vm.runInContext(slice('function identityReviewHtml(', 'async function buildResearch('),ctx);
 const local={country:'Greece',countryEN:'Greece',denom:'5 drachma',year:'1901'};
 const decision=(data,t=local)=>ctx.researchIdentityDecision(t,'original issue description',data);
 assert.equal(decision(null).ok,true);
@@ -18,6 +19,20 @@ assert.equal(decision(null,{country:'',denom:'2 euro',year:'2022'}).ok,false);
 const resolved=decision({status:'resolved',best:{country:'Greece',year:1901,denomination_value:5,currency:'Greek drachma'}});
 assert.equal(resolved.parsed.raw,'original issue description');
 assert.equal(resolved.parsed.countryEN,'Greece');
+// Both research screens share this handoff. A subunit remains a subunit
+// even if the free-text parser supplied a conflicting main-unit label.
+const grd={country:'Greece',currency_code:'GRD',currency:'Greek drachma',year:1912,
+ denomination_value:10,denomination_label:'10 lepton'};
+const lepta=decision({status:'resolved',best:grd},{...local,denom:'10 drachma'});
+assert.equal(lepta.parsed.denom,'10 lepton');
+assert.equal(ctx.resolvedFaceLabel(grd),'10 lepton');
+assert.equal(ctx.resolvedFaceLabel(resolved.resolution.best),'5 Greek drachma');
+const half={...grd,year:1834,denomination_value:0.5,denomination_label:null};
+assert.equal(decision({status:'resolved',best:half},{...local,denom:'2 drachma'}).parsed.denom,'0.5 Greek drachma');
+for (const reason of [{year_note:'year_range'},{year_note:'multiple_years'},{multiple_denominations:true}]){
+ assert.equal(decision({status:'review',best:{...grd,...reason}}).ok,false);
+ assert.match(ctx.identityReviewHtml({best:reason}),reason.year_note?/single year/:/one coin denomination/);
+}
 assert.equal(ctx.marketAvailabilityMessage({provider_statuses:{'MA-Shops':'error'}}).title,'Market source unavailable.');
 assert.equal(ctx.marketAvailabilityMessage({provider_statuses:{'MA-Shops':'ok'},offers:[]}),null);
 
@@ -62,5 +77,15 @@ assert.equal(ctx.marketAvailabilityMessage({provider_statuses:{'MA-Shops':'ok'},
  assert.equal(node('auctionFineness').value,'500');
  assert.equal(ctx.metalFineness({fineness_per_mille:1001},{fineness:500}),0);
  assert.equal(ctx.metalFineness({}, {fineness:925}),925);
+ vm.runInContext(slice('function parseNumistaComposition(', 'function refreshFineMetalGrams('),ctx);
+ const alloy={composition:'Copper-nickel (75% copper, 25% nickel)',weight_g:11};
+ assert.equal(ctx.parseNumistaComposition(alloy.composition).fineness,null);
+ await ctx.populateMetalIntelligence('auction',alloy);
+ assert.equal(node('auctionWeight').value,'11');
+ for(const field of ['auctionFineness','auctionFine','auctionMelt'])assert.equal(node(field).value,'—');
+ const silver={composition:'Silver (.835)',weight_g:18,fineness_per_mille:835};
+ assert.equal(ctx.parseNumistaComposition(silver.composition).fineness,835);
+ await ctx.populateMetalIntelligence('auction',silver);
+ assert.equal(node('auctionFine').value,'15.030');
  console.log('PASS: shared identity policy, source errors, independent specs, stale metal protection');
 })().catch(e=>{console.error(e);process.exitCode=1});
