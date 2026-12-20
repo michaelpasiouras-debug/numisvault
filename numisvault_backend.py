@@ -2437,6 +2437,8 @@ _SPEC_CURRENCY_CODES={
 }
 
 def _spec_currency_code(coin):
+    if _spec_country(coin) == "greece":
+        return _greek_spec_currency(coin)
     explicit=str(coin.get("currency") or coin.get("currency_code") or "").strip().upper()
     if explicit and len(explicit)<=4:return explicit
     parsed=parse_target_denomination(coin.get("denom") or coin.get("denomination") or "")
@@ -2565,6 +2567,11 @@ def pg_coin_spec_match(coin):
     except Exception:year=None
     denom=_spec_denom_value(coin.get("denom"))
     if not country or denom is None:return None
+    currency = ""
+    if _spec_country(coin) == "greece":
+        currency = _greek_spec_currency(coin)
+        if not currency or (currency == "GRD" and _drachma_description(coin) is None):
+            return None
     conn=_get_pg_connection()
     if conn is None:return None
     try:
@@ -2577,6 +2584,7 @@ def pg_coin_spec_match(coin):
                 from coin_specs
                 where lower(country)=lower(%s)
                   and abs(denomination_value-%s)<0.0001
+                  and (%s='' or upper(currency_code)=%s)
                   and (year_from is null or %s is null or %s>=year_from)
                   and (year_to is null or %s is null or %s<=year_to)
                   and (%s='' or lower(variant)=lower(%s))
@@ -2585,7 +2593,7 @@ def pg_coin_spec_match(coin):
                   source_priority desc, confidence desc
                 limit 1
                 """,
-                (country,denom,year,year,year,year,
+                (country,denom,currency,currency,year,year,year,year,
                  str(coin.get("theme") or coin.get("variant") or "").strip(),
                  str(coin.get("theme") or coin.get("variant") or "").strip(),
                  str(coin.get("theme") or coin.get("variant") or "").strip()),
@@ -2612,12 +2620,14 @@ def pg_coin_spec_match(coin):
 
 # Decimal subunits (100 per main unit). "10 lepton" is 0.10 drachma, never
 # 10 drachmai. Pre-decimal sterling pence are deliberately NOT here.
-_DECIMAL_SUBUNIT_WORDS=("cent","λεπτ","lepton","lepta","pfennig","para","rappen",
+_DECIMAL_SUBUNIT_WORDS=("cent","λεπτ","lepto","lepta","pfennig","para","rappen",
                         "stotink","kopek","kopeck","grosz","haler","heller","filler","fillér",
                         "öre","ore","santim","centas","lipa","bani","centavo","centesim","centime")
 
 def _spec_denom_value(text):
     s=str(text or "").lower().replace(",",".").strip()
+    if re.fullmatch(r"(?:1\s*/\s*2|½)\s*(?:greek\s+)?(?:drachm\w*|δραχμ\w*|δρχ|grd)",s):
+        return 0.5
     m=re.search(r"(\d+(?:\.\d+)?)",s)
     if not m:return None
     v=float(m.group(1))
@@ -2632,22 +2642,124 @@ try:
 except Exception as _e:
     print(f"[type-rules] not loaded: {_e}")
 
+def _spec_country(coin):
+    country = coin.get("countryEN") or coin.get("country") or ""
+    return "greece" if norm(country) in ("gr", "ελλας") else canonical_country(country)
+
+
+_LEPTA_UNIT = re.compile(r"(?<![a-zα-ω])(?:lepta|lepton?|λεπτ(?:α|ο|ον|ων))\b")
+_DRACHMA_UNIT = re.compile(r"(?<![a-zα-ω])(?:dr(?:achm|akhm|axm)\w*|drahmi|δραχμ\w*|δρχ|dr|grd)\b")
+
+
+def _greek_spec_currency(coin):
+    """Keep the coin's denomination separate from the user's pricing currency."""
+    label = str(coin.get("denom") or coin.get("denomination") or "").strip()
+    year = str(coin.get("year") or "").strip()
+    declared = str(coin.get("currency_code") or coin.get("currency") or "").strip().upper()
+    if declared in ("GREEK DRACHMA", "DRACHMA"):
+        declared = "GRD"
+    if declared == "EURO":
+        declared = "EUR"
+    unit = norm(label)
+    lepta = _LEPTA_UNIT.search(unit)
+    drachma = _DRACHMA_UNIT.search(unit)
+    euro = "€" in label or re.search(r"(?<![a-zα-ω])(?:eur|euros?|evro|ευρω|(?:euro)?cents?)\b", unit)
+    if drachma and (lepta or euro):
+        return ""
+    if lepta:
+        if not re.fullmatch(r"[0-9]{4}", year):
+            return ""
+        code = "EUR" if int(year) >= 2002 else "GRD"
+        if euro and code != "EUR":
+            return ""
+    elif drachma:
+        code = "GRD"
+    elif euro:
+        code = "EUR"
+    elif re.fullmatch(r"\d+(?:[.,]\d+)?", label) and declared in ("GRD", "EUR"):
+        code = declared
+    else:
+        return ""
+    if declared and declared != code:
+        return ""
+    if code == "GRD" and not (re.fullmatch(r"[0-9]{4}", year) and 1832 <= int(year) <= 2001):
+        return ""
+    return code
+
+
+_SILVER_HINT = re.compile(r"\b(?:silver|silber|argent|plata|ασημ|αργυρ)\w*")
+
+
+def _drachma_description(coin):
+    """Reject non-coins and special strikes before applying circulation specs."""
+    for key in ("raw", "raw_query"):
+        query = str(coin.get(key) or "")
+        if not query:
+            continue
+        if re.search(r"\d\s*(?:[&+]|\band\b|\bκαι\b)\s*\d", query, re.I):
+            return None
+        if RESOLVER_AVAILABLE:
+            year, issue = get_resolver()._parse_year_info(query)
+            if issue or (year and year != int(coin["year"])):
+                return None
+        # If the UI dropped the subunit, never interpret 10 lepta as 10 drachmai.
+        if _LEPTA_UNIT.search(norm(query)) and not _LEPTA_UNIT.search(norm(coin.get("denom"))):
+            if _spec_denom_value(coin.get("denom")) >= 1:
+                return None
+    text = norm(" ".join(str(coin.get(k) or "") for k in
+                         ("raw", "raw_query", "theme", "themeHint", "variant", "title", "denom")))
+    if RESOLVER_AVAILABLE and get_resolver()._negative_flags(text):
+        return None
+    if re.search(r"\b(?:gold\w*|χρυσ\w*|oro|or|platin\w*|πλατιν\w*|pattern|δοκιμ\w*|"
+                 r"copy|replica|αντιγραφ\w*|banknote|χαρτονομ\w*|μεταλλιο|medal|set|σετ|"
+                 r"plated|επαργυρ\w*|silvered|euros?|eur|ευρω|dollar\w*)\b|€", text):
+        return None
+    return text
+
+
+def _drachma_rule_matches(coin, text, rule):
+    """A date alone cannot decide between issues with different designs."""
+    if _SILVER_HINT.search(text) and not rule.get("fineness_per_mille"):
+        return False
+    if rule.get("fineness_per_mille") and re.search(r"\b(?:bronze|copper|nickel|χαλκιν\w*|νικελ\w*)\b", text):
+        return False
+    ids = coin.get("catalogIds") or coin.get("catalog_ids") or {}
+    km = ids.get("KM") if isinstance(ids, dict) else None
+    if not km and RESOLVER_AVAILABLE:
+        query = str(coin.get("raw_query") or coin.get("raw") or "")
+        km = get_resolver()._parse_catalog_ids(query).get("KM")
+    if km and str(km) != rule.get("km"):
+        return False
+    padded = f" {text} "
+    if any(f" {word} " in padded for word in rule.get("exclude_any", ())):
+        return False
+    required = rule.get("requires_any")
+    return not required or bool(km) or any(f" {word} " in padded for word in required)
+
+
 def type_rule_spec_match(coin):
-    """Specs shared by a whole coin type (all 2 euro coins; US 90% silver
-    dimes/quarters/halves/dollars). Used only after the database and the
-    curated catalogue. Each result names its source."""
+    """Specs shared by a whole coin type, including dated drachma issues.
+    Used only after the database and curated catalogue. Each result names its source."""
     rules=_TYPE_RULES.get("rules") or []
     if not rules:return None
-    country=canonical_country(coin.get("countryEN") or coin.get("country") or "")
+    country=_spec_country(coin)
     denom_txt=str(coin.get("denom") or "").lower()
     denom=_spec_denom_value(denom_txt)
     if not country or denom is None:return None
     try:year=int(str(coin.get("year") or "").strip()[:4])
     except ValueError:year=None
     raw=" ".join(str(coin.get(k) or "") for k in ("raw","theme","variant","title")).lower()
-    if any(t in raw+" " for t in _TYPE_RULES.get("exclude_terms",[])):return None
+    currency = _greek_spec_currency(coin) if country == "greece" else ""
+    if country == "greece" and not currency:
+        return None
+    if currency == "GRD":
+        raw = _drachma_description(coin)
+        if raw is None:
+            return None
+    elif any(t in raw+" " for t in _TYPE_RULES.get("exclude_terms",[])):
+        return None
     euro_area=set(_TYPE_RULES.get("euro_area",[]))
-    is_euro=("euro" in denom_txt or "ευρ" in denom_txt or "€" in denom_txt
+    is_euro=(currency == "EUR" or "euro" in denom_txt or "ευρ" in denom_txt or "€" in denom_txt
              or ("cent" in denom_txt and country in euro_area and (year or 0)>=1999))
     for r in rules:
         if abs(float(r["denomination"])-denom)>1e-9:continue
@@ -2656,9 +2768,16 @@ def type_rule_spec_match(coin):
         else:
             if country not in r.get("countries",[]):continue
             if year is None:continue
+        if r.get("currency") and r["currency"] != currency:
+            continue
         yf,yt=r.get("year_from"),r.get("year_to")
         if year is not None and ((yf and year<yf) or (yt and year>yt)):continue
-        return {
+        if "years" in r and year not in r["years"]:
+            continue
+        if currency == "GRD" and not _drachma_rule_matches(coin, raw, r):
+            continue
+        fineness = r.get("fineness_per_mille")
+        result = {
             "id":None,"title":f"{coin.get('denom','')} {coin.get('countryEN') or coin.get('country','')} {coin.get('year','')}".strip(),
             "issuer":"","composition":r.get("composition"),"weight_g":r.get("weight_g"),
             "diameter_mm":r.get("diameter_mm"),"obverse_image":None,"reverse_image":None,
@@ -2666,6 +2785,10 @@ def type_rule_spec_match(coin):
             "spec_source":r.get("source"),"data_provider":"CoinBids type rules","type_rule_id":r.get("id"),
             "type_rule_verified":bool(r.get("verified")),
         }
+        if fineness:
+            result.update(primary_metal="Silver", fineness_per_mille=fineness,
+                          fine_metal_g=round(r["weight_g"] * fineness / 1000, 6))
+        return result
     return None
 
 def local_coin_spec_match(coin):
@@ -2676,9 +2799,15 @@ def local_coin_spec_match(coin):
     except: year=None
     denom=_spec_denom_value(coin.get("denom"))
     if not country or denom is None:return None
+    greek = _spec_country(coin) == "greece"
+    if greek:
+        currency = _greek_spec_currency(coin)
+        if not currency or (currency == "GRD" and _drachma_description(coin) is None):
+            return None
     for r in _COIN_SPECS:
         countries=[str(x).lower() for x in r.get("countries",[])]
         if country not in countries:continue
+        if greek and r.get("currency") != currency:continue
         if abs(float(r.get("denomination",-999))-denom)>1e-6:continue
         yf=r.get("year_from"); yt=r.get("year_to")
         if year is not None and ((yf is not None and year<int(yf)) or (yt is not None and year>int(yt))):continue
@@ -2987,6 +3116,8 @@ def validate_numista_detail(target, detail, issues):
 def coin_lookup():
     payload=request.get_json(silent=True) or {};coin=payload.get("coin") or {}
     coin=dict(coin)
+    if payload.get("raw_query") and payload["raw_query"] != coin.get("raw"):
+        coin["raw_query"] = payload["raw_query"]
     make_queries({"coin":coin,"raw_query":payload.get("raw_query") or coin.get("raw") or ""})
     if _modern_us_dollar(coin):
         description=norm(" ".join(str(coin.get(k) or "") for k in ("raw","variant","theme"))+" "+str(payload.get("raw_query") or ""))
