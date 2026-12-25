@@ -111,7 +111,8 @@ BULLION_SERIES=[
      "faces":{"silver":{1.0:None},"gold":{1.0:None,0.5:None,0.25:None,0.1:None},"platinum":{1.0:None}},
      "unit":r"(?:zar|rands?)"},
     {"name":"Libertad","country":"MX","currency":"MXN",
-     "pattern":r"(?<![a-z])libertad(?![a-z])",
+     # "Onza" (ounce) is how Mexican bullion is sold; only with Mexico named.
+     "pattern":r"(?<![a-z])libertad(?![a-z])|me[xk]s?i[ck]\w*.*(?<![a-z])onzas?(?![a-z])|(?<![a-z])onzas?(?![a-z]).*me[xk]s?i[ck]",
      "from":{"silver":1982,"gold":1981},
      "faces":{"silver":{5.0:None,2.0:None,1.0:None,0.5:None,0.25:None,0.1:None,0.05:None},
               "gold":{1.0:None,0.5:None,0.25:None,0.1:None,0.05:None}},
@@ -196,6 +197,31 @@ class CoinIdentityResolver:
     def _parse_year(self,text):
         return self._parse_year_info(text)[0]
 
+    def _currency_word_re(self):
+        """Currency/subunit words from the database, for telling a face value
+        such as "1000 lire" from a year."""
+        if getattr(self,"_cur_word_re",None) is None:
+            words=set()
+            for c in self.countries:
+                for cur in c.get("currencies",[]):
+                    sub=cur.get("subunit") or {}
+                    for a in [cur.get("name",""),*cur.get("aliases",[]),sub.get("name",""),*sub.get("aliases",[])]:
+                        for w in (norm(a),norm(transliterate_greek(a))):
+                            if len(w)>=3:words.add(re.escape(w))
+            self._cur_word_re=re.compile(r"(?<!\d)(1000|1500|2000)\s+(?:"+"|".join(sorted(words,key=len,reverse=True))+r")",re.I)
+        return self._cur_word_re
+
+    def _face_value_spans(self,text):
+        """Spans of 1000/1500/2000 written as a face value ("1000 lire") when
+        ANOTHER standalone year is also present, so the year is never lost
+        ("Austria 1780 Thaler" stays a year)."""
+        spans=[m.span(1) for m in self._currency_word_re().finditer(text)]
+        if not spans:return []
+        masked=text
+        for a,b in reversed(spans):masked=masked[:a]+" "*(b-a)+masked[b:]
+        if not re.search(rf"(?<!\d){self._YEAR}(?!\d)",masked):return []
+        return spans
+
     def _parse_year_info(self,text):
         """Return (year, issue). A period such as "1954-1965" or "(1976 -1988)"
         describes a series, not the coin's year: it is ignored when a single
@@ -204,6 +230,7 @@ class CoinIdentityResolver:
         silently taking its last year. Two different standalone years keep the
         old choice (the last one) but are reported ("multiple_years")."""
         y=self._YEAR
+        for a,b in reversed(self._face_value_spans(text)):text=text[:a]+" "*(b-a)+text[b:]
         rng=re.compile(rf"(?<!\d)({y})\s*[-–—]\s*({y}|[0-9]{{2}})(?![0-9])")
         had_range=bool(rng.search(text))
         rest=rng.sub(" ",text)
@@ -224,11 +251,12 @@ class CoinIdentityResolver:
             return {"1/2":.5,"1/4":.25,"2 1/2":2.5,"2 1/2":2.5}.get(re.sub(r"\s+"," ",frac.group(1)))
         # Avoid taking a four-digit year as denomination
         nums=[]
+        face_starts={a for a,_ in self._face_value_spans(text)}
         for m in re.finditer(r"(?<!\d)(\d+(?:[.,]\d+)?)(?!\d)",text):
             v=m.group(1).replace(",",".")
             try:f=float(v)
             except:continue
-            if f>=1000 and f<=2199:continue
+            if f>=1000 and f<=2199 and m.start(1) not in face_starts:continue
             nums.append(f)
         return nums[0] if nums else None
 
@@ -609,6 +637,14 @@ class CoinIdentityResolver:
         if explicit_countries:
             currency_scores={k:v for k,v in currency_scores.items() if k[0] in explicit_countries}
             special_hits=[x for x in special_hits if x[1]["code"] in explicit_countries]
+            # The currency word belonged only to OTHER countries (e.g. "krone" is
+            # also Austro-Hungarian): retry the fuzzy currency match within the
+            # named country instead of falling back to "inferred by period".
+            if not currency_scores and not special_hits:
+                for score,kind,a,c,cur in self._best_fuzzy(latin,"currency",.80)[:20]:
+                    if c["code"] not in explicit_countries:continue
+                    key=_cur_key(c,cur)
+                    currency_scores[key]=max(currency_scores.get(key,0),score*.88)
 
         candidates=[]
 
