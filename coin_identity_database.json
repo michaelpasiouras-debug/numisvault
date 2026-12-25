@@ -214,7 +214,13 @@
             "francs francais",
             "francs français",
             "french franc",
-            "frf"
+            "frf",
+            "franc",
+            "francs",
+            "franken",
+            "frank",
+            "φράγκο",
+            "φράγκα"
           ],
           "valid_from": 1795,
           "valid_to": 2001,
@@ -563,7 +569,13 @@
             "belgian franc",
             "belgische frank",
             "franc belge",
-            "frank belgium"
+            "frank belgium",
+            "franc",
+            "francs",
+            "franken",
+            "frank",
+            "φράγκο",
+            "φράγκα"
           ],
           "valid_from": 1832,
           "valid_to": 2001,
@@ -630,7 +642,13 @@
             "franc luxembourgeois",
             "luf",
             "luxembourg franc",
-            "luxemburg franc"
+            "luxemburg franc",
+            "franc",
+            "francs",
+            "franken",
+            "frank",
+            "φράγκο",
+            "φράγκα"
           ],
           "valid_from": 1854,
           "valid_to": 2001,
@@ -690,6 +708,73 @@
         "αυστρια"
       ],
       "currencies": [
+        {
+          "name": "Austrian thaler",
+          "code": "ATT",
+          "aliases": [
+            "thaler",
+            "taler",
+            "conventionsthaler",
+            "konventionstaler",
+            "maria theresia thaler",
+            "maria theresa thaler",
+            "θάλερ",
+            "ταλλήρι"
+          ],
+          "valid_from": 1753,
+          "valid_to": 1858,
+          "subunit": {
+            "name": "kreuzer",
+            "aliases": [
+              "kreuzer",
+              "kreutzer",
+              "krajczar"
+            ]
+          }
+        },
+        {
+          "name": "Austrian gulden",
+          "code": "ATG",
+          "aliases": [
+            "gulden",
+            "florin",
+            "florins",
+            "forint",
+            "fl",
+            "γκούλντεν",
+            "φιορίνι"
+          ],
+          "valid_from": 1857,
+          "valid_to": 1892,
+          "subunit": {
+            "name": "kreuzer",
+            "aliases": [
+              "kreuzer",
+              "kreutzer",
+              "krajczar"
+            ]
+          }
+        },
+        {
+          "name": "Austro-Hungarian krone",
+          "code": "ATK",
+          "aliases": [
+            "krone",
+            "kronen",
+            "corona",
+            "korona",
+            "κορώνα"
+          ],
+          "valid_from": 1892,
+          "valid_to": 1924,
+          "subunit": {
+            "name": "heller",
+            "aliases": [
+              "heller",
+              "fillér"
+            ]
+          }
+        },
         {
           "name": "Austrian schilling",
           "code": "ATS",
@@ -1669,7 +1754,13 @@
             "franc switzerland",
             "franco svizzero",
             "schweizer franken",
-            "swiss franc"
+            "swiss franc",
+            "franc",
+            "francs",
+            "franken",
+            "frank",
+            "φράγκο",
+            "φράγκα"
           ],
           "valid_from": 1850,
           "valid_to": null,
@@ -1702,7 +1793,11 @@
             "chf",
             "franc",
             "franken",
-            "swiss franc"
+            "swiss franc",
+            "francs",
+            "frank",
+            "φράγκο",
+            "φράγκα"
           ],
           "valid_from": 1924,
           "valid_to": null,
@@ -1767,6 +1862,7 @@
           "name": "Swedish krona",
           "code": "SEK",
           "aliases": [
+            "krona",
             "krona sweden",
             "kronor",
             "sek",
@@ -2651,7 +2747,13 @@
           "aliases": [
             "franc monaco",
             "monaco franc",
-            "monegasque franc"
+            "monegasque franc",
+            "franc",
+            "francs",
+            "franken",
+            "frank",
+            "φράγκο",
+            "φράγκα"
           ],
           "valid_from": 1837,
           "valid_to": 2001,
@@ -3225,8 +3327,7 @@
             "mxn",
             "peso",
             "pesos",
-            "mexican peso",
-            "onza"
+            "mexican peso"
           ],
           "valid_from": 1863,
           "valid_to": null,
