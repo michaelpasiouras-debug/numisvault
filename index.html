@@ -1688,6 +1688,11 @@ function identityReviewHtml(resolution){
  if(!resolution)return '<span class="warn">Could not reach the identity resolver. Include country, denomination and year, or try again.</span>';
  if(resolution.best?.multiple_denominations)return '<span class="warn">Enter one coin denomination at a time.</span>';
  if(resolution.best?.year_note)return '<span class="warn">Enter the single year on your coin. Remove any year range or other dates.</span>';
+ // Country and denomination are known and only the year is absent (typical after
+ // photo recognition when the date is not legible): say exactly that.
+ const known=resolution.best;
+ if(resolution.status==='resolved'&&known?.country&&resolvedFaceLabel(known)&&!known.year&&!(resolution.negative_flags||known.negative_flags||[]).length)
+   return `<span class="warn"><b>Only the year is missing.</b> Recognised: ${esc(known.country)} — ${esc(resolvedFaceLabel(known))}. Add the year on your coin and search again.</span>`;
  const cs=(resolution.candidates||[]).slice(0,4);
  const rows=cs.map(c=>`<div style="margin-top:5px">• ${esc(c.country||'—')} — ${esc(resolvedFaceLabel(c)||'—')} ${c.year||''} <span class="muted">(${Math.round((c.confidence||0)*100)}%)</span></div>`).join('');
  const neg=(resolution.negative_flags||resolution.best?.negative_flags||[]);
