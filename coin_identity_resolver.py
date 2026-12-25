@@ -513,6 +513,11 @@ class CoinIdentityResolver:
         texts={text,latin}
         # Decimal commas ("0,50 φράγκο", "€1,5") are decimal points; a comma
         # followed by three digits ("1,000 lire") stays a thousands separator.
+        # Thousands separators ("1.000 δραχμές", "1,000 lire") are dropped so the
+        # value is 1000, never a confident "1". Weights ("31.103 g") are kept.
+        numbers_source=re.sub(
+            r"(?<![\d.,])([1-9]\d{0,2})((?:([.,])\d{3})(?:\3\d{3})*)(?!\d|[.,]\d)(?!\s*(?:g|gr|grams?|γρ\w*|oz|mm)\b)",
+            lambda m:m.group(1)+re.sub(r"[.,]","",m.group(2)),numbers_source,flags=re.I)
         numbers_source=re.sub(r"(?<=\d),(?=\d{1,2}(?!\d))",".",numbers_source)
         year,year_issue=self._parse_year_info(norm(numbers_source))
         denomination=self._parse_number(norm(numbers_source))
