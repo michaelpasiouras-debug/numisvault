@@ -4629,6 +4629,35 @@ _WAITLIST_ROLES={"collector","dealer","other"}
 _WAITLIST_PRICES={"3_month","5_month","10_month","30_year","no"}
 _WAITLIST_FEATURES={"unlimited_research","collection_value","price_alerts","dealer_tools","metal_value","excel"}
 
+_DB_IDENTITY_LOGGED=False
+
+def _log_db_identity(conn):
+    """Once per process, log WHICH database a missing table was looked up in.
+    Never logs the connection string, host, user name or password: only the
+    Supabase project ref (already public in the frontend URL), the schema
+    search path and where the expected tables exist."""
+    global _DB_IDENTITY_LOGGED
+    if _DB_IDENTITY_LOGGED:return
+    _DB_IDENTITY_LOGGED=True
+    try:
+        m=(re.search(r"//postgres\.([a-z0-9]{20})[:@]",DATABASE_URL)
+           or re.search(r"@db\.([a-z0-9]{20})\.supabase\.",DATABASE_URL))
+        with conn.cursor() as cur:
+            cur.execute("""select current_schemas(false)::text,
+                (select string_agg(table_schema||'.'||table_name,', ' order by 1) from
+                   (select n.nspname::text as table_schema,c.relname::text as table_name
+                    from pg_class c join pg_namespace n on n.oid=c.relnamespace
+                    where c.relkind in ('r','p') and c.relname in
+                      ('coin_specs','premium_waitlist','site_daily_visits')) t)""")
+            schemas,tables=cur.fetchone()
+        conn.commit()
+        print(f"[db-identity] project_ref={m.group(1) if m else 'not-supabase-or-unknown'} "
+              f"schemas={schemas} tables={tables}",flush=True)
+    except Exception as e:
+        try:conn.rollback()
+        except Exception:pass
+        print(f"[db-identity] failed: {type(e).__name__}",flush=True)
+
 def _pg_exec(sql,params,fetch=False):
     conn=_get_pg_connection()
     if conn is None:return None,"database_unavailable"
@@ -4641,7 +4670,8 @@ def _pg_exec(sql,params,fetch=False):
     except Exception as e:
         try:conn.rollback()
         except Exception:pass
-        print(f"[premium] db error: {type(e).__name__}: {str(e)[:200]}")
+        print(f"[premium] db error: {type(e).__name__}: {str(e)[:200]}",flush=True)
+        if type(e).__name__=="UndefinedTable":_log_db_identity(conn)
         return None,"database_error"
     finally:
         _release_pg_connection(conn)
