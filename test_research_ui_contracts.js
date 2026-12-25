@@ -18,6 +18,13 @@ assert.equal(decision({status:'review',negative_flags:['BANKNOTE']}).ok,false);
 assert.equal(decision(null,{country:'',denom:'2 euro',year:'2022'}).ok,false);
 const resolved=decision({status:'resolved',best:{country:'Greece',year:1901,denomination_value:5,currency:'Greek drachma'}});
 assert.equal(resolved.parsed.raw,'original issue description');
+// Only the year is missing (illegible date in a coin photo): name the coin and
+// ask for the year; never claim the country or currency is unknown.
+const noYear={status:'resolved',best:{country:'Greece',denomination_value:2,currency:'euro',year:null}};
+assert.equal(decision(noYear,{country:'Greece',denom:'2 euro',year:''}).ok,false);
+assert.match(ctx.identityReviewHtml(noYear),/Only the year is missing.*Greece.*2 euro/);
+assert.match(ctx.identityReviewHtml({status:'review',best:{country:'Greece',year:null}}),/needs review/);
+assert.match(ctx.identityReviewHtml({...noYear,negative_flags:['BANKNOTE']}),/needs review/);
 assert.equal(resolved.parsed.countryEN,'Greece');
 // Both research screens share this handoff. A subunit remains a subunit
 // even if the free-text parser supplied a conflicting main-unit label.
