@@ -662,11 +662,44 @@ def _normalize_denom_unit(unit):
     if u=="¢":return "cent"
     return _ALT_TO_CANON.get(u,u)
 
+# norm() turns every "." and "," into a space, so before this helper
+# "0.5 dollar" was read as 5 dollars, "1/2 Dollar" as 2, "2,5 Pesetas" as 5 and
+# "1.000 Lire" as 0.  Numbers are therefore canonicalised BEFORE norm(): the
+# decimal point becomes _DEC (a letter norm() keeps), thousands separators are
+# dropped and simple fractions become decimals.
+_DEC="ÿ"
+_NUM_RE=r"\d+(?:" + _DEC + r"\d+)?"
+_FRACTIONS={"1/2":.5,"1/4":.25,"3/4":.75}
+
+def _fmt_number(x):
+    return (f"{x:.2f}".rstrip("0").rstrip(".")).replace(".",_DEC)
+
+def _canon_number_text(s):
+    s=str(s if s is not None else "")
+    s=s.replace("½"," 1/2").replace("¼"," 1/4").replace("¾"," 3/4")
+    s=s.replace("\u2044","/")
+    # "2 1/2 Mark", "2-1/2"
+    s=re.sub(r"(?<![\d/.,])(\d+)[\s-]+([13]/[24])(?![\d/])",
+             lambda m:_fmt_number(int(m.group(1))+_FRACTIONS.get(m.group(2),0)) if m.group(2) in _FRACTIONS else m.group(0),s)
+    s=re.sub(r"(?<![\d/.,])([13]/[24])(?![\d/])",
+             lambda m:_fmt_number(_FRACTIONS[m.group(1)]) if m.group(1) in _FRACTIONS else m.group(0),s)
+    # "Half Dollar", "half crown"
+    s=re.sub(r"(?<![a-z])half[\s-]+(?=[a-z])","0" + _DEC + "5 ",s,flags=re.I)
+    # Thousands: "1.000 Lire", "10,000 Yen" (not weights such as "31.103 g")
+    s=re.sub(r"(?<![\d.,])([1-9]\d{0,2})((?:([.,])\d{3})(?:\3\d{3})*)(?!\d|[.,]\d)(?!\s*(?:g|gr|grams?|γρ\w*|oz|mm)\b)",
+             lambda m:m.group(1)+re.sub(r"[.,]","",m.group(2)),s,flags=re.I)
+    # Decimals: "0.5", "2,5", "0,50"
+    s=re.sub(r"(?<![\d.,])(\d+)[.,](\d{1,2})(?![\d])",r"\1" + _DEC + r"\2",s)
+    return s
+
+def _number_value(v):
+    return float(str(v).replace(_DEC,".").replace(",","."))
+
 def parse_denomination(s):
-    a=norm(s).replace(",",".")
-    m=re.search(r"(?<!\d)(\d+(?:\.\d+)?)\s*(" + DENOM_UNIT_ALT + r")(?![a-z])",a,re.I)
+    a=norm(_canon_number_text(s))
+    m=re.search(r"(?<![\d" + _DEC + r"])(" + _NUM_RE + r")\s*(" + DENOM_UNIT_ALT + r")(?![a-z])",a,re.I)
     if not m:return None
-    val=float(m.group(1));unit=_normalize_denom_unit(m.group(2))
+    val=_number_value(m.group(1));unit=_normalize_denom_unit(m.group(2))
     return val,unit
 
 def parse_target_denomination(s):
@@ -685,10 +718,10 @@ def parse_target_denomination(s):
     """
     direct=parse_denomination(s)
     if direct:return direct
-    a=norm(s).replace(",",".")
-    m=re.search(r"(?<!\d)(\d+(?:\.\d+)?)(?!\d)",a)
+    a=norm(_canon_number_text(s))
+    m=re.search(r"(?<![\d" + _DEC + r"])(" + _NUM_RE + r")(?![\d" + _DEC + r"])",a)
     if not m:return None
-    try: val=float(m.group(1))
+    try: val=_number_value(m.group(1))
     except Exception:return None
     tail=a[m.end():].strip()
     if not tail:return None
@@ -710,7 +743,7 @@ def denomination_matches(target, title, year=None):
     # A non-empty target that cannot be parsed must NEVER disable the hard
     # denomination gate. Fail closed instead of accepting every listing.
     if not td:return False if str(target or "").strip() else True
-    candidates=re.findall(r"(?<!\d)(\d+(?:[.,]\d+)?)\s*(" + DENOM_UNIT_ALT + r")(?![a-z])",norm(title),re.I)
+    candidates=re.findall(r"(?<![\d" + _DEC + r"])(" + _NUM_RE + r")\s*(" + DENOM_UNIT_ALT + r")(?![a-z])",norm(_canon_number_text(title)),re.I)
     for v,u in candidates:
         d=parse_denomination(f"{v} {u}")
         if d and abs(d[0]-td[0])<1e-9:
