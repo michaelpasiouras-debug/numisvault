@@ -3888,7 +3888,7 @@ def metal_spot():
     """Return live XAU/XAG USD/oz plus USD->EUR.
 
     Primary provider: gold-api.com (free real-time endpoint, no API key).
-    Fallback: goldprice.org. Never fabricates prices: after one verified live
+    Fallbacks: Swissquote public quotes, then goldprice.org. Never fabricates prices: after one verified live
     quote, a bounded six-hour stale cache bridges temporary provider outages.
     """
     cached=_cached_metal_spot()
@@ -3920,6 +3920,34 @@ def metal_spot():
     except Exception as e:
         errors.append(f"gold-api: {type(e).__name__}: {e}")
         print(f"[metal-spot][gold-api] FAILED: {type(e).__name__}: {e}",flush=True)
+
+    # Second source: Swissquote's public bid/ask feed (no API key). Added Dec
+    # 2026 after gold-api.com timed out and goldprice.org returned 403 from
+    # Render for days, which left every melt value blank. Mid of bid/ask.
+    if gold_usd_oz is None or silver_usd_oz is None:
+        try:
+            print("[metal-spot][swissquote] REQUEST XAU + XAG",flush=True)
+            def _sq(metal):
+                r=requests.get(f"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/{metal}/USD",
+                               timeout=10,headers={"User-Agent":"Mozilla/5.0 (compatible; CoinBids/1.0)","Accept":"application/json"})
+                r.raise_for_status()
+                for platform in r.json() or []:
+                    for q in platform.get("spreadProfilePrices") or []:
+                        bid,ask=float(q.get("bid") or 0),float(q.get("ask") or 0)
+                        if bid>0 and ask>0 and ask>=bid:return (bid+ask)/2
+                raise ValueError(f"no usable {metal} quote")
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                fg=pool.submit(_sq,"XAU");fs=pool.submit(_sq,"XAG")
+                g,sv=fg.result(),fs.result()
+            # Plausibility: a swapped or garbled quote must not become a price.
+            if not (300<=g<=50000 and 3<=sv<=1000 and 20<=g/sv<=250):
+                raise ValueError(f"implausible quote XAU={g} XAG={sv}")
+            gold_usd_oz,silver_usd_oz=round(g,2),round(sv,3)
+            source="swissquote.com"
+            print("[metal-spot][swissquote] SUCCESS: XAU/XAG received",flush=True)
+        except Exception as e:
+            errors.append(f"swissquote: {type(e).__name__}: {e}")
+            print(f"[metal-spot][swissquote] FAILED: {type(e).__name__}: {e}",flush=True)
 
     # Fallback retained for resilience. It is currently known to return 403
     # from Render, but keeping it costs nothing unless the primary fails and
