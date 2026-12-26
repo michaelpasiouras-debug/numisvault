@@ -35,6 +35,16 @@ class PhotoTests(unittest.TestCase):
         self.assertNotIn('image_data', r.get_data(as_text=True))
 
     @patch('coin_photo.requests.post')
+    def test_deduced_year_is_marked(self, post):
+        post.return_value = Mock(status_code=200)
+        post.return_value.json.return_value = {'stop_reason':'end_turn','content':[{'type':'text','text':
+            '{"candidates":[{"country":"Greece","title":"2 Euro","year":2020,"year_from_design":true},'
+            '{"country":"Greece","title":"2 Euro","year":null,"year_from_design":true},'
+            '{"country":"Greece","title":"2 Euro","year":2002}]}'}]}
+        r = self.client.post('/api/coin-identify-images', json={'images':[self.image, self.image]})
+        self.assertEqual([c['year_from_design'] for c in r.json['candidates']], [True, False, False])
+
+    @patch('coin_photo.requests.post')
     def test_invalid_uploads_make_no_paid_call(self, post):
         for images in [[self.image], [self.image, {'mime_type':'image/png','image_data':'bogus'}]]:
             self.assertEqual(self.client.post('/api/coin-identify-images', json={'images':images}).status_code, 400)
