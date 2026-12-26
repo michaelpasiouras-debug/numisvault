@@ -160,6 +160,20 @@ function detectCoinCircle(gray, w, h) {
             : bestYear
             ? `Search box filled with Claude AI's best identification: "${target.value}". Check it, then search.`
             : `Search box filled with Claude AI's best identification, but the year could not be read — add the year visible on your coin before searching.`;
+          if (!bestYear) {
+            const row = document.createElement('div');
+            const year = document.createElement('input');
+            year.type = 'text'; year.inputMode = 'numeric'; year.placeholder = 'Year on your coin, e.g. 2020';
+            year.setAttribute('aria-label', 'Year on your coin');
+            year.addEventListener('input', () => {
+              const text = year.value.trim(), ok = /^\d{4}$/.test(text);
+              target.value = [best.country, best.title, ok ? text : ''].filter(Boolean).join(' ');
+              target.dispatchEvent(new Event('input', {bubbles:true}));
+              if (ok) note.textContent = `Search box filled: "${target.value}". Check it, then search.`;
+            });
+            row.append(year); results.append(row);
+            year.focus({preventScroll:true});
+          }
           if (candidates.length > 1) {
             const other = document.createElement('p');
             other.textContent = 'Not this coin? Other possible identities:';

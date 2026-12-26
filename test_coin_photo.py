@@ -10,6 +10,8 @@ from coin_photo import photo_api
 
 class PhotoTests(unittest.TestCase):
     def setUp(self):
+        import coin_photo
+        coin_photo._requests.clear()
         app = Flask(__name__)
         app.register_blueprint(photo_api)
         self.client = app.test_client()
@@ -33,6 +35,47 @@ class PhotoTests(unittest.TestCase):
         self.assertEqual(r.json['provider'], 'claude')
         self.assertEqual(r.headers['Cache-Control'], 'no-store')
         self.assertNotIn('image_data', r.get_data(as_text=True))
+
+    @staticmethod
+    def reply(title, year=None, status=200):
+        import json
+        m = Mock(status_code=status)
+        m.json.return_value = {'stop_reason':'end_turn','content':[{'type':'text','text':json.dumps(
+            {'candidates':[{'country':'Greece','title':title,'year':year}]})}]}
+        return m
+
+    @patch('coin_photo.requests.post')
+    def test_theme_fixes_the_year(self, post):
+        for title, year in (('2 Euro - 2500 Years since the Battle of Thermopylae', 2020),
+                            ('2 Euro Commemorative - Battle of Marathon', 2010),
+                            ('2 Euro - Constantin Carathéodory', 2023), ('2 Euro - Special Olympics Athens', 2011),
+                            ('2 Euro - Olympic Games Athens', 2004), ('2 Euro - 35 Years of the Erasmus Programme', 2022)):
+            with self.subTest(title=title):
+                post.reset_mock(); post.return_value = self.reply(title)
+                c = self.client.post('/api/coin-identify-images', json={'images':[self.image, self.image]}).json['candidates'][0]
+                self.assertEqual((c['year'], c['year_from_design']), (year, True))
+                post.assert_called_once()
+
+    def test_theme_year_is_never_guessed(self):
+        from coin_photo import year_from_theme
+        for country, title in (('Greece', '2 Euro'), ('Greece', '10 Euro - Battle of Thermopylae'),
+                               ('Italy', '2 Euro - Constitution'), ('Greece', '2 Euro Cent - Revolution'),
+                               ('Greece', '2 Drachmai - Revolution'), ('Greece', '2 Euro - Marathon and Thermopylae')):
+            self.assertIsNone(year_from_theme(country, title), (country, title))
+
+    @patch('coin_photo.requests.post')
+    def test_stronger_model_only_when_the_year_is_missing(self, post):
+        post.side_effect = [self.reply('2 Euro'), self.reply('2 Euro - Europa and the bull', 2002)]
+        r = self.client.post('/api/coin-identify-images', json={'images':[self.image, self.image]})
+        self.assertEqual(r.json['candidates'][0]['year'], 2002)
+        models = [c.kwargs['json']['model'] for c in post.call_args_list]
+        self.assertEqual(len(models), 2); self.assertNotEqual(*models)
+
+    @patch('coin_photo.requests.post')
+    def test_unavailable_first_model_falls_back(self, post):
+        post.side_effect = [Mock(status_code=404), self.reply('5 Drachmai', 1976)]
+        r = self.client.post('/api/coin-identify-images', json={'images':[self.image, self.image]})
+        self.assertEqual((r.status_code, r.json['candidates'][0]['year']), (200, 1976))
 
     @patch('coin_photo.requests.post')
     def test_deduced_year_is_marked(self, post):
