@@ -476,7 +476,9 @@
         "roemische vertraege",
         "traite de rome",
         "verdrag van rome",
-        "συνθηκη της ρωμης"
+        "συνθηκη της ρωμης",
+        "römische verträge",
+        "traité de rome"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
     },
@@ -502,7 +504,11 @@
         "union economique et monetaire",
         "strichmannchen",
         "strichmaennchen",
-        "οικονομικη και νομισματικη ενωση"
+        "οικονομικη και νομισματικη ενωση",
+        "währungsunion",
+        "union monétaire",
+        "union économique et monétaire",
+        "strichmännchen"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
     },
@@ -590,7 +596,8 @@
         "crete",
         "kreta",
         "κρητη",
-        "κρητης"
+        "κρητης",
+        "crète"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
     },
@@ -654,7 +661,6 @@
       "aliases": [
         "el greco",
         "theotokopoulos",
-        "greco",
         "θεοτοκοπουλο"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
@@ -681,7 +687,9 @@
         "drapeau europeen",
         "europese vlag",
         "eu vlag",
-        "σημαια"
+        "σημαια",
+        "europäische flagge",
+        "drapeau européen"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
     },
@@ -703,9 +711,9 @@
         "spyros louis",
         "spiridon louis",
         "spyridon",
-        "louis",
         "σπυρος λουης",
-        "λουη"
+        "λουη",
+        "spiros louis"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
     },
@@ -807,7 +815,9 @@
         "dodekanes",
         "dodecanes",
         "dodekanesos",
-        "δωδεκανησ"
+        "δωδεκανησ",
+        "dodekanés",
+        "dodécanèse"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
     },
@@ -913,7 +923,8 @@
         "thraki",
         "thrakie",
         "tracia",
-        "θρακη"
+        "θρακη",
+        "thracië"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
     },
@@ -937,7 +948,11 @@
         "revolution grecque",
         "griekse revolutie",
         "revolutie",
-        "επανασταση"
+        "επανασταση",
+        "greek révolution",
+        "révolution",
+        "griechische révolution",
+        "révolution grecque"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
     },
@@ -1039,7 +1054,6 @@
       "aliases": [
         "penelope delta",
         "pinelopi delta",
-        "delta",
         "δελτα"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
@@ -1063,7 +1077,8 @@
         "demokratie",
         "democratie",
         "μεταπολιτευση",
-        "αποκατασταση"
+        "αποκατασταση",
+        "démocratie"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
     },
@@ -1146,9 +1161,4798 @@
         "akademie von athen",
         "akademie athen",
         "academie d athenes",
-        "ακαδημια αθηνων"
+        "ακαδημια αθηνων",
+        "académie d athènes"
       ],
       "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Germany 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Belgium 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Ireland 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Ireland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "ES",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Spain 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Spain",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "France 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "France",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Italy 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "LU",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Luxembourg 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Luxembourg",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "NL",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Netherlands 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Netherlands",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "AT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Austria 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Austria",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "PT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Portugal 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Portugal",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "SI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Slovenia 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Slovenia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Finland 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Finland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "romischen vertrage",
+        "traite de rome",
+        "traites de rome",
+        "verdrag van rome",
+        "trattati di roma",
+        "trattato di roma",
+        "tratado de roma",
+        "rooman sopimus",
+        "rimska pogodba",
+        "rimske pogodbe",
+        "συνθηκη της ρωμης",
+        "συμβαση της ρωμης",
+        "römische verträge",
+        "römischen verträge",
+        "traité de rome",
+        "traités de rome"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Germany 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Belgium 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Ireland 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Ireland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "ES",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Spain 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Spain",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "France 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "France",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Italy 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "LU",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Luxembourg 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Luxembourg",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "NL",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Netherlands 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Netherlands",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "AT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Austria 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Austria",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "PT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Portugal 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Portugal",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "SI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Slovenia 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Slovenia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Finland 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Finland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "CY",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Cyprus 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Cyprus",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "MT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Malta 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Malta",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "SK",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Slovakia 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Slovakia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "monetary union",
+        "wahrungsunion",
+        "waehrungsunion",
+        "10 jahre wwu",
+        "union economique et monetaire",
+        "union monetaire",
+        "unione economica e monetaria",
+        "union economica y monetaria",
+        "uniao economica e monetaria",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση",
+        "10 years emu",
+        "10 ans uem",
+        "10 anos uem",
+        "währungsunion",
+        "union économique et monétaire",
+        "union monétaire",
+        "unione económica e monetaria",
+        "union económica y monetaria",
+        "união económica e monetaria",
+        "strichmännchen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Germany 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Belgium 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Ireland 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Ireland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "ES",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Spain 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Spain",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "France 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "France",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Italy 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "LU",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Luxembourg 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Luxembourg",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "NL",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Netherlands 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Netherlands",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "AT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Austria 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Austria",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "PT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Portugal 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Portugal",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "SI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Slovenia 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Slovenia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Finland 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Finland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "CY",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Cyprus 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Cyprus",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "MT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Malta 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Malta",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "SK",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Slovakia 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Slovakia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "EE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Estonia 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Estonia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 years euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 anni euro",
+        "10 anni dell euro",
+        "10 anos euro",
+        "10 anos del euro",
+        "euro bargeld",
+        "eurobargeld",
+        "euro cash",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Germany 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Belgium 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Ireland 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Ireland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "ES",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Spain 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Spain",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "France 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "France",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Italy 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "LU",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Luxembourg 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Luxembourg",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "NL",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Netherlands 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Netherlands",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "AT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Austria 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Austria",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "PT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Portugal 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Portugal",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "SI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Slovenia 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Slovenia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Finland 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Finland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "CY",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Cyprus 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Cyprus",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "MT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Malta 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Malta",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "SK",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Slovakia 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Slovakia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "EE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Estonia 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Estonia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "LV",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Latvia 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Latvia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "LT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Lithuania 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Lithuania",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "flag of europe",
+        "europaflagge",
+        "europa flagge",
+        "eu flagge",
+        "europafahne",
+        "europaische flagge",
+        "europaischen flagge",
+        "drapeau europeen",
+        "drapeau de l union",
+        "europese vlag",
+        "eu vlag",
+        "bandiera europea",
+        "bandiera ue",
+        "bandiera dell unione",
+        "bandera europea",
+        "bandera de la ue",
+        "bandeira",
+        "eu lippu",
+        "σημαια",
+        "europäische flagge",
+        "europäischen flagge",
+        "drapeau européen"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Germany 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Belgium 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Ireland 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Ireland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "ES",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Spain 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Spain",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "France 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "France",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Italy 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "LU",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Luxembourg 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Luxembourg",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "NL",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Netherlands 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Netherlands",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "AT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Austria 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Austria",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "PT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Portugal 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Portugal",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "SI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Slovenia 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Slovenia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "FI",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Finland 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Finland",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "CY",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Cyprus 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Cyprus",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "MT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Malta 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Malta",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "SK",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Slovakia 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Slovakia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "EE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Estonia 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Estonia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "LV",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Latvia 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Latvia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "LT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Lithuania 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Lithuania",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ecb_joint_issue_list"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2006,
+      "canonical_title": "Germany 2 Euro 2006 — Schleswig-Holstein (Holstentor)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "schleswig",
+        "holstentor",
+        "lubeck",
+        "luebeck",
+        "lübeck"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Germany 2 Euro 2007 — Mecklenburg-Vorpommern (Schwerin Castle)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "mecklenburg",
+        "schwerin"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2008,
+      "canonical_title": "Germany 2 Euro 2008 — Hamburg (St Michael's Church)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "hamburg",
+        "michaeliskirche"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Germany 2 Euro 2009 — Saarland (Ludwigskirche)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "saarland",
+        "ludwigskirche",
+        "saarbrucken",
+        "saarbruecken",
+        "saarbrücken"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2010,
+      "canonical_title": "Germany 2 Euro 2010 — Bremen (Town Hall and Roland)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "bremen",
+        "roland"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2011,
+      "canonical_title": "Germany 2 Euro 2011 — North Rhine-Westphalia (Cologne Cathedral)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "nordrhein",
+        "westfalen",
+        "westphalia",
+        "kolner dom",
+        "koelner dom",
+        "cologne",
+        "cathedrale de cologne",
+        "kölner dom",
+        "cathédrale de cologne"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Germany 2 Euro 2012 — Bavaria (Neuschwanstein Castle)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "bayern",
+        "bavaria",
+        "baviere",
+        "neuschwanstein",
+        "bavière"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2013,
+      "canonical_title": "Germany 2 Euro 2013 — 50 Years of the Elysee Treaty",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "elysee",
+        "élysée"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2013,
+      "canonical_title": "Germany 2 Euro 2013 — Baden-Wurttemberg (Maulbronn Monastery)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "baden",
+        "maulbronn"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2014,
+      "canonical_title": "Germany 2 Euro 2014 — Lower Saxony (St Michael's Church, Hildesheim)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "niedersachsen",
+        "lower saxony",
+        "basse saxe",
+        "hildesheim"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Germany 2 Euro 2015 — 25 Years of German Unity",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "deutsche einheit",
+        "german unity",
+        "reunification",
+        "wiedervereinigung",
+        "unite allemande",
+        "réunification",
+        "unité allemande"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Germany 2 Euro 2015 — Hesse (Paulskirche, Frankfurt)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "hessen",
+        "hesse",
+        "paulskirche"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2016,
+      "canonical_title": "Germany 2 Euro 2016 — Saxony (Zwinger, Dresden)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "sachsen",
+        "saxony",
+        "zwinger",
+        "dresden"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2017,
+      "canonical_title": "Germany 2 Euro 2017 — Rhineland-Palatinate (Porta Nigra, Trier)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "rheinland",
+        "rhineland",
+        "porta nigra",
+        "trier"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2018,
+      "canonical_title": "Germany 2 Euro 2018 — 100th Birthday of Helmut Schmidt",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "helmut schmidt"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2018,
+      "canonical_title": "Germany 2 Euro 2018 — Berlin (Charlottenburg Palace)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "berlin",
+        "charlottenburg"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2019,
+      "canonical_title": "Germany 2 Euro 2019 — 30 Years since the Fall of the Berlin Wall",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "mauerfall",
+        "berliner mauer",
+        "berlin wall",
+        "mur de berlin",
+        "fall of the wall"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2019,
+      "canonical_title": "Germany 2 Euro 2019 — 70 Years of the Bundesrat",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "bundesrat"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2020,
+      "canonical_title": "Germany 2 Euro 2020 — 50 Years since the Warsaw Genuflection",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "kniefall",
+        "warschau",
+        "warsaw",
+        "varsovie",
+        "willy brandt"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2020,
+      "canonical_title": "Germany 2 Euro 2020 — Brandenburg (Sanssouci Palace)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "brandenburg",
+        "sanssouci"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2021,
+      "canonical_title": "Germany 2 Euro 2021 — Saxony-Anhalt (Magdeburg Cathedral)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "sachsen anhalt",
+        "saxony anhalt",
+        "anhalt",
+        "magdeburg"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Germany 2 Euro 2022 — Thuringia (Wartburg)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "thuringen",
+        "thueringen",
+        "thuringia",
+        "wartburg",
+        "thüringen"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2023,
+      "canonical_title": "Germany 2 Euro 2023 — 1275th Birthday of Charlemagne",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "karl der grosse",
+        "karl der große",
+        "charlemagne",
+        "karl d gr"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2023,
+      "canonical_title": "Germany 2 Euro 2023 — Hamburg (Elbphilharmonie)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "elbphilharmonie",
+        "hamburg"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Germany 2 Euro 2024 — 175 Years of the Paulskirche Constitution",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "paulskirche",
+        "paulskirchenverfassung"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Germany 2 Euro 2024 — Mecklenburg-Vorpommern (Konigsstuhl)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "mecklenburg",
+        "konigsstuhl",
+        "koenigsstuhl",
+        "königsstuhl"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Germany 2 Euro 2025 — 35 Years of German Unity",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "deutsche einheit",
+        "german unity",
+        "unite allemande",
+        "unité allemande"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Germany 2 Euro 2025 — Saarland (Saar Loop)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "saarland",
+        "saarschleife"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Germany 2 Euro 2026 — Konrad Adenauer",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "adenauer"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "DE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Germany 2 Euro 2026 — Bremen (Klimahaus)",
+      "issuer": "Germany",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "bremen",
+        "klimahaus",
+        "bremerhaven"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2004,
+      "canonical_title": "Italy 2 Euro 2004 — World Food Programme",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "world food",
+        "welternahrung",
+        "wfp",
+        "programme alimentaire",
+        "programma alimentare",
+        "welternährung"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2005,
+      "canonical_title": "Italy 2 Euro 2005 — First Anniversary of the European Constitution",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "constitution",
+        "verfassung",
+        "costituzione",
+        "grondwet"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2006,
+      "canonical_title": "Italy 2 Euro 2006 — Turin Winter Olympics",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "torino",
+        "turin",
+        "olymp",
+        "olimpi"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2008,
+      "canonical_title": "Italy 2 Euro 2008 — 60 Years of Human Rights",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "human rights",
+        "menschenrechte",
+        "diritti umani",
+        "diritti dell uomo",
+        "droits de l homme",
+        "mensenrechten"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Italy 2 Euro 2009 — 200th Birthday of Louis Braille",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "braille"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2010,
+      "canonical_title": "Italy 2 Euro 2010 — Camillo Benso di Cavour",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "cavour"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2011,
+      "canonical_title": "Italy 2 Euro 2011 — 150 Years of Italian Unification",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "unita d italia",
+        "unification",
+        "einheit",
+        "einigung",
+        "unite italienne",
+        "unite de l italie",
+        "unità d italia",
+        "unité italienne",
+        "unité de l italie"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Italy 2 Euro 2012 — Giovanni Pascoli",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "pascoli"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2013,
+      "canonical_title": "Italy 2 Euro 2013 — Giovanni Boccaccio",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "boccaccio"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2013,
+      "canonical_title": "Italy 2 Euro 2013 — Giuseppe Verdi",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "verdi"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2014,
+      "canonical_title": "Italy 2 Euro 2014 — Galileo Galilei",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "galile",
+        "galilei",
+        "galilé"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2014,
+      "canonical_title": "Italy 2 Euro 2014 — 200 Years of the Carabinieri",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "carabinieri"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Italy 2 Euro 2015 — Dante Alighieri",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "dante",
+        "alighieri"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Italy 2 Euro 2015 — Expo Milano 2015",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "expo milan",
+        "expo 2015",
+        "expo mail",
+        "milan expo"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2016,
+      "canonical_title": "Italy 2 Euro 2016 — Donatello",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "donatello"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2016,
+      "canonical_title": "Italy 2 Euro 2016 — Plautus",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "plauto",
+        "plautus",
+        "plaute"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2017,
+      "canonical_title": "Italy 2 Euro 2017 — Titus Livius",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "livio",
+        "livius",
+        "tite live",
+        "livy"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2017,
+      "canonical_title": "Italy 2 Euro 2017 — St Mark's Basilica, Venice",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "san marco",
+        "markusdom",
+        "markusbasilika",
+        "st mark",
+        "saint marc"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2018,
+      "canonical_title": "Italy 2 Euro 2018 — 60 Years of the Ministry of Health",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "ministero della salute",
+        "ministry of health",
+        "gesundheitsministerium",
+        "ministere de la sante",
+        "ministère de la santé"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2018,
+      "canonical_title": "Italy 2 Euro 2018 — 70 Years of the Italian Constitution",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "constitution",
+        "costituzione",
+        "verfassung"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2019,
+      "canonical_title": "Italy 2 Euro 2019 — Leonardo da Vinci",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "leonardo",
+        "vinci"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2020,
+      "canonical_title": "Italy 2 Euro 2020 — Maria Montessori",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "montessori"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2020,
+      "canonical_title": "Italy 2 Euro 2020 — 80 Years of the Vigili del Fuoco",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "vigili del fuoco",
+        "feuerwehr",
+        "fire brigade",
+        "firefighters",
+        "pompiers"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2021,
+      "canonical_title": "Italy 2 Euro 2021 — Healthcare Professions",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "grazie",
+        "health",
+        "gesundheit",
+        "sanitari",
+        "soignant",
+        "sante",
+        "santé"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2021,
+      "canonical_title": "Italy 2 Euro 2021 — 150 Years of Rome as Capital",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "roma capitale",
+        "rome capital",
+        "capital of italy",
+        "hauptstadt",
+        "capitale"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Italy 2 Euro 2022 — Falcone and Borsellino",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "falcone",
+        "borsellino"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Italy 2 Euro 2022 — 170 Years of the State Police",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "polizia",
+        "polizei",
+        "police"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2023,
+      "canonical_title": "Italy 2 Euro 2023 — Alessandro Manzoni",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "manzoni"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2023,
+      "canonical_title": "Italy 2 Euro 2023 — Centenary of the Air Force",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "aeronautica",
+        "luftwaffe",
+        "air force",
+        "armee de l air",
+        "armée de l air"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Italy 2 Euro 2024 — Rita Levi-Montalcini",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "montalcini"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Italy 2 Euro 2024 — 250 Years of the Guardia di Finanza",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "guardia di finanza",
+        "finanzpolizei",
+        "finanza"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Italy 2 Euro 2025 — Amerigo Vespucci",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "vespucci"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Italy 2 Euro 2025 — Holy Year 2025",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "giubileo",
+        "anno santo",
+        "holy year",
+        "jubilee",
+        "heiliges jahr"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Italy 2 Euro 2026 — Saint Francis of Assisi",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "assisi",
+        "san francesco",
+        "franz von assisi"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "IT",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Italy 2 Euro 2026 — Carlo Collodi - Pinocchio",
+      "issuer": "Italy",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "collodi",
+        "pinocchio"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2005,
+      "canonical_title": "Belgium 2 Euro 2005 — Belgium-Luxembourg Economic Union",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic union",
+        "wirtschaftsunion",
+        "union economique",
+        "economische unie",
+        "belgisch luxemburg",
+        "belgium luxembourg",
+        "belgo lux",
+        "luxembourg",
+        "luxemburg",
+        "schengen",
+        "σενγκεν",
+        "union économique"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2006,
+      "canonical_title": "Belgium 2 Euro 2006 — Atomium",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "atomium"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2008,
+      "canonical_title": "Belgium 2 Euro 2008 — 60 Years of Human Rights",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "human rights",
+        "menschenrechte",
+        "droits de l homme",
+        "mensenrechten",
+        "droits humains"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Belgium 2 Euro 2009 — 200th Birthday of Louis Braille",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "braille"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2010,
+      "canonical_title": "Belgium 2 Euro 2010 — EU Council Presidency",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "presidency",
+        "prasidentschaft",
+        "ratsvorsitz",
+        "presidence",
+        "voorzitterschap",
+        "präsidentschaft",
+        "présidence"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2011,
+      "canonical_title": "Belgium 2 Euro 2011 — 100 Years of International Women's Day",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "women",
+        "frauentag",
+        "femme",
+        "vrouwendag"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Belgium 2 Euro 2012 — Queen Elisabeth Music Competition",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "elisabeth",
+        "elizabeth"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2013,
+      "canonical_title": "Belgium 2 Euro 2013 — Royal Meteorological Institute",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "meteorolog"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2014,
+      "canonical_title": "Belgium 2 Euro 2014 — 150 Years of the Red Cross",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "red cross",
+        "rotes kreuz",
+        "croix rouge",
+        "rode kruis"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2014,
+      "canonical_title": "Belgium 2 Euro 2014 — 100 Years of the First World War",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "world war",
+        "weltkrieg",
+        "great war",
+        "guerre",
+        "wereldoorlog"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Belgium 2 Euro 2015 — European Year for Development",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "development",
+        "entwicklung",
+        "developpement",
+        "ontwikkeling",
+        "développement"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2016,
+      "canonical_title": "Belgium 2 Euro 2016 — Child Focus",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "child focus"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2016,
+      "canonical_title": "Belgium 2 Euro 2016 — Rio de Janeiro Olympic Games",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "olymp",
+        "rio de janeiro",
+        "rio 2016"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2017,
+      "canonical_title": "Belgium 2 Euro 2017 — 200 Years of Ghent University",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "ghent",
+        "universitat gent",
+        "universiteit gent",
+        "university of ghent",
+        "universite de gand",
+        "université de gand"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2017,
+      "canonical_title": "Belgium 2 Euro 2017 — 200 Years of the University of Liege",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "luttich",
+        "liege",
+        "luik",
+        "lüttich",
+        "liège"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2018,
+      "canonical_title": "Belgium 2 Euro 2018 — ESRO-2B Satellite",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "esro",
+        "satellit"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2018,
+      "canonical_title": "Belgium 2 Euro 2018 — Student Revolt of May 68",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "student",
+        "etudiant",
+        "étudiant",
+        "mai 68",
+        "mei 68",
+        "may 68"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2019,
+      "canonical_title": "Belgium 2 Euro 2019 — European Monetary Institute",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "monetary institute",
+        "wahrungsinstitut",
+        "institut monetaire",
+        "lamfalussy",
+        "währungsinstitut",
+        "institut monétaire"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2019,
+      "canonical_title": "Belgium 2 Euro 2019 — Pieter Bruegel the Elder",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "bruegel",
+        "brueghel",
+        "breughel"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2020,
+      "canonical_title": "Belgium 2 Euro 2020 — Jan van Eyck",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "eyck"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2020,
+      "canonical_title": "Belgium 2 Euro 2020 — International Year of Plant Health",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "plant",
+        "pflanzen",
+        "vegetaux",
+        "vegetale",
+        "végétaux",
+        "végétale"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2021,
+      "canonical_title": "Belgium 2 Euro 2021 — 500 Years of the Carolus Guilder",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "carolus",
+        "karolus",
+        "charles quint",
+        "karl v"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2021,
+      "canonical_title": "Belgium 2 Euro 2021 — 100 Years of the Economic Union with Luxembourg",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic union",
+        "wirtschaftsunion",
+        "union economique",
+        "economische unie",
+        "belgisch luxemburg",
+        "luxembourg",
+        "luxemburg",
+        "union économique"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Belgium 2 Euro 2022 — Healthcare",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "health",
+        "gesundheit",
+        "soins",
+        "zorg",
+        "covid"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2023,
+      "canonical_title": "Belgium 2 Euro 2023 — 75 Years of Women's Suffrage",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "suffrage",
+        "frauenwahlrecht",
+        "vote des femmes",
+        "stemrecht",
+        "women"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2023,
+      "canonical_title": "Belgium 2 Euro 2023 — Art Nouveau in Brussels",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "art nouveau",
+        "jugendstil"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Belgium 2 Euro 2024 — Fight Against Cancer",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "cancer",
+        "krebs",
+        "kanker"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Belgium 2 Euro 2024 — EU Council Presidency",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "presidency",
+        "prasidentschaft",
+        "ratsvorsitz",
+        "presidence",
+        "voorzitterschap",
+        "präsidentschaft",
+        "présidence"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Belgium 2 Euro 2025 — Spa-Francorchamps",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "francorchamps"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Belgium 2 Euro 2025 — 90 Years of the National Lottery",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "loter",
+        "lotter"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Belgium 2 Euro 2026 — Belgian Railways",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "railway",
+        "eisenbahn",
+        "chemin",
+        "sncb",
+        "nmbs",
+        "spoorwegen"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "BE",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Belgium 2 Euro 2026 — Royal Observatory",
+      "issuer": "Belgium",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "observator",
+        "sternwarte",
+        "sterrenwacht",
+        "observatoire"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "HR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2023,
+      "canonical_title": "Croatia 2 Euro 2023 — Introduction of the Euro",
+      "issuer": "Croatia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "introduction of the euro",
+        "euro einfuhrung",
+        "einfuhrung des euro",
+        "introduction de l euro",
+        "uvodenje eura",
+        "euro introduction",
+        "euro einführung",
+        "einführung des euro"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "HR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Croatia 2 Euro 2024 — Varazdin",
+      "issuer": "Croatia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "varazdin",
+        "varaždin"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "HR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Croatia 2 Euro 2024 — Marko Marulic",
+      "issuer": "Croatia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "marulic",
+        "marulić"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "HR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Croatia 2 Euro 2025 — Pula",
+      "issuer": "Croatia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "pula"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "HR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Croatia 2 Euro 2025 — Kingdom of Croatia and King Tomislav",
+      "issuer": "Croatia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "tomislav",
+        "kingdom",
+        "konigreich",
+        "royaume",
+        "königreich"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "HR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Croatia 2 Euro 2026 — Vukovar",
+      "issuer": "Croatia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "vukovar"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
+    },
+    {
+      "country_code": "HR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Croatia 2 Euro 2026 — Croatian Radio-Television",
+      "issuer": "Croatia",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "radio",
+        "television"
+      ],
+      "confidence_source": "commemorative_list_2026_12"
     }
   ]
 }

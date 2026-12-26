@@ -231,6 +231,8 @@ class CoinIdentityResolver:
         old choice (the last one) but are reported ("multiple_years")."""
         y=self._YEAR
         for a,b in reversed(self._face_value_spans(text)):text=text[:a]+" "*(b-a)+text[b:]
+        # "1275th birthday", "1100η επέτειος": an ordinal is never a mint year.
+        text=re.sub(r"(?<!\d)\d{4}(?=(?:st|nd|rd|th|η|ή|ος|ης|eme|ème)(?!\w))","    ",text,flags=re.I)
         rng=re.compile(rf"(?<!\d)({y})\s*[-–—]\s*({y}|[0-9]{{2}})(?![0-9])")
         had_range=bool(rng.search(text))
         rest=rng.sub(" ",text)
