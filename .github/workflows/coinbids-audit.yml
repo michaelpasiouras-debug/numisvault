@@ -76,6 +76,7 @@ jobs:
           node test_sell_assistant.js
           node test_xlsx_import_contract.js
           node test_coin_photo_crop.js
+          node test_owned_issue_match.js
           python -m unittest test_resolved_query_handoff -v
           python -m unittest test_us_dollar_assets test_canada_issue_identity test_yugoslav_identity -v
           python -m unittest test_coin_photo -v

@@ -1192,7 +1192,16 @@ function variantSimilarity(a,b){
  let hit=0;for(const x of A)if(B.has(x))hit++;
  return hit/Math.max(1,Math.min(A.size,B.size));
 }
-function checkOwnCollection(t){
+// Which known issue (same country, value and year) a text names, in any language:
+// "Thermopylae" and "Μάχη των Θερμοπυλών" are the same coin, "Θράκη" is not.
+// Null when no issue, or more than one, is named.
+function namedIssue(text,issues){
+ const hay=normLite(text);
+ const hits=(issues||[]).filter(i=>(i.aliases||[]).some(a=>{const n=normLite(a);return n&&hay.includes(n)}));
+ return hits.length===1?hits[0].canonical_title:null;
+}
+function checkOwnCollection(t,raw='',issues=[]){
+ const wantIssue=namedIssue(raw,issues);
  const wantYear=String(t.year||'').trim();
  const wantCountry=canonicalCountryFromText(t.countryEN||t.country||'');
  const wantDenom=denomIdentity(t.denom||'');
@@ -1219,7 +1228,12 @@ function checkOwnCollection(t){
 
    let matchType='exact';
    let similarity=null;
-   if(wantVariant){
+   const cIssue=wantIssue?namedIssue(coinText,issues):null;
+   if(wantIssue&&cIssue){
+     if(cIssue!==wantIssue)continue;               // another issue of the same year
+   }else if(wantIssue){
+     matchType='possible';                          // the collection row names no issue
+   }else if(wantVariant){
      const parsedC=parseCoinText(coinText);
      const cVariant=parsedC.variantEN||parsedC.variant||c.variant||'';
      similarity=variantSimilarity(wantVariant,cVariant);
@@ -1765,7 +1779,7 @@ async function buildResearch(){
    tEN.themeHint=(b.variants||[]).join(' ');
  }
  $('researchQueries').innerHTML=html;renderOffers();
- renderOwnedBox(checkOwnCollection(t));
+ renderOwnedBox(checkOwnCollection(t,raw,resolverInfo?.best?.issue_validation?.matches));
  // Market availability and verified specifications are independent. A slow
  // or failed source must not delay database results or keep stale metals visible.
  await Promise.allSettled([
