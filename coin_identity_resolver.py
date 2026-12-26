@@ -710,7 +710,9 @@ class CoinIdentityResolver:
                 curcode=="GBP" and re.search(r"(?<![a-z])(?:pence|penn(?:y|ies))(?![a-z])",text,re.I)
             )
             # Greek "λεπτά" for a euro coin is the same subunit as "cents".
-            if curcode=="EUR" and key in subunit_keys and cs<1.0:
+            # ("10 λεπτά ευρώ" names both words: the number belongs to λεπτά.)
+            if curcode=="EUR" and key in subunit_keys and (cs<1.0 or re.search(
+                    r"\d\s*(?:λεπτ|lept)\w*",f"{raw} {text}",re.I)):
                 _decimal_subunit=True
             if candidate_denom is not None and _decimal_subunit:
                 candidate_denom=candidate_denom/100.0
