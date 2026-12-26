@@ -426,6 +426,729 @@
         "150 anniversario nascita guglielmo marconi"
       ],
       "confidence_source": "official_vatican_2024_programme"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2004,
+      "canonical_title": "Greece 2 Euro 2004 — Olympic Games Athens 2004",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "olympic games",
+        "olympics",
+        "olympische spiele",
+        "olympia",
+        "jeux olympiques",
+        "olympische spelen",
+        "discobolus",
+        "diskuswerfer",
+        "discobole",
+        "discuswerper",
+        "ολυμπιακοι αγωνες",
+        "δισκοβολος"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2007,
+      "canonical_title": "Greece 2 Euro 2007 — 50 Years of the Treaty of Rome",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "treaty of rome",
+        "treaties of rome",
+        "romische vertrage",
+        "roemische vertraege",
+        "traite de rome",
+        "verdrag van rome",
+        "συνθηκη της ρωμης"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2009,
+      "canonical_title": "Greece 2 Euro 2009 — 10 Years of Economic and Monetary Union",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "economic and monetary union",
+        "wwu",
+        "wahrungsunion",
+        "waehrungsunion",
+        "union monetaire",
+        "union economique et monetaire",
+        "strichmannchen",
+        "strichmaennchen",
+        "οικονομικη και νομισματικη ενωση"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2010,
+      "canonical_title": "Greece 2 Euro 2010 — 2500 Years of the Battle of Marathon",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "marathon",
+        "μαραθωνα",
+        "μαραθωνας"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2011,
+      "canonical_title": "Greece 2 Euro 2011 — Special Olympics World Summer Games Athens",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "special olympics",
+        "specials olympics",
+        "σπεσιαλ ολυμπικς"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2012,
+      "canonical_title": "Greece 2 Euro 2012 — 10 Years of Euro Banknotes and Coins",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "10 years of euro",
+        "ten years of euro",
+        "10 jahre euro",
+        "10 ans de l euro",
+        "10 ans euro",
+        "10 jaar euro",
+        "10 years euro",
+        "euro bargeld",
+        "euro banknotes and coins",
+        "10 χρονια ευρω"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2013,
+      "canonical_title": "Greece 2 Euro 2013 — 100 Years of the Union of Crete with Greece",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "crete",
+        "kreta",
+        "κρητη",
+        "κρητης"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2013,
+      "canonical_title": "Greece 2 Euro 2013 — 2400 Years of the Platonic Academy",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "platon",
+        "plato",
+        "πλατωνα",
+        "πλατωνος"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2014,
+      "canonical_title": "Greece 2 Euro 2014 — 150 Years of the Union of the Ionian Islands with Greece",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "ionian",
+        "ionisch",
+        "ioniennes",
+        "ionische",
+        "επτανησ",
+        "ιονι"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2014,
+      "canonical_title": "Greece 2 Euro 2014 — 400 Years since the Death of Domenikos Theotokopoulos (El Greco)",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "el greco",
+        "theotokopoulos",
+        "greco",
+        "θεοτοκοπουλο"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Greece 2 Euro 2015 — 30 Years of the European Flag",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "european flag",
+        "eu flag",
+        "eu flagge",
+        "europaflagge",
+        "europaische flagge",
+        "drapeau europeen",
+        "europese vlag",
+        "eu vlag",
+        "σημαια"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2015,
+      "canonical_title": "Greece 2 Euro 2015 — 75 Years since the Death of Spyros Louis",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "spyridon louis",
+        "spyros louis",
+        "spiridon louis",
+        "spyridon",
+        "louis",
+        "σπυρος λουης",
+        "λουη"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2016,
+      "canonical_title": "Greece 2 Euro 2016 — 150 Years of the Arkadi Monastery Holocaust",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "arkadi",
+        "αρκαδι"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2016,
+      "canonical_title": "Greece 2 Euro 2016 — 120 Years since the Birth of Dimitri Mitropoulos",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "mitropoulos",
+        "mitropulos",
+        "μητροπουλο"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2017,
+      "canonical_title": "Greece 2 Euro 2017 — Archaeological Site of Philippi",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "philippi",
+        "philippes",
+        "filippi",
+        "φιλιππ"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2017,
+      "canonical_title": "Greece 2 Euro 2017 — 60 Years in Memory of Nikos Kazantzakis",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "kazantzakis",
+        "kasantzakis",
+        "καζαντζακη"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2018,
+      "canonical_title": "Greece 2 Euro 2018 — 70 Years of the Union of the Dodecanese with Greece",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "dodecanese",
+        "dodekanes",
+        "dodecanes",
+        "dodekanesos",
+        "δωδεκανησ"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2018,
+      "canonical_title": "Greece 2 Euro 2018 — 75 Years in Memory of Kostis Palamas",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "palamas",
+        "παλαμα"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2019,
+      "canonical_title": "Greece 2 Euro 2019 — 100 Years since the Birth of Manolis Andronikos",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "andronikos",
+        "andronicos",
+        "ανδρονικο"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2019,
+      "canonical_title": "Greece 2 Euro 2019 — 150 Years in Memory of Andreas Kalvos",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "kalvos",
+        "καλβο"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2020,
+      "canonical_title": "Greece 2 Euro 2020 — 2500 Years since the Battle of Thermopylae",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "battle of thermopylae",
+        "thermopylae",
+        "thermopylen",
+        "thermopyles",
+        "thermop",
+        "θερμοπυλ"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2020,
+      "canonical_title": "Greece 2 Euro 2020 — 100 Years since the Union of Thrace with Greece",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "union of thrace",
+        "thrace",
+        "thrakien",
+        "thracie",
+        "thraki",
+        "thrakie",
+        "tracia",
+        "θρακη"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2021,
+      "canonical_title": "Greece 2 Euro 2021 — 200 Years since the Greek Revolution",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "greek revolution",
+        "revolution",
+        "griechische revolution",
+        "revolution grecque",
+        "griekse revolutie",
+        "revolutie",
+        "επανασταση"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Greece 2 Euro 2022 — 200 Years since the First Greek Constitution",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "constitution",
+        "verfassung",
+        "grondwet",
+        "συνταγμα"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2022,
+      "canonical_title": "Greece 2 Euro 2022 — 35 Years of the Erasmus Programme",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "erasmus",
+        "ερασμου"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2023,
+      "canonical_title": "Greece 2 Euro 2023 — 100 Years since the Birth of Maria Callas",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "callas",
+        "kallas",
+        "καλλας"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2023,
+      "canonical_title": "Greece 2 Euro 2023 — 150 Years since the Birth of Constantin Caratheodory",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "caratheodory",
+        "carathéodory",
+        "karatheodori",
+        "karatheodory",
+        "καραθεοδωρη"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Greece 2 Euro 2024 — 150 Years since the Birth of Penelope Delta",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "penelope delta",
+        "pinelopi delta",
+        "delta",
+        "δελτα"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2024,
+      "canonical_title": "Greece 2 Euro 2024 — 50 Years since the Restoration of Democracy",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "restoration of democracy",
+        "democracy",
+        "demokratie",
+        "democratie",
+        "μεταπολιτευση",
+        "αποκατασταση"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Greece 2 Euro 2025 — 200 Years since the Death of Laskarina Bouboulina",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "bouboulina",
+        "bubulina",
+        "μπουμπουλινα"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2025,
+      "canonical_title": "Greece 2 Euro 2025 — 100 Years since the Birth of Mikis Theodorakis",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "theodorakis",
+        "θεοδωρακη"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Greece 2 Euro 2026 — 200 Years since the Exodus of Messolonghi",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "messolonghi",
+        "missolonghi",
+        "mesolongi",
+        "messolongi",
+        "μεσολογγι"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
+    },
+    {
+      "country_code": "GR",
+      "currency_code": "EUR",
+      "denomination_value": 2,
+      "year": 2026,
+      "canonical_title": "Greece 2 Euro 2026 — 100 Years of the Academy of Athens",
+      "issuer": "Hellenic Republic",
+      "mint": null,
+      "mintmark": null,
+      "catalog_ids": {},
+      "variants": [
+        "standard"
+      ],
+      "aliases": [
+        "academy of athens",
+        "akademie von athen",
+        "akademie athen",
+        "academie d athenes",
+        "ακαδημια αθηνων"
+      ],
+      "confidence_source": "ec_ecb_commemorative_list"
     }
   ]
 }

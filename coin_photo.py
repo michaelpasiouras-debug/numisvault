@@ -48,7 +48,9 @@ The coin may be rotated or upside down: read the inscriptions in every
 orientation. If the date is not legible but the design is a commemorative that
 was issued in one single year, give that year and set year_from_design to true.
 Never do this for a type struck in several years. Do not claim authenticity, grade, weight, purity or value.
-Do not include a year in title. All candidates require human confirmation.'''
+Do not include a year in title. Keep the theme in title to its shortest
+distinctive name, as dealers write it: "2 Euro Thermopylae", never "2 Euro,
+2500th anniversary of the Battle of Thermopylae"; "2 Euro" for a regular issue. All candidates require human confirmation.'''
 
 
 def parse_candidates(data):
