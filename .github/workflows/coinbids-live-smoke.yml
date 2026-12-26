@@ -1,14 +1,9 @@
 name: CoinBids Live Smoke
 
 on:
+  # No path filter: this check is required on main, and a filtered-out check
+  # would leave a pull request waiting for ever.
   push:
-    paths:
-      - 'index.html'
-      - 'numisvault_backend.py'
-      - 'coin_identity_resolver.py'
-      - 'multilingual_country_aliases.py'
-      - 'Procfile'
-      - '.github/workflows/coinbids-live-smoke.yml'
   workflow_dispatch:
 
 permissions:
