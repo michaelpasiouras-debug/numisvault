@@ -79,7 +79,7 @@ jobs:
           python -m unittest test_resolved_query_handoff -v
           python -m unittest test_us_dollar_assets test_canada_issue_identity test_yugoslav_identity -v
           python -m unittest test_coin_photo -v
-          python -m unittest test_bullion_identity test_small_state_country_names test_corrections_guard test_subunit_denominations test_mashops_spec_extraction test_price_vs_face_value test_golden_patterns test_type_rules test_numista_usage test_premium_waitlist test_numeric_denominations test_resolver_currencies_2 test_db_identity_log test_full_scan_fixes -v
+          python -m unittest test_bullion_identity test_small_state_country_names test_corrections_guard test_subunit_denominations test_mashops_spec_extraction test_price_vs_face_value test_golden_patterns test_type_rules test_numista_usage test_premium_waitlist test_numeric_denominations test_resolver_currencies_2 test_db_identity_log test_full_scan_fixes test_greek_commemoratives -v
           node --check coin-photo.js
           python test_repeated_price_research.py
           for t in test_auction_backtest test_auction_fx test_auction_intelligence test_auction_sell_engine test_auction_valuation test_price_research_providers; do python $t.py; done

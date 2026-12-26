@@ -37,8 +37,8 @@ label{display:block;font-size:12px;color:#4B5A44;margin:0 0 6px;font-weight:700;
 .reject-row{opacity:.55;text-decoration:line-through}
 .v3-conf-bar{display:inline-block;width:80px;height:7px;border-radius:4px;background:rgba(159,132,84,.2);overflow:hidden;vertical-align:middle;margin-left:6px}.v3-conf-bar-fill{display:block;height:100%;border-radius:4px}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:1050px}th,td{text-align:left;padding:10px 11px;border-bottom:1px solid #DED4B8;font-size:13px}th{position:sticky;top:0;background:#E8DFC4;color:#5C6B54;font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-family:'IBM Plex Mono',monospace}tr:hover td{background:rgba(34,48,31,.025)}
-.offer{display:grid;grid-template-columns:1.2fr .7fr .7fr 1.7fr auto;gap:10px;align-items:end;padding:11px 0;border-bottom:1px solid #DED4B8}.offer:last-child{border-bottom:0}.price-big{font-size:24px;font-weight:850;color:#7C5F2C;font-family:'Fraunces',Georgia,serif}.confidence{display:flex;gap:8px;align-items:center}.bar{height:8px;flex:1;background:#E3D9BC;border-radius:999px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8C6B33,#C9A968);width:0%}
-.notice{padding:12px 14px;border-radius:9px;border:1px solid #D8CBA0;background:#FBF3DE;color:#3A4535;font-size:13px}.notice strong{color:#7C5F2C}.muted{color:var(--muted)}.right{margin-left:auto}.mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}.links{display:flex;gap:8px;flex-wrap:wrap}.searchlink{font-size:12px;color:#2C5876;text-decoration:none;border:1px solid #C9BFA0;border-radius:8px;padding:7px 9px;background:#EFE7D2}.searchlink:hover{border-color:#3F6E93}
+.offer{display:grid;grid-template-columns:1.2fr .7fr .7fr 1.7fr auto;gap:10px;align-items:end;padding:11px 0;border-bottom:1px solid #DED4B8}.offer:last-child{border-bottom:0}.offer .searchlink{margin-top:6px}.price-big{font-size:24px;font-weight:850;color:#7C5F2C;font-family:'Fraunces',Georgia,serif}.confidence{display:flex;gap:8px;align-items:center}.bar{height:8px;flex:1;background:#E3D9BC;border-radius:999px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8C6B33,#C9A968);width:0%}
+.notice{padding:12px 14px;border-radius:9px;border:1px solid #D8CBA0;background:#FBF3DE;color:#3A4535;font-size:13px}.notice strong{color:#7C5F2C}.muted{color:var(--muted)}.right{margin-left:auto}.mono{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}.links{display:flex;gap:8px;flex-wrap:wrap}.searchlink{display:inline-block;font-size:12px;color:#2C5876;text-decoration:none;border:1px solid #C9BFA0;border-radius:8px;padding:7px 9px;background:#EFE7D2}.searchlink:hover{border-color:#3F6E93}
 .kbd{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;border:1px solid #C9BFA0;border-bottom-width:2px;padding:2px 5px;border-radius:5px;color:#4B5A44}.empty{padding:34px;text-align:center;color:var(--muted)}.hidden{display:none!important}
 @media(max-width:1050px){.layout{grid-template-columns:1fr}.sidebar{display:none}.mobile-nav-select{display:block;width:100%;margin-bottom:14px;font-weight:800;background:linear-gradient(160deg,rgba(251,248,239,.94),rgba(239,231,210,.94));border:1px solid var(--gold);color:#6B4F22;padding:13px 14px;border-radius:10px;font-size:15px}.cards{grid-template-columns:repeat(2,1fr)}.grid4,.grid3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.header-inner{align-items:flex-start;flex-direction:column}.header-actions{margin-left:0}.layout{padding:12px}.cards,.grid2,.grid3,.grid4{grid-template-columns:1fr}.offer{grid-template-columns:1fr}.brand{min-width:0}.title-row{display:block}.grade-rule{font-size:9px}.grade-rule-wrap{padding:6px 12px 0}}
@@ -500,6 +500,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 // A value used as an argument inside an onclick attribute. IDs can come from an
 // imported spreadsheet, so they must not be able to break out of the attribute.
+// Graded slabs and proofs sell for many times an ordinary example.
+const premiumExample=t=>/\b(?:NGC|PCGS|ANACS|PF ?\d\d|PR ?\d\d|MS ?\d\d|proof|polierte platte|PP|belle [eé]preuve)\b/i.test(String(t||''));
 const jsArg=v=>esc(JSON.stringify(String(v??'')));
 // Links from scraped listings/catalogues: allow only http(s) targets, so a
 // hostile listing URL (javascript:, data:) can never run in the page.
@@ -2068,7 +2070,8 @@ function renderOffers(){
  const b=rankable[0]||d[0], include=$('rShipping').value==='include';
  const bt=offerComparableTotal(b);
  $('bestPriceBox').innerHTML=`<strong>Best validated ${include?'all-in':'item-price'} offer:</strong> <span class="price-big">${Number.isFinite(bt)?money(bt,b.currency):'shipping unknown'}</span> from ${esc(b.source)}`+
-   `<div class="muted" style="margin-top:6px">${ma.length===1?'One validated MA-Shops offer was found; no second matching offer is available.':'Up to two cheapest validated MA-Shops coin listings are shown.'}</div>`;
+   `<div class="muted" style="margin-top:6px">${ma.length===1?'One validated MA-Shops offer was found; no second matching offer is available.':'Up to two cheapest validated MA-Shops coin listings are shown.'}</div>`+
+   (premiumExample(b.title)&&!($('rGrade')?.value||'').trim()?`<div class="warn" style="margin-top:6px"><b>This offer is a graded or proof example.</b> An ordinary coin of this type usually costs much less.</div>`:'');
  $('offersList').innerHTML=d.map((o,idx)=>{
    const ship=shippingLabel(o);
    const total=offerComparableTotal(o);
