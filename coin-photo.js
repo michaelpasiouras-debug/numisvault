@@ -160,6 +160,11 @@ function detectCoinCircle(gray, w, h) {
             : bestYear
             ? `Search box filled with Claude AI's best identification: "${target.value}". Check it, then search.`
             : `Search box filled with Claude AI's best identification, but the year could not be read — add the year visible on your coin before searching.`;
+          // What the identification rests on, so a wrong country is easy to spot.
+          const why = document.createElement('p');
+          why.className = best.certain === false ? 'warn' : 'muted';
+          why.textContent = (best.certain === false ? 'Not certain about the country — please check. ' : '') + (best.evidence ? `Seen on the coin: ${best.evidence}` : '');
+          if (why.textContent) results.append(why);
           if (!bestYear) {
             const row = document.createElement('div');
             const year = document.createElement('input');

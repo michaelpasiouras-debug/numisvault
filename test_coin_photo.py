@@ -25,7 +25,7 @@ class PhotoTests(unittest.TestCase):
     @patch('coin_photo.requests.post')
     def test_two_sides_one_call_and_review(self, post):
         post.return_value = Mock(status_code=200)
-        post.return_value.json.return_value = {'stop_reason':'end_turn','content':[{'type':'text','text':'{"candidates":[{"country":"Canada","title":"5 Cents","year":1900}]}'}]}
+        post.return_value.json.return_value = {'stop_reason':'end_turn','content':[{'type':'text','text':'{"candidates":[{"country":"Canada","title":"5 Cents","year":1900,"certain":true}]}'}]}
         r = self.client.post('/api/coin-identify-images', json={'images':[self.image, self.image]})
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json['status'], 'review')
@@ -37,11 +37,11 @@ class PhotoTests(unittest.TestCase):
         self.assertNotIn('image_data', r.get_data(as_text=True))
 
     @staticmethod
-    def reply(title, year=None, status=200):
+    def reply(title, year=None, status=200, country='Greece', certain=True):
         import json
         m = Mock(status_code=status)
         m.json.return_value = {'stop_reason':'end_turn','content':[{'type':'text','text':json.dumps(
-            {'candidates':[{'country':'Greece','title':title,'year':year}]})}]}
+            {'candidates':[{'country':country,'title':title,'year':year,'certain':certain}]})}]}
         return m
 
     @patch('coin_photo.requests.post')
@@ -70,6 +70,21 @@ class PhotoTests(unittest.TestCase):
         self.assertEqual(r.json['candidates'][0]['year'], 2002)
         models = [c.kwargs['json']['model'] for c in post.call_args_list]
         self.assertEqual(len(models), 2); self.assertNotEqual(*models)
+
+    @patch('coin_photo.requests.post')
+    def test_wrong_country_is_corrected_by_the_stronger_model(self, post):
+        # Real case: Greek letters read as Cyrillic -> "Bulgaria 2 Euro".
+        for first in (self.reply('2 Euro', country='Bulgaria', certain=False),
+                      self.reply('2 Euro', 2020, country='Bulgaria'),       # Bulgaria: euro only since 2026
+                      self.reply('2 Euro', 2026, country='Bulgaria', certain=False)):
+            post.reset_mock()
+            post.side_effect = [first, self.reply('2 Euro - Battle of Thermopylae')]
+            c = self.client.post('/api/coin-identify-images', json={'images':[self.image, self.image]}).json['candidates'][0]
+            self.assertEqual((c['country'], c['year']), ('Greece', 2020))
+        post.reset_mock()
+        post.side_effect = [self.reply('2 Euro', country='Bulgaria', certain=False), self.reply('2 Euro - Europa and the bull')]
+        c = self.client.post('/api/coin-identify-images', json={'images':[self.image, self.image]}).json['candidates'][0]
+        self.assertEqual((c['country'], c['year']), ('Greece', None))
 
     @patch('coin_photo.requests.post')
     def test_unavailable_first_model_falls_back(self, post):
