@@ -498,6 +498,9 @@ function getApiEndpoint(){
 }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+// A value used as an argument inside an onclick attribute. IDs can come from an
+// imported spreadsheet, so they must not be able to break out of the attribute.
+const jsArg=v=>esc(JSON.stringify(String(v??'')));
 // Links from scraped listings/catalogues: allow only http(s) targets, so a
 // hostile listing URL (javascript:, data:) can never run in the page.
 const safeUrl=u=>{const v=String(u??'').trim();return /^https?:\/\//i.test(v)?v:'#'};
@@ -647,7 +650,7 @@ function save(){
   if(currentAuthUser)syncCoinsToSupabase();
 }
 function saveOffers(){localStorage.setItem(STORAGE_OFFERS,JSON.stringify(offers));renderOffers()}
-function statusPill(s){return `<span class="pill ${String(s).toLowerCase()}">${esc(s)}</span>`}
+function statusPill(s){return `<span class="pill ${esc(String(s).toLowerCase())}">${esc(s)}</span>`}
 function money(v, c = 'EUR') {
   // Αμυντικός numismatic έλεγχος: αποκλεισμός booleans, objects/arrays και κενών spaces
   if (v === '' || v == null || typeof v === 'boolean' || typeof v === 'object' ||
@@ -748,7 +751,7 @@ function renderTable(){
   const q=($('collectionSearch')?.value||'').toLowerCase(), sf=$('statusFilter')?.value||'';
   const data=coins.filter(c=>(!sf||c.status===sf)&&(!q||SCHEMA.some(k=>String(c[k]||'').toLowerCase().includes(q))));
   $('rowCount').textContent=`${data.length} records`;
-  $('collectionBody').innerHTML=data.length?data.map(c=>`<tr><td class="mono">${esc(c.id)}</td><td>${statusPill(c.status)}</td><td>${esc(c.country)}</td><td>${esc(c.denomination)}</td><td>${esc(c.year)}</td><td>${esc(c.variant||'—')}</td><td>${esc(c.grade||'—')}</td><td>${money(c.buy_price,c.currency)}</td><td>${money(c.sale_price,c.sale_currency)}</td><td><button class="small" onclick="researchCoin('${c.id}')">Research</button> ${c.status==='OWNED'?`<button class="small" onclick="sellCoin('${c.id}')">Sell</button> `:''}${c.status==='PENDING'?`<button class="small success" onclick="markReceived('${c.id}')">Received</button> `:''}<button class="small danger" onclick="deleteCoin('${c.id}')">Delete</button></td></tr>`).join(''):`<tr><td colspan="10" class="empty">No records.</td></tr>`;
+  $('collectionBody').innerHTML=data.length?data.map(c=>`<tr><td class="mono">${esc(c.id)}</td><td>${statusPill(c.status)}</td><td>${esc(c.country)}</td><td>${esc(c.denomination)}</td><td>${esc(c.year)}</td><td>${esc(c.variant||'—')}</td><td>${esc(c.grade||'—')}</td><td>${money(c.buy_price,c.currency)}</td><td>${money(c.sale_price,c.sale_currency)}</td><td><button class="small" onclick="researchCoin(${jsArg(c.id)})">Research</button> ${c.status==='OWNED'?`<button class="small" onclick="sellCoin(${jsArg(c.id)})">Sell</button> `:''}${c.status==='PENDING'?`<button class="small success" onclick="markReceived(${jsArg(c.id)})">Received</button> `:''}<button class="small danger" onclick="deleteCoin(${jsArg(c.id)})">Delete</button></td></tr>`).join(''):`<tr><td colspan="10" class="empty">No records.</td></tr>`;
 }
 $('collectionSearch').oninput=renderTable;$('statusFilter').onchange=renderTable;
 window.deleteCoin=id=>{if(confirm('Permanently delete this record?')){coins=coins.filter(c=>c.id!==id);save()}};
@@ -758,9 +761,9 @@ $('coinForm').onsubmit=e=>{e.preventDefault();const t=nowISO();coins.push({id:ui
 $('clearForm').onclick=()=>{$('coinForm').reset();$('fQty').value=1};
 
 $('wishForm').onsubmit=e=>{e.preventDefault();const t=nowISO();const c={id:uid(),status:'WISHLIST',country:$('wCountry').value.trim(),denomination:$('wDenom').value.trim(),year:$('wYear').value.trim(),mint:'',variant:$('wVariant').value.trim(),metal:'',grade:$('wGrade').value.trim(),catalog_ref:'',quantity:1,buy_price:'',currency:'EUR',vendor:'',order_date:'',received_date:'',certificate:'',notes:`Target max EUR: ${$('wTarget').value||'—'}${$('wNotes').value?' | '+$('wNotes').value:''}`,sale_price:'',sale_currency:'',sale_date:'',buyer:'',sale_notes:'',created_at:t,updated_at:t};coins.push(c);save();$('rFreeText').value=[c.denomination,c.country,c.year,c.variant].filter(Boolean).join(' ');$('rGrade').value=c.grade;nav('research');buildResearch();e.target.reset()};
-function renderWishlist(){const d=coins.filter(c=>c.status==='WISHLIST');$('wishList').innerHTML=d.length?d.map(c=>`<div style="padding:10px 0;border-bottom:1px solid #26303b"><b>${esc(coinLabel(c))}</b><div class="toolbar" style="margin:7px 0 0"><button class="small" onclick="researchCoin('${c.id}')">Find prices</button><button class="small success" onclick="orderWish('${c.id}')">Mark ordered</button></div></div>`).join(''):'<div class="muted">Your wishlist is empty.</div>'}
+function renderWishlist(){const d=coins.filter(c=>c.status==='WISHLIST');$('wishList').innerHTML=d.length?d.map(c=>`<div style="padding:10px 0;border-bottom:1px solid #26303b"><b>${esc(coinLabel(c))}</b><div class="toolbar" style="margin:7px 0 0"><button class="small" onclick="researchCoin(${jsArg(c.id)})">Find prices</button><button class="small success" onclick="orderWish(${jsArg(c.id)})">Mark ordered</button></div></div>`).join(''):'<div class="muted">Your wishlist is empty.</div>'}
 
-function renderSaleSelect(){const d=coins.filter(c=>c.status==='OWNED');const opts=d.length?d.map(c=>`<option value="${c.id}">${esc(coinLabel(c))} — qty ${esc(c.quantity||1)}</option>`).join(''):'<option value="">No coins available</option>';
+function renderSaleSelect(){const d=coins.filter(c=>c.status==='OWNED');const opts=d.length?d.map(c=>`<option value="${esc(c.id)}">${esc(coinLabel(c))} — qty ${esc(c.quantity||1)}</option>`).join(''):'<option value="">No coins available</option>';
  for(const id of ['saleCoin','sellCoin']){const el=$(id);if(!el)continue;const keep=el.value;el.innerHTML=opts;if(keep&&d.some(c=>c.id===keep))el.value=keep;}}
 $('saleForm').onsubmit=e=>{
   e.preventDefault();
@@ -2070,7 +2073,7 @@ function renderOffers(){
    const ship=shippingLabel(o);
    const total=offerComparableTotal(o);
    const matchBadge=(o.identity_match_score!=null)?` <span class="muted" style="font-size:11px">· match ${Math.round(o.identity_match_score)}/100</span>`:'';
-   return `<div class="offer"><div><span class="offer-rank">${idx+1}</span><b>${esc(o.source)}</b><div class="muted" style="font-size:11px">${esc(o.title||'')}${matchBadge}</div></div><div><span class="muted">Item</span><br>${money(o.price,o.currency)}</div><div><span class="muted">Shipping</span><br>${ship}</div><div>${Number.isFinite(total)?`<b>${include?'Total':'Compare'}: ${money(total,o.currency)}</b><br>`:''}${o.url?`<a class="searchlink" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Open listing</a>`:'—'}</div><button class="small danger" onclick="deleteOffer('${o.id}')">×</button></div>`;
+   return `<div class="offer"><div><span class="offer-rank">${idx+1}</span><b>${esc(o.source)}</b><div class="muted" style="font-size:11px">${esc(o.title||'')}${matchBadge}</div></div><div><span class="muted">Item</span><br>${money(o.price,o.currency)}</div><div><span class="muted">Shipping</span><br>${ship}</div><div>${Number.isFinite(total)?`<b>${include?'Total':'Compare'}: ${money(total,o.currency)}</b><br>`:''}${o.url?`<a class="searchlink" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Open listing</a>`:'—'}</div><button class="small danger" onclick="deleteOffer(${jsArg(o.id)})">×</button></div>`;
  }).join('');
 }
 function shippingLabel(o){

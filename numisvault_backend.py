@@ -169,6 +169,39 @@ def _rate_limit():
         return jsonify({"error":"Rate limit exceeded. Please slow down and try again shortly."}),429
     return None
 
+# Largest legitimate body: an auction comparables CSV. The two photos of
+# /api/coin-identify-images have their own 4 MB check.
+_MAX_API_BODY=5*1024*1024
+_TEXT_FIELDS=("raw_query","text","target_text","listing_title","currency","title","csv_text")
+
+@app.before_request
+def _reject_malformed_json():
+    """Malformed input is the caller's error (400), never a 500 traceback."""
+    if request.method!="POST" or not request.path.startswith("/api/"):return None
+    if (request.content_length or 0)>_MAX_API_BODY:
+        return jsonify({"error":"Request is too large."}),413
+    if request.path=="/api/coin-identify-images" or not request.is_json:return None
+    payload=request.get_json(silent=True)
+    if payload is None:return None
+    if not isinstance(payload,dict):
+        return jsonify({"error":"The request body must be a JSON object."}),400
+    for key in _TEXT_FIELDS:
+        if payload.get(key) is not None and not isinstance(payload[key],str):
+            return jsonify({"error":f"'{key}' must be text."}),400
+    if payload.get("coin") is not None and not isinstance(payload["coin"],dict):
+        return jsonify({"error":"'coin' must be an object."}),400
+    comps=payload.get("comparables")
+    if comps is not None and not (isinstance(comps,list) and all(isinstance(c,dict) for c in comps)):
+        return jsonify({"error":"'comparables' must be a list of objects."}),400
+    if payload.get("features") is not None and not isinstance(payload["features"],list):
+        return jsonify({"error":"'features' must be a list."}),400
+    for key in ("limit","sample_limit"):
+        if payload.get(key) in (None,""):continue
+        try:int(payload[key])
+        except (TypeError,ValueError,OverflowError):
+            return jsonify({"error":f"'{key}' must be a whole number."}),400
+    return None
+
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 SESSION = requests.Session()
 SESSION.headers.update({
