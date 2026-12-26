@@ -584,7 +584,7 @@ CURRENCY_UNIT_ALIASES = {
     # Modern
     "euro":["euro","euros","eur","evro","ευρω","ευρώ"],
     "dollar":["dollar","dollars","usd","dolar","dollaro","δολαριο","δολαρια"],
-    "pound":["pound","pounds","gbp","sterling"],
+    "pound":["pound","pounds","gbp","sterling","pfund","punt","livre sterling"],
     "franc":["franc","francs","franken","frank","frs"],
     "yen":["yen"],
     "yuan":["yuan","renminbi"],
@@ -596,14 +596,14 @@ CURRENCY_UNIT_ALIASES = {
     "drachma":["drachma","drachmas","drachmai","drachmae","drachme","drachmen","drachmi","drakhma","drakhmai","drachm","δραχμη","δραχμες","δραχμαι"],
     "lira":["lira","lire","liras"],
     "peseta":["peseta","pesetas","ptas"],
-    "mark":["mark","marks","deutsche mark","reichsmark","dm"],
-    "guilder":["guilder","guilders","gulden"],
+    "mark":["mark","marks","deutsche mark","reichsmark","dm","deutschemark","deutschmark","dmark","rentenmark"],
+    "guilder":["guilder","guilders","gulden","florin","florins"],
     "schilling":["schilling","schillings"],
     "markka":["markka","markkaa","finnmark","finnmarkka"],
-    "krona":["krona","kronor","krone","kroner","kronur","krona"],
-    "zloty":["zloty","zlote","zlotych","złoty"],
+    "krona":["krona","króna","krónur","kronor","krone","kroner","kronur","kronen","korona","corona","coronas"],
+    "zloty":["zloty","zlote","zlotych","złoty","zlotys"],
     "koruna":["koruna","koruny","korun"],
-    "forint":["forint","forintok"],
+    "forint":["forint","forintok","forints"],
     "leu":["leu","lei"],
     "lev":["lev","leva"],
     "kuna":["kuna","kune"],
@@ -611,9 +611,15 @@ CURRENCY_UNIT_ALIASES = {
     "litas":["litas","litai","litu"],
     "lats":["lats","lati","latu"],
     "kroon":["kroon","krooni"],
-    "ruble":["ruble","rubles","rouble","roubles","rubl","rublei"],
+    "ruble":["ruble","rubles","rouble","roubles","rubl","rublei","rubel","rubla"],
+    "peso":["peso","pesos"],
+    "rand":["rand","rands"],
+    "hryvnia":["hryvnia","hryvnias","hryvnya","hryvni","hryven","hrywnja","griwna","griwen","grivna"],
+    "manat":["manat","manats"],
+    "tenge":["tenge"],
+    "diner":["diner","diners"],
     "escudo":["escudo","escudos"],
-    "tolar":["tolar","tolarjev","tolarja"],
+    "tolar":["tolar","tolarjev","tolarja","tolars"],
     # Minor/subdivision units — kept distinct per currency family so, e.g., a
     # German pfennig can never accidentally satisfy a search for kopecks.
     "cent":["cent","cents","centesimo","centesimi","centesimos","céntimo","centimo",
@@ -771,12 +777,20 @@ def parse_target_denomination(s):
     hits.sort(reverse=True)
     return val,hits[0][1]
 
+# National adjectives dealers put between number and unit ("5 Swiss Francs").
+# They are only skipped; country is still checked by its own rule.
+_NATIONAL_ADJ_RE=(r"(?:swiss|french|belgian|luxembourg|austrian|german|dutch|italian|spanish|portuguese|"
+    r"british|english|irish|greek|turkish|russian|soviet|ukrainian|polish|czech|czechoslovak|slovak|hungarian|"
+    r"romanian|bulgarian|serbian|yugoslav|croatian|swedish|norwegian|danish|finnish|icelandic|faroese|"
+    r"australian|canadian|american|us|new zealand|hong kong|singapore|mexican|south african|japanese|chinese|"
+    r"israeli|cuban|philippine|argentine|chilean|colombian|azerbaijani|kazakhstani|andorran)")
+
 def denomination_matches(target, title, year=None):
     td=parse_target_denomination(target)
     # A non-empty target that cannot be parsed must NEVER disable the hard
     # denomination gate. Fail closed instead of accepting every listing.
     if not td:return False if str(target or "").strip() else True
-    candidates=re.findall(r"(?<![\d" + _DEC + r"])(" + _NUM_RE + r")\s*(" + DENOM_UNIT_ALT + r")(?![a-z])",norm(_canon_number_text(title)),re.I)
+    candidates=re.findall(r"(?<![\d" + _DEC + r"])(" + _NUM_RE + r")\s*(" + DENOM_UNIT_ALT + r")(?![a-z])",re.sub(r"(?<=\d)\s+"+_NATIONAL_ADJ_RE+r"\s+(?=(?:"+DENOM_UNIT_ALT+r")(?![a-z]))"," ",norm(_canon_number_text(title)),flags=re.I),re.I)
     for v,u in candidates:
         d=parse_denomination(f"{v} {u}")
         if d and abs(d[0]-td[0])<1e-9:
@@ -1286,7 +1300,10 @@ def theme_match_score(theme_raw, title):
 # just enough to look up coin_issue_database.json's "issues" entries, which
 # currently only use a handful of ISO-style country_code values. Extend this
 # alongside any new issue record that needs it.
-_ISSUE_COUNTRY_NAME_TO_CODE={"greece":"GR","ελλαδα":"GR","ελλαs":"GR","hellas":"GR","hellenic republic":"GR","vatican":"VA","vatican city":"VA","vatican city state":"VA","holy see":"VA"}
+_ISSUE_COUNTRY_NAME_TO_CODE={"greece":"GR","ελλαδα":"GR","ελλαs":"GR","hellas":"GR","hellenic republic":"GR","vatican":"VA","vatican city":"VA","vatican city state":"VA","holy see":"VA",
+    "germany":"DE","belgium":"BE","ireland":"IE","spain":"ES","france":"FR","italy":"IT","luxembourg":"LU",
+    "netherlands":"NL","austria":"AT","portugal":"PT","slovenia":"SI","finland":"FI","cyprus":"CY","malta":"MT",
+    "slovakia":"SK","estonia":"EE","latvia":"LV","lithuania":"LT","croatia":"HR"}
 
 def _theme_issue_gate(coin, title):
     """Require the requested theme; curated issue aliases allow translations.

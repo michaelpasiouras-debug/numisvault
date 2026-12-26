@@ -111,6 +111,25 @@ _JOINT_2_EURO = (
 )
 
 
+_ISSUES = None
+
+
+def _known_issues():
+    """2-euro issues by lower-case country name, read once."""
+    global _ISSUES
+    if _ISSUES is None:
+        from pathlib import Path
+        _ISSUES = {}
+        try:
+            data = json.loads(Path(__file__).with_name("coin_issue_database.json").read_text(encoding="utf-8"))
+            for issue in data.get("issues", []):
+                if issue.get("currency_code") == "EUR" and issue.get("denomination_value") == 2 and issue.get("issuer"):
+                    _ISSUES.setdefault(issue["issuer"].lower(), []).append(issue)
+        except (OSError, ValueError):
+            pass
+    return _ISSUES
+
+
 def year_from_theme(country, title):
     """Issue year fixed by the theme, or None. Two matching themes -> None."""
     import unicodedata
@@ -122,6 +141,11 @@ def year_from_theme(country, title):
     if re.search(r"greece|hellenic", fold(country)):
         years |= {y for pat, y, unless in _GREEK_2_EURO
                   if re.search(pat, title) and not (unless and re.search(unless, title))}
+    # Known issues of every country ("Hamburg" was struck in 2008 and 2023, so
+    # it stays open; "Holstentor" can only be 2006).
+    for issue in _known_issues().get(fold(country).strip(), ()):
+        if any(fold(a) in title for a in issue["aliases"]):
+            years.add(issue["year"])
     return years.pop() if len(years) == 1 else None
 
 
